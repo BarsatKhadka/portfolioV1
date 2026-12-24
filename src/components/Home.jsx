@@ -129,6 +129,12 @@ const publications = [
 // Technical reports — open where they're published.
 const technicalReports = [
   {
+    title: 'POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation',
+    href: '/POLYRHYTHM-paper.pdf',
+    venue: 'Jane Street "Can you design a chip?" challenge · Tiny Tapeout IHP 130 nm CMOS5L',
+    year: 'Dec 2026'
+  },
+  {
     title: 'CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator',
     href: 'https://openreview.net/forum?id=iFzJJksIU2',
     venue: 'In proceedings of A3 Workshop at MICRO (short paper)',
