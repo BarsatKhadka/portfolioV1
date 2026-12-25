@@ -132,7 +132,8 @@ const technicalReports = [
     title: 'POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation',
     href: '/POLYRHYTHM-paper.pdf',
     venue: 'Jane Street "Can you design a chip?" challenge · Tiny Tapeout IHP 130 nm CMOS5L',
-    year: 'Dec 2026'
+    year: 'Dec 2026',
+    image: '/polyrhythm_architecture.png'
   },
   {
     title: 'CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator',
@@ -1272,6 +1273,15 @@ export default function Home() {
                       <p className="mb-0 mt-1.5 text-[12.5px] leading-[1.5]" style={{ color: 'var(--muted)' }}>
                         {report.venue}
                       </p>
+                    )}
+                    {report.image && (
+                      <img
+                        src={report.image}
+                        alt=""
+                        loading="lazy"
+                        className="mt-3 w-full rounded-md"
+                        style={{ border: '1px solid rgba(26,26,26,0.12)' }}
+                      />
                     )}
                   </a>
                 </li>
