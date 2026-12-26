@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://barsatkhadka.com/</loc>
+    <loc>https://barsat.dev/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://barsatkhadka.com/blogs/reverse-engineering-an-asic-from-its-layout</loc>
+    <loc>https://barsat.dev/blogs/reverse-engineering-an-asic-from-its-layout</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://barsatkhadka.com/blogs/why-traditional-rl-will-not-yield-agi</loc>
+    <loc>https://barsat.dev/blogs/why-traditional-rl-will-not-yield-agi</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://barsatkhadka.com/blogs/converting-netlist-to-vcd-and-vcd-to-saif</loc>
+    <loc>https://barsat.dev/blogs/converting-netlist-to-vcd-and-vcd-to-saif</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>

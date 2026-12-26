@@ -53,4 +53,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://barsatkhadka.com/sitemap.xml
+Sitemap: https://barsat.dev/sitemap.xml

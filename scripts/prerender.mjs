@@ -1,31 +1,26 @@
-// Bake the rendered HTML into each route's file.
+// Render every route ahead of time and write the result to prerendered/.
 //
-// This is a Vite SPA, so a build ships <div id="root"></div> and nothing else:
-// eight characters of text for anything that does not run JavaScript. Google
-// renders JS; most of the crawlers that now sit between a reader and a page —
-// GPTBot, ClaudeBot, PerplexityBot, Bingbot's AI fetchers — largely do not. To
-// them the site was blank.
+// This drives a real browser, so it runs here and not on the deploy host —
+// Vercel's build image has no Chromium, and making `npm run build` depend on
+// one is what broke the deploy. The output is committed; vite.config.js reads
+// it at build time and needs nothing but the files.
 //
-// So after `vite build` we serve dist, visit each route in a real browser, and
-// write the rendered markup back into the file. React re-renders over it on
-// load, so the behaviour is unchanged; a crawler that reads the raw response
-// now gets the whole page. Each route also gets its own <title>, description
-// and canonical baked in, which the SPA was only setting at runtime.
+// Run `npm run prerender` after changing any content, then commit prerendered/.
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { extname, join, dirname } from 'node:path';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { extname, join } from 'node:path';
 
 const DIST = 'dist';
-const ORIGIN = 'https://barsatkhadka.com';
+const OUT = 'prerendered';
+const ORIGIN = 'https://barsat.dev';
 const PORT = 4399;
 
 const ROUTES = [
-  { path: '/', file: 'index.html' },
-  { path: '/blogs/reverse-engineering-an-asic-from-its-layout', file: 'blogs/reverse-engineering-an-asic-from-its-layout/index.html' },
-  { path: '/blogs/why-traditional-rl-will-not-yield-agi', file: 'blogs/why-traditional-rl-will-not-yield-agi/index.html' },
-  { path: '/blogs/converting-netlist-to-vcd-and-vcd-to-saif', file: 'blogs/converting-netlist-to-vcd-and-vcd-to-saif/index.html' },
+  { path: '/', name: 'home' },
+  { path: '/blogs/reverse-engineering-an-asic-from-its-layout', name: 'blog-asic' },
+  { path: '/blogs/why-traditional-rl-will-not-yield-agi', name: 'blog-rl' },
+  { path: '/blogs/converting-netlist-to-vcd-and-vcd-to-saif', name: 'blog-vcd' },
 ];
 
 const TYPES = {
@@ -33,97 +28,93 @@ const TYPES = {
   '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
   '.pdf': 'application/pdf', '.txt': 'text/plain', '.xml': 'application/xml',
+  '.md': 'text/markdown',
 };
 
 const shell = await readFile(join(DIST, 'index.html'), 'utf8');
 
 const server = createServer(async (req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
-  const file = join(DIST, url === '/' ? 'index.html' : url);
   try {
-    const body = await readFile(file);
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
+    const file = url === '/' ? 'index.html' : url;
+    const body = await readFile(join(DIST, file));
+    // extname('/') is '', which served the shell as octet-stream and made the
+    // browser download it instead of rendering it.
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'text/html' });
     res.end(body);
   } catch {
-    // SPA fallback, so client routes resolve to the shell
     res.writeHead(200, { 'content-type': 'text/html' });
     res.end(shell);
   }
 });
 await new Promise((r) => server.listen(PORT, r));
 
+await rm(OUT, { recursive: true, force: true });
+await mkdir(OUT, { recursive: true });
+
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-// The build is what a crawler reads, so it is baked in the light theme: an
-// un-themed document is the one a reader without our localStorage would be
-// served, and the pre-paint script flips it before anything is shown.
-await page.addInitScript(() => {
-  try { localStorage.setItem('theme', 'light'); } catch { /* private mode */ }
-});
+
+// Nothing outside this machine: the analytics beacon 404s locally and the
+// GitHub call is rate-limited, and waiting on either is what hangs the render.
+await page.route('**://api.github.com/**', (r) =>
+  r.fulfill({ status: 200, contentType: 'application/json', body: '{"stargazers_count":173,"forks_count":12}' })
+);
+await page.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
 
 for (const route of ROUTES) {
-  await page.goto(`http://localhost:${PORT}${route.path}`, { waitUntil: 'networkidle' });
-  // let the reveal observers settle so nothing is baked at opacity 0
+  await page.goto(`http://localhost:${PORT}${route.path}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForLoadState('load').catch(() => {});
+  await page.waitForTimeout(700);
+  // settle the reveal observers so nothing is captured at opacity 0
   await page.evaluate(() => {
     document.documentElement.classList.remove('reveal-ready');
     document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
   });
   await page.waitForTimeout(400);
 
-  const baked = await page.evaluate(() => {
+  const captured = await page.evaluate(() => {
     const head = document.head;
     const pick = (sel, attr) => head.querySelector(sel)?.getAttribute(attr) || null;
+    const main = document.querySelector('main') || document.body;
+    const md = [];
+    for (const el of main.querySelectorAll('h1, h2, h3, p, li, pre')) {
+      if (el.tagName !== 'PRE' && el.closest('pre')) continue;
+      const t = (el.innerText || '').replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      if (el.tagName === 'H1') md.push(`# ${t}`);
+      else if (el.tagName === 'H2') md.push(`## ${t}`);
+      else if (el.tagName === 'H3') md.push(`### ${t}`);
+      else if (el.tagName === 'PRE') md.push('```\n' + el.innerText.trim() + '\n```');
+      else if (el.tagName === 'LI') md.push(`- ${t}`);
+      else md.push(t);
+    }
     return {
       root: document.getElementById('root').innerHTML,
       title: document.title,
       description: pick('meta[name="description"]', 'content'),
-      canonical: pick('link[rel="canonical"]', 'href'),
       ogTitle: pick('meta[property="og:title"]', 'content'),
       ogDescription: pick('meta[property="og:description"]', 'content'),
       ogType: pick('meta[property="og:type"]', 'content'),
-      // The papers' ScholarlyArticle graph is injected at runtime from the
-      // same array the page renders, so it has to be baked in too or a crawler
-      // reading the raw file would see the Person block and no publications.
-      jsonld: [...head.querySelectorAll('script[type="application/ld+json"][data-generated]')]
-        .map((n) => n.textContent),
+      jsonld: [...head.querySelectorAll('script[type="application/ld+json"][data-generated]')].map((n) => n.textContent),
+      // Per-page tags with no slot in the shell: the Highwire citation set
+      // Google Scholar indexes on, written from what the page actually shows.
+      head: [...head.querySelectorAll('meta[data-generated="citation"]')].map((n) => n.outerHTML),
+      markdown: md.join('\n\n'),
     };
   });
 
   const canonical = ORIGIN + (route.path === '/' ? '/' : route.path);
-  let html = shell
-    .replace(/<div id="root"><\/div>/, `<div id="root">${baked.root}</div>`)
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(baked.title)}</title>`)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`);
+  const payload = { path: route.path, canonical, ...captured };
+  if (route.path === '/') delete payload.markdown;
+  else payload.markdown = `<!-- ${canonical} -->\n\n${captured.markdown}\n`;
 
-  if (baked.description) html = html.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(baked.description)}$2`);
-  if (baked.ogTitle) html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(baked.ogTitle)}$2`);
-  if (baked.ogDescription) html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(baked.ogDescription)}$2`);
-  if (baked.ogType) html = html.replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${esc(baked.ogType)}$2`);
-  html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${canonical}$2`);
+  await writeFile(join(OUT, `${route.name}.json`), JSON.stringify(payload, null, 1));
 
-  if (baked.jsonld.length) {
-    const blocks = baked.jsonld
-      .map((j) => `    <script type="application/ld+json" data-generated="research">${j}</script>`)
-      .join('\n');
-    html = html.replace('</head>', `${blocks}\n  </head>`);
-  }
-
-  // Written twice: as <slug>/index.html for a host that resolves directories,
-  // and as <slug>.html for one that serves clean URLs. Whichever the host
-  // prefers, the crawler gets the baked page rather than the SPA fallback.
-  for (const rel of [route.file, route.file.replace(/\/index\.html$/, '.html')]) {
-    const out = join(DIST, rel);
-    if (!existsSync(dirname(out))) await mkdir(dirname(out), { recursive: true });
-    await writeFile(out, html);
-  }
-
-  const text = baked.root.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  console.log(`  ${route.path.padEnd(52)} ${String(text.length).padStart(6)} chars of text`);
+  const chars = captured.root.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+  console.log(`  ${route.path.padEnd(52)} ${String(chars).padStart(6)} chars · ${captured.jsonld.length} ld+json · ${captured.head.length} citation tags`);
 }
 
 await browser.close();
 server.close();
-
-function esc(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+console.log(`\n  wrote ${ROUTES.length} pages to ${OUT}/ — commit it; the deploy build reads it without a browser.`);

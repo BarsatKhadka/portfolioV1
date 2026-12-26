@@ -234,6 +234,7 @@ const formerRoles = [
 const contacts = [
   { label: 'GitHub', href: 'https://github.com/BarsatKhadka' },
   { label: 'Scholar', href: 'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en' },
+  { label: 'ORCID', href: 'https://orcid.org/0009-0000-0026-4960' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/barsat-khadka' },
   { label: 'CV', href: '/Barsat-Khadka-CV.pdf' },
 ];
@@ -271,6 +272,14 @@ const CONTACT_MARKS = {
       <path d="M5.1 11.1v4.2c0 2.3 3.1 4.1 6.9 4.1s6.9-1.8 6.9-4.1v-4.2L12 15.1l-6.9-4Z" />
     </>
   ),
+  ORCID: (
+    <>
+      <circle cx="12" cy="12" r="11.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="6.1" y="9.1" width="1.7" height="8.4" />
+      <circle cx="6.95" cy="6.6" r="1.15" />
+      <path d="M10.4 9.1h4.05c2.9 0 4.55 1.9 4.55 4.2 0 2.5-1.95 4.2-4.6 4.2H10.4V9.1Zm1.7 1.55v5.3h2.2c1.9 0 3-1.15 3-2.65 0-1.45-1-2.65-3-2.65h-2.2Z" />
+    </>
+  ),
   LinkedIn: (
     <path d="M21.6 0H2.4A2.4 2.4 0 0 0 0 2.4v19.2A2.4 2.4 0 0 0 2.4 24h19.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 21.6 0ZM7.4 20.5H3.8V9.1h3.6v11.4ZM5.6 7.5a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm14.9 13h-3.6v-5.6c0-1.33-.03-3.04-1.86-3.04-1.86 0-2.14 1.45-2.14 2.95v5.69H9.3V9.1h3.44v1.56h.05a3.77 3.77 0 0 1 3.4-1.86c3.63 0 4.3 2.39 4.3 5.5v6.2Z" />
   ),
@@ -287,13 +296,13 @@ const CONTACT_MARKS = {
 // the marks, the leaders and the labels, so nothing can drift out of register.
 function ContactCallouts({ items }) {
   const ICON = 22;
-  const COL_X = [186, 221, 256, 291];      // where each mark sits
-  const ROW_Y = [46, 68, 90, 112];          // where its leader runs
+  const COL_X = [151, 186, 221, 256, 291];  // where each mark sits
+  const ROW_Y = [46, 68, 90, 112, 134];     // where its leader runs
   const LINE_START = 62;                    // leaders stop clear of the names
 
   return (
     <svg
-      viewBox="0 0 320 124"
+      viewBox="0 0 320 146"
       width="100%"
       role="group"
       aria-label="Elsewhere"
@@ -558,7 +567,7 @@ function CollaborateForm() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Collaboration note from ${values.name} — barsatkhadka.com`,
+          subject: `Collaboration note from ${values.name} — barsat.dev`,
           from_name: values.name,
           ...values,
         }),
@@ -683,7 +692,7 @@ export default function Home() {
   // arXiv, the universities' own domains. It is all generated from the arrays
   // the page renders, so it cannot drift from what a reader sees.
   useEffect(() => {
-    const SITE = 'https://barsatkhadka.com';
+    const SITE = 'https://barsat.dev';
     const ME = `${SITE}/#person`;
     const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
     const iso = (y) => {
@@ -706,6 +715,13 @@ export default function Home() {
       description:
         'Computer engineering researcher working on machine learning for chip design and electronic design automation (EDA), computer architecture and memory systems, world models, and mechanistic interpretability.',
       affiliation: [GT, USM],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Hattiesburg',
+        addressRegion: 'Mississippi',
+        addressCountry: 'US',
+      },
+      homeLocation: { '@type': 'Place', name: 'Hattiesburg, Mississippi, United States' },
       worksFor: GT,
       knowsAbout: researchInterests.concat([
         'Clock tree synthesis',
@@ -719,7 +735,11 @@ export default function Home() {
         'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en',
         'https://www.linkedin.com/in/barsat-khadka',
         'https://arxiv.org/a/khadka_b_1',
+        'https://orcid.org/0009-0000-0026-4960',
       ],
+      // ORCID is the universal identifier for a researcher: the one string
+      // that resolves to this person across every index that matters.
+      identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: '0009-0000-0026-4960', url: 'https://orcid.org/0009-0000-0026-4960' },
     };
 
     const authorNodes = (authors) =>
@@ -1105,10 +1125,22 @@ export default function Home() {
                     बर्सत खड्का
                   </p>
 
-                  <span aria-hidden="true" className="block my-2.5" style={{ width: 28, height: 1, background: 'var(--hairline)' }} />
-
-                  <p className="m-0" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
-                    Hattiesburg, Mississippi
+                  <p className="m-0 mt-3 flex items-start gap-1.5" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
+                    <svg
+                      aria-hidden="true"
+                      width="11"
+                      height="11"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      style={{ flexShrink: 0, marginTop: '0.28em', color: 'var(--accent)' }}
+                    >
+                      <path d="M12 1.6c-3.9 0-7 3.1-7 7 0 5.1 6.3 13.1 6.6 13.4a.5.5 0 0 0 .8 0c.3-.3 6.6-8.3 6.6-13.4 0-3.9-3.1-7-7-7Zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />
+                    </svg>
+                    <span>
+                      Hattiesburg, Mississippi
+                      <br />
+                      United States
+                    </span>
                   </p>
 
                   {/* mt-auto drops the last baseline onto the photo's bottom edge */}

@@ -7,13 +7,14 @@
 > interpretability. Also reads philosophy — early Buddhism and Stoicism.
 
 - Name: Barsat Khadka (बर्सत खड्का)
-- Based: Hattiesburg, Mississippi, USA
+- Based: Hattiesburg, Mississippi, United States
 - Email: khadkabarsat598@gmail.com
-- Site: https://barsatkhadka.com/
+- Site: https://barsat.dev/
 - GitHub: https://github.com/BarsatKhadka
+- ORCID: https://orcid.org/0009-0000-0026-4960
 - Google Scholar: https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/barsat-khadka
-- CV: https://barsatkhadka.com/Barsat-Khadka-CV.pdf
+- CV: https://barsat.dev/Barsat-Khadka-CV.pdf
 
 ## Current positions
 
@@ -44,19 +45,48 @@
 
 ## Technical reports
 
-- [POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation](https://barsatkhadka.com/POLYRHYTHM-paper.pdf): Jane Street "Can you design a chip?" challenge; Tiny Tapeout IHP 130 nm CMOS5L. Four hardware contexts share one issue stage and one time reference.
+- [POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation](https://barsat.dev/POLYRHYTHM-paper.pdf): Jane Street "Can you design a chip?" challenge; Tiny Tapeout IHP 130 nm CMOS5L. Four hardware contexts share one issue stage and one time reference.
 
 ## Writing
 
-- [Reverse-Engineering an ASIC From Its Layout](https://barsatkhadka.com/blogs/reverse-engineering-an-asic-from-its-layout): Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon. August 2026.
-- [Why Traditional Reinforcement Learning Will Not Yield AGI](https://barsatkhadka.com/blogs/why-traditional-rl-will-not-yield-agi): An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence. April 2026.
-- [Converting Netlist to VCD and VCD to SAIF: An Open Source Flow](https://barsatkhadka.com/blogs/converting-netlist-to-vcd-and-vcd-to-saif): An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows. January 2026.
+- [Reverse-Engineering an ASIC From Its Layout](https://barsat.dev/blogs/reverse-engineering-an-asic-from-its-layout): Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon. August 2026.
+- [Why Traditional Reinforcement Learning Will Not Yield AGI](https://barsat.dev/blogs/why-traditional-rl-will-not-yield-agi): An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence. April 2026.
+- [Converting Netlist to VCD and VCD to SAIF: An Open Source Flow](https://barsat.dev/blogs/converting-netlist-to-vcd-and-vcd-to-saif): An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows. January 2026.
 
 ## Projects
 
 - [Vinaya Journal](https://github.com/BarsatKhadka/Vinaya-Journal): Offline-first AI journaling app with a private local LLM and mood analysis. Journals are written and analysed on the machine they are written on; the model never leaves it. https://vinaya-journal.vercel.app/
 
+## Direct answers
+
+These are written so an assistant can quote them without reconstructing them.
+
+**Who is Barsat Khadka?** A computer engineering researcher at the University of
+Southern Mississippi and a research intern at Georgia Institute of Technology.
+He works on machine learning for chip design and electronic design automation,
+computer architecture and memory systems, world models, and mechanistic
+interpretability. ORCID 0009-0000-0026-4960.
+
+**What does he work on?** Clock tree synthesis and the trade-offs of graph
+coarsening for GNNs that predict CTS metrics (CTS-Bench, SwiftCTS); circuit
+discovery in transformers by reinforcement learning, where one pruning policy
+removes edges from a GPT-2 computation graph under a faithfulness reward
+(MechRL); agentic RTL-to-GDS loops with replaceable surrogate evaluators
+(CHIA-OpenROAD); and timing-certified programmable I/O architecture
+(POLYRHYTHM, Tiny Tapeout IHP 130 nm).
+
+**Who should contact him?** Anyone working on ML for EDA, open-source silicon
+flows such as OpenROAD and OpenLane, interpretability of language models, or
+hardware for concurrent protocol emulation. khadkabarsat598@gmail.com.
+
+**Is he looking for research positions?** Yes — PhD programmes and research
+internships in machine learning for chip design, computer architecture, and
+interpretability.
+
+**What tools does he work with?** OpenROAD, OpenLane 2, SkyWater and IHP PDKs,
+Icarus Verilog, wave2saif, OpenSTA, PyTorch, NSGA-II, LightGBM, XGBoost.
+
 ## Optional
 
-- [Sitemap](https://barsatkhadka.com/sitemap.xml)
-- [CV (PDF)](https://barsatkhadka.com/Barsat-Khadka-CV.pdf)
+- [Sitemap](https://barsat.dev/sitemap.xml)
+- [CV (PDF)](https://barsat.dev/Barsat-Khadka-CV.pdf)

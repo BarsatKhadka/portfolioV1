@@ -16,7 +16,7 @@ export default function Blog() {
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
 
           <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
-            August 2026 · Technical
+            <span className="citation_author">Barsat Khadka</span> · August 2026 · Technical
           </p>
 
           <p>
@@ -453,7 +453,7 @@ matches chip solution: True`}
 
           {/* ── Human intro ── */}
           <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
-            April 2026 · Essay
+            <span className="citation_author">Barsat Khadka</span> · April 2026 · Essay
           </p>
 
           <p>
@@ -677,7 +677,7 @@ matches chip solution: True`}
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
           <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
-            January 2026 · Technical
+            <span className="citation_author">Barsat Khadka</span> · January 2026 · Technical
           </p>
 
           <p>
@@ -973,7 +973,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
     // Always the canonical host, never window.location.origin: these strings
     // are baked into the built file by the prerender, and a localhost URL in a
     // canonical or an @id is worse than none at all.
-    const origin = 'https://barsatkhadka.com';
+    const origin = 'https://barsat.dev';
     const url = `${origin}/blogs/${slug}`;
     const title = `${currentBlog.title} · Barsat Khadka`;
 
@@ -1014,6 +1014,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
     const SITE = origin;
     const MONTHS = { January: '01', February: '02', March: '03', April: '04', May: '05', June: '06', July: '07', August: '08', September: '09', October: '10', November: '11', December: '12' };
     const dated = /([A-Z][a-z]+)\s+(\d{4})/.exec(currentBlog.dateline || '');
+    const citationDate = dated && MONTHS[dated[1]] ? `${dated[2]}/${MONTHS[dated[1]]}/01` : undefined;
     const ld = document.createElement('script');
     ld.type = 'application/ld+json';
     ld.dataset.generated = 'research';
@@ -1046,16 +1047,45 @@ print(f"SAIF file generated at: {SAIF_FILE}")
             'https://github.com/BarsatKhadka',
             'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en',
             'https://www.linkedin.com/in/barsat-khadka',
+            'https://orcid.org/0009-0000-0026-4960',
           ],
+          identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: '0009-0000-0026-4960', url: 'https://orcid.org/0009-0000-0026-4960' },
         },
       ],
     });
     document.head.appendChild(ld);
 
+    // Highwire Press citation tags — the set Google Scholar reads. Written
+    // from what the page shows: citation_title is the <h1>, citation_author is
+    // the byline above it, citation_publication_date is the same date printed
+    // beside it. Scholar flags a mismatch between tags and visible content, so
+    // there is none. No citation_journal_title, because there is no journal.
+    const citationTags = [
+      ['citation_title', currentBlog.title],
+      ['citation_author', 'Khadka, Barsat'],
+      ['citation_author_institution', 'The University of Southern Mississippi'],
+      ['citation_publication_date', citationDate],
+      ['citation_online_date', citationDate],
+      ['citation_fulltext_world_readable', ''],
+      ['citation_abstract_html_url', url],
+      ['citation_language', 'en'],
+      ['citation_keywords', currentBlog.keywords || ''],
+    ].filter(([, v]) => v !== undefined && v !== null);
+
+    const citationNodes = citationTags.map(([name, content]) => {
+      const m = document.createElement('meta');
+      m.setAttribute('name', name);
+      m.setAttribute('content', content);
+      m.dataset.generated = 'citation';
+      document.head.appendChild(m);
+      return m;
+    });
+
     return () => {
       document.title = previousTitle;
       restore.forEach((undo) => undo());
       ld.remove();
+      citationNodes.forEach((n) => n.remove());
     };
   }, [currentBlog, slug]);
 
