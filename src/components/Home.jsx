@@ -494,7 +494,9 @@ export default function Home() {
   // opacity driven directly off scrollY so it never lags a frame behind.
   useEffect(() => {
     const FADE_DISTANCE = 420;
-    const CEILING = 0.72; // fills the blank middle gap — no text there, so it can read at full presence
+    // On wide screens the art fills the empty middle column and can read at
+    // full presence; on a phone it sits behind the name, so it steps back.
+    const CEILING = window.matchMedia('(min-width: 1024px)').matches ? 0.72 : 0.5;
     let ticking = false;
     const update = () => {
       ticking = false;
@@ -559,17 +561,8 @@ export default function Home() {
         <div
           ref={heroSplashRef}
           aria-hidden="true"
-          className="hero-splash hidden lg:block"
-          style={{
-            position: 'fixed',
-            top: '0vh',
-            left: '49%',
-            transform: 'translateX(-50%)',
-            width: 'clamp(800px, 70vw, 1440px)',
-            zIndex: 1,
-            pointerEvents: 'none',
-            willChange: 'opacity',
-          }}
+          className="hero-splash"
+          style={{ willChange: 'opacity' }}
         >
           <img
             src={heroSplash}

@@ -253,6 +253,17 @@
   background: rgba(181, 52, 31, 0.16);
 }
 
+/* The name breaks line by line, each line rising out of its own clipped band */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-line-inner {
+  display: block;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-line-inner {
     transform: translateY(112%);
@@ -413,4 +424,35 @@ button:focus-visible {
 
 .paper-title a:hover {
   color: var(--accent) !important;
+}
+
+
+/* ── Splash art ──────────────────────────────────────────────────────────
+   Pinned to the viewport and dissolved by scroll (opacity is driven in JS so
+   it never lags a frame). On a phone it rides higher and wider so the name
+   sits in the bright part of the wash rather than on its edge. */
+.hero-splash {
+  position: fixed;
+  top: -4vh;
+  left: 58%;
+  transform: translateX(-50%);
+  width: clamp(520px, 150vw, 900px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .hero-splash {
+    top: -2vh;
+    left: 54%;
+    width: clamp(680px, 110vw, 1100px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-splash {
+    top: 0vh;
+    left: 49%;
+    width: clamp(800px, 70vw, 1440px);
+  }
 }
