@@ -210,7 +210,7 @@ const news = [
 const researchInterests = [
   'Machine Learning for Chip Design / Electronic Design Automation (EDA)',
   'Computer Architecture and Memory Systems',
-  'Reinforcement Learning',
+  'World Models',
   'Mechanistic Interpretability'
 ];
 
@@ -349,9 +349,23 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
         </span>
       )}
 
-      {Drawn && (
+      {(image || Drawn) && (
         <figure className="m-0 mt-8 max-w-[672px]">
-          <Drawn title={title} />
+          {image && (
+            <a href={imageHref || image} target="_blank" rel="noopener noreferrer" className="block mb-8 max-w-[560px]" style={{ cursor: 'zoom-in' }}>
+              <img
+                src={image}
+                alt={imageAlt || `Figure from ${title}`}
+                width="1800"
+                height="897"
+                loading="lazy"
+                decoding="async"
+                className="figure-plate w-full h-auto block"
+                style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
+              />
+            </a>
+          )}
+          {Drawn && <Drawn title={title} />}
           {imageHref && (
             <figcaption className="m-0 mt-6 text-[14px]" style={{ color: 'var(--faint)' }}>
               <a href={imageHref} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
@@ -360,20 +374,6 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
             </figcaption>
           )}
         </figure>
-      )}
-      {!Drawn && image && (
-        <a href={href} target="_blank" rel="noopener noreferrer" className="block mt-6 max-w-[480px]">
-          <img
-            src={image}
-            alt={imageAlt || ''}
-            width="1800"
-            height="897"
-            loading="lazy"
-            decoding="async"
-            className="figure-plate w-full h-auto block"
-            style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
-          />
-        </a>
       )}
     </li>
   );
@@ -1073,9 +1073,30 @@ export default function Home() {
                         </div>
                       )}
 
-                      {item.drawn && (
+                      {(item.figure || item.drawn) && (
                         <figure className="m-0 mt-8 max-w-[672px]">
-                          <item.drawn title={`Figure ${figureNumber}. ${item.title}`} />
+                          {item.figure && (
+                            <a
+                              href={item.figure}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block mb-8 max-w-[560px]"
+                              style={{ cursor: 'zoom-in' }}
+                              aria-label={`Open figure ${figureNumber} at full size`}
+                            >
+                              <img
+                                src={item.figure}
+                                alt={`Architecture diagram from ${item.title}`}
+                                width={item.figureWidth || 1600}
+                                height={item.figureHeight || 800}
+                                loading="lazy"
+                                decoding="async"
+                                className="figure-plate w-full h-auto block"
+                                style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
+                              />
+                            </a>
+                          )}
+                          {item.drawn && <item.drawn title={`Figure ${figureNumber}. ${item.title}`} />}
                           <figcaption className="m-0 mt-8 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
                             <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>
                               {`Fig. ${figureNumber}`}
@@ -1266,7 +1287,9 @@ export default function Home() {
                   title={report.title}
                   year={report.year}
                   drawn={report.drawn}
+                  image={report.imageHref}
                   imageHref={report.imageHref}
+                  imageAlt={`Architecture figure from ${report.title}`}
                 >
                   {report.venue}
                 </IndexEntry>

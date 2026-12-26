@@ -280,7 +280,8 @@
     background-color: transparent;
   }
 
-  a.link-slide {
+  a.link-slide,
+  button.link-slide {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
@@ -289,7 +290,8 @@
     transition: text-decoration-color 180ms ease, color 180ms ease;
   }
 
-  a.link-slide:hover {
+  a.link-slide:hover,
+  button.link-slide:hover {
     text-decoration-color: var(--accent-2);
   }
 
