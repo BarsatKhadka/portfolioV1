@@ -277,7 +277,7 @@ function ThemeToggle({ className = '' }) {
 // The sidebar's kicker — the same small serif label the page uses elsewhere
 function SideLabel({ children, tone = 'var(--text)' }) {
   return (
-    <p className="m-0 mb-4 text-[11.5px] leading-4 uppercase tracking-[0.1em]" style={{ color: tone, fontFamily: SERIF }}>
+    <p className="label m-0 mb-4 text-[13px] leading-4" style={{ color: tone, fontFamily: SERIF }}>
 
       {children}
     </p>
@@ -288,7 +288,7 @@ function Head({ children, kicker }) {
   return (
     <div className="mb-10 lg:mb-12">
       {kicker && (
-        <p className="mb-4 text-[11.5px] leading-4 uppercase tracking-[0.1em]" style={{ color: 'var(--text)', fontFamily: SERIF }}>
+        <p className="label mb-4 text-[13px] leading-4" style={{ color: 'var(--text)', fontFamily: SERIF }}>
           {kicker}
         </p>
       )}
