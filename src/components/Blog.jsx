@@ -9,6 +9,8 @@ export default function Blog() {
   const blogContent = {
     'reverse-engineering-an-asic-from-its-layout': {
       title: 'Reverse-Engineering an ASIC From Its Layout',
+      dateline: 'August 2026',
+      keywords: 'ASIC, GDSII, netlist extraction, SkyWater PDK, reverse engineering, formal verification, Star Battle',
       summary: 'Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
@@ -443,6 +445,8 @@ matches chip solution: True`}
     },
     'why-traditional-rl-will-not-yield-agi': {
       title: 'Why Traditional Reinforcement Learning Will Not Yield AGI',
+      dateline: 'April 2026',
+      keywords: 'reinforcement learning, AGI, reward specification, Goodhart law, world models, MuZero, causality',
       summary: 'An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
@@ -667,6 +671,8 @@ matches chip solution: True`}
     },
     'converting-netlist-to-vcd-and-vcd-to-saif': {
       title: 'Converting Netlist to VCD and VCD to SAIF: An Open Source Flow',
+      dateline: 'January 2026',
+      keywords: 'VCD, SAIF, power analysis, OpenLane, OpenROAD, Icarus Verilog, wave2saif, gate-level simulation',
       summary: 'An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
@@ -964,7 +970,10 @@ print(f"SAIF file generated at: {SAIF_FILE}")
   useEffect(() => {
     if (!currentBlog) return undefined;
 
-    const origin = window.location.origin;
+    // Always the canonical host, never window.location.origin: these strings
+    // are baked into the built file by the prerender, and a localhost URL in a
+    // canonical or an @id is worse than none at all.
+    const origin = 'https://barsatkhadka.com';
     const url = `${origin}/blogs/${slug}`;
     const title = `${currentBlog.title} · Barsat Khadka`;
 
@@ -997,9 +1006,56 @@ print(f"SAIF file generated at: {SAIF_FILE}")
       return () => { if (created) el.remove(); else if (was !== null) el.setAttribute(attr, was); };
     });
 
+    // Each essay is a page an answer engine can cite on its own, so it carries
+    // its own BlogPosting node — dated, keyworded, and pointing at the same
+    // person entity the home page declares rather than a loose author string.
+    // The literature is consistent that a recent, explicit date is one of the
+    // few content signals that reliably moves whether a source gets cited.
+    const SITE = origin;
+    const MONTHS = { January: '01', February: '02', March: '03', April: '04', May: '05', June: '06', July: '07', August: '08', September: '09', October: '10', November: '11', December: '12' };
+    const dated = /([A-Z][a-z]+)\s+(\d{4})/.exec(currentBlog.dateline || '');
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.dataset.generated = 'research';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          '@id': url,
+          headline: currentBlog.title,
+          name: currentBlog.title,
+          description: currentBlog.summary,
+          abstract: currentBlog.summary,
+          url,
+          inLanguage: 'en',
+          ...(dated && MONTHS[dated[1]] ? { datePublished: `${dated[2]}-${MONTHS[dated[1]]}-01` } : {}),
+          dateModified: new Date().toISOString().slice(0, 10),
+          author: { '@id': `${SITE}/#person` },
+          publisher: { '@id': `${SITE}/#person` },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+          isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website` },
+          ...(currentBlog.keywords ? { keywords: currentBlog.keywords } : {}),
+        },
+        {
+          '@type': 'Person',
+          '@id': `${SITE}/#person`,
+          name: 'Barsat Khadka',
+          url: `${SITE}/`,
+          sameAs: [
+            'https://github.com/BarsatKhadka',
+            'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en',
+            'https://www.linkedin.com/in/barsat-khadka',
+          ],
+        },
+      ],
+    });
+    document.head.appendChild(ld);
+
     return () => {
       document.title = previousTitle;
       restore.forEach((undo) => undo());
+      ld.remove();
     };
   }, [currentBlog, slug]);
 

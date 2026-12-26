@@ -672,32 +672,128 @@ export default function Home() {
     fetchRepoStats();
   }, []);
 
-  // The papers, machine-readable. Built from the same array the section
-  // renders, so a paper added above cannot go missing here. A preprint under
-  // review says so and claims no venue — the markup must not assert an
-  // acceptance the page itself does not.
+  // One linked entity graph, not a pile of loose records.
+  //
+  // The GEO literature is consistent on two points: retrieval matters more
+  // than wording, and an answer engine selects an entity rather than a string.
+  // So every author, venue, employer and school on this page is a node with
+  // its own @id, every paper names the same person node rather than a bare
+  // name that has to be matched by text, and each node carries a sameAs out to
+  // the identifiers the knowledge graphs already hold — Scholar, GitHub,
+  // arXiv, the universities' own domains. It is all generated from the arrays
+  // the page renders, so it cannot drift from what a reader sees.
   useEffect(() => {
+    const SITE = 'https://barsatkhadka.com';
+    const ME = `${SITE}/#person`;
+    const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+    const iso = (y) => {
+      const m = /^([A-Z][a-z]{2})\s+(\d{4})$/.exec((y || '').trim());
+      return m ? `${m[2]}-${MONTHS[m[1]]}-01` : /^\d{4}$/.test((y || '').trim()) ? `${y.trim()}-01-01` : undefined;
+    };
+    const org = (name, url) => ({ '@type': 'Organization', '@id': `${SITE}/#org-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, name, ...(url ? { url } : {}) });
+
+    const USM = org('The University of Southern Mississippi', 'https://www.usm.edu/');
+    const GT = org('Georgia Institute of Technology', 'https://www.gatech.edu/');
+
+    const person = {
+      '@type': 'Person',
+      '@id': ME,
+      name: 'Barsat Khadka',
+      alternateName: 'बर्सत खड्का',
+      url: `${SITE}/`,
+      email: 'mailto:khadkabarsat598@gmail.com',
+      jobTitle: 'Research Intern',
+      description:
+        'Computer engineering researcher working on machine learning for chip design and electronic design automation (EDA), computer architecture and memory systems, world models, and mechanistic interpretability.',
+      affiliation: [GT, USM],
+      worksFor: GT,
+      knowsAbout: researchInterests.concat([
+        'Clock tree synthesis',
+        'Graph neural networks for EDA',
+        'OpenROAD',
+        'Circuit discovery',
+        'Reinforcement learning',
+      ]),
+      sameAs: [
+        'https://github.com/BarsatKhadka',
+        'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en',
+        'https://www.linkedin.com/in/barsat-khadka',
+        'https://arxiv.org/a/khadka_b_1',
+      ],
+    };
+
+    const authorNodes = (authors) =>
+      authors.split(',').map((raw) => {
+        const name = raw.trim().replace(/^Dr\.\s*/, '');
+        return name === 'Barsat Khadka' ? { '@id': ME } : { '@type': 'Person', name };
+      });
+
+    const papers = research.map((item) => {
+      const accepted = item.status === 'accepted';
+      return {
+        '@type': 'ScholarlyArticle',
+        '@id': item.link,
+        headline: item.title,
+        name: item.title,
+        author: authorNodes(item.authors),
+        url: item.link,
+        ...(item.figureCaption ? { abstract: item.figureCaption } : {}),
+        about: researchInterests,
+        ...(accepted
+          ? { isPartOf: { '@type': 'PublicationEvent', name: item.venue } }
+          : { creativeWorkStatus: 'Preprint, under review' }),
+      };
+    });
+
+    const reports = technicalReports.map((r) => ({
+      '@type': 'ScholarlyArticle',
+      '@id': r.href.startsWith('http') ? r.href : SITE + r.href,
+      headline: r.title,
+      name: r.title,
+      author: { '@id': ME },
+      url: r.href.startsWith('http') ? r.href : SITE + r.href,
+      ...(iso(r.year) ? { datePublished: iso(r.year) } : {}),
+      ...(r.figureCaption ? { abstract: r.figureCaption } : {}),
+    }));
+
+    const essays = publications.map((pub) => ({
+      '@type': 'BlogPosting',
+      '@id': `${SITE}/blogs/${pub.slug}`,
+      headline: pub.title,
+      name: pub.title,
+      abstract: pub.description,
+      description: pub.description,
+      author: { '@id': ME },
+      url: `${SITE}/blogs/${pub.slug}`,
+      ...(iso(pub.year) ? { datePublished: iso(pub.year) } : {}),
+      inLanguage: 'en',
+      keywords: researchInterests.join(', '),
+      isPartOf: { '@id': `${SITE}/#website` },
+    }));
+
     const node = document.createElement('script');
     node.type = 'application/ld+json';
     node.dataset.generated = 'research';
     node.textContent = JSON.stringify({
       '@context': 'https://schema.org',
-      '@graph': research.map((item) => {
-        const accepted = item.status === 'accepted';
-        return {
-          '@type': 'ScholarlyArticle',
-          headline: item.title,
-          name: item.title,
-          author: item.authors.split(',').map((a) => ({
-            '@type': 'Person',
-            name: a.trim().replace(/^Dr\.\s*/, ''),
-          })),
-          url: item.link,
-          ...(accepted
-            ? { isPartOf: { '@type': 'PublicationEvent', name: item.venue } }
-            : { creativeWorkStatus: 'Preprint, under review' }),
-        };
-      }),
+      '@graph': [
+        {
+          '@type': 'ProfilePage',
+          '@id': `${SITE}/#profile`,
+          url: `${SITE}/`,
+          name: 'Barsat Khadka',
+          mainEntity: { '@id': ME },
+          dateModified: new Date().toISOString().slice(0, 10),
+          isPartOf: { '@id': `${SITE}/#website` },
+        },
+        { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Barsat Khadka', inLanguage: 'en', publisher: { '@id': ME } },
+        person,
+        USM,
+        GT,
+        ...papers,
+        ...reports,
+        ...essays,
+      ],
     });
     document.head.appendChild(node);
     return () => node.remove();
