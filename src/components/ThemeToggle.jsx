@@ -26,7 +26,18 @@ export default function ThemeToggle({ className = '' }) {
       className={`inline-flex items-center gap-2 text-[12px] ${className}`}
       style={{ fontFamily: UI, color: 'var(--muted)' }}
     >
-      <span aria-hidden="true" style={{ fontSize: 13, lineHeight: 1 }}>{dark ? '☾' : '☀'}</span>
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>
+        {dark ? (
+          <path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5 5.8 5.8 0 1 0 13.5 9.6Z" fill="currentColor" />
+        ) : (
+          <>
+            <circle cx="8" cy="8" r="3.1" fill="currentColor" />
+            <g stroke="currentColor" strokeWidth="1.1" strokeLinecap="round">
+              <path d="M8 1.2v1.6M8 13.2v1.6M14.8 8h-1.6M2.8 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" />
+            </g>
+          </>
+        )}
+      </svg>
       <span className="link-slide">{dark ? 'Dark' : 'Light'}</span>
     </button>
   );

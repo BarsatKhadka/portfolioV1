@@ -148,7 +148,10 @@ const technicalReports = [
 
 // A few notes I keep — kept short on purpose.
 const philosophyNotes = [
-  'We do not observe nature as it really is, but nature exposed to our methods of perception.'
+  {
+    text: 'We do not observe nature as it really is, but nature exposed to our methods of perception.',
+    source: 'after Werner Heisenberg',
+  },
 ];
 
 // Hero news — newest first.
@@ -245,6 +248,16 @@ const STATUS_META = {
   accepted: { label: 'Accepted', fg: VERMILLION },
   'under review': { label: 'Under review', fg: 'var(--text)' },
 };
+
+// The arrow that marks an outbound link: drawn, because none of the four
+// faces this page ships carries one.
+function ExternalMark() {
+  return (
+    <svg aria-hidden="true" width="9" height="9" viewBox="0 0 10 10" fill="none" className="inline-block mr-2 align-baseline">
+      <path d="M2 8 8 2M3.4 2H8v4.6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 // The sidebar's kicker — the same small serif label the page uses elsewhere
 function SideLabel({ children, tone = 'var(--text)' }) {
@@ -1117,12 +1130,12 @@ export default function Home() {
                   <div className="text-[14px] leading-6 tracking-wide flex flex-wrap gap-x-6 gap-y-2" style={{ color: 'var(--muted)' }}>
                     {project.github && (
                       <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'inherit' }}>
-                        ↗ {project.github.replace('https://', '')}
+                        <ExternalMark />{project.github.replace('https://', '')}
                       </a>
                     )}
                     {project.link && (
                       <a href={project.link} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'inherit' }}>
-                        ↗ {project.link.replace('https://', '')}
+                        <ExternalMark />{project.link.replace('https://', '')}
                       </a>
                     )}
                   </div>
@@ -1171,7 +1184,7 @@ export default function Home() {
                   <p className="mb-3 max-w-[480px] text-[16px] leading-[1.75]">{project.description}</p>
                   {project.github && (
                     <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide text-[14px]" style={{ color: 'var(--muted)' }}>
-                      ↗ {project.github.replace('https://', '')}
+                      <ExternalMark />{project.github.replace('https://', '')}
                     </a>
                   )}
                 </li>
@@ -1241,8 +1254,13 @@ export default function Home() {
               {philosophyNotes.map((note, i) => (
                 <li key={i} className="relative pl-8">
                   <p className="m-0 text-[20px] leading-8" style={{ color: 'var(--text)', fontStyle: 'italic' }}>
-                    {note}
+                    {note.text}
                   </p>
+                  {note.source && (
+                    <p className="m-0 mt-2 text-[14px]" style={{ color: 'var(--faint)' }}>
+                      {note.source}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
