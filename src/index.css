@@ -50,17 +50,22 @@
 
   body {
     /* Sumi ink on washi paper */
-    --bg: #F6F3F8;
-    /* The pane is the page's own ground with a little of the page's own
-       accent folded in — same hue, same paper, one step darker. Derived from
-       the ink it went grey and the colour drained out; picked by hand it was a
-       lilac at a different temperature from the paper. This cannot be either. */
-    --rail: color-mix(in srgb, var(--accent) 9%, var(--bg));
-    --panel: rgba(26, 17, 36, 0.026);
-    --text: #1A1124;
-    --muted: rgba(26, 17, 36, 0.93);
-    --faint: rgba(26, 17, 36, 0.78);
-    --border: rgba(26, 17, 36, 0.10);
+    /* A stock with some body in it. At #F7F4EF the page was a hair off white,
+       and a hue laid that thin reads as faded rather than mixed — which is
+       what made the masthead look like grey paper. Deeper ground, same hue
+       family, and the value contrast against the ink does the work. */
+    --bg: #F0EBE3;
+    /* A tonal step, not a tinted box. The editorial convention for an aside
+       is 2–4% off the reading surface with no border; past that the panel adds
+       visual weight without adding structural information, which is what made
+       it read as a slab stuck to the page. It takes its hue from the ink, so
+       it cannot drift from the paper. */
+    --rail: color-mix(in srgb, var(--text) 5%, var(--bg));
+    --panel: rgba(33, 22, 48, 0.026);
+    --text: #211630;
+    --muted: rgba(33, 22, 48, 0.92);
+    --faint: rgba(33, 22, 48, 0.76);
+    --border: rgba(33, 22, 48, 0.10);
     /* Imperial aubergine. Royal in the literal sense, and rare enough on a
        technical page that it reads as a choice rather than a default — which
        the indigo and the claret before it did not. It carries the section
@@ -68,19 +73,19 @@
        nav's active rule; body prose and paper titles stay ink, so the reading
        column stays quiet. The ground and the rail carry the same hue at a
        fraction of the saturation, so the colour runs from the paper up. */
-    --accent: #4A2458;
-    --accent-2: #4A2458;
+    --accent: #4B2260;
+    --accent-2: #4B2260;
     /* The second half of the pairing. Purple and gold is the royal one, and it
        only stays royal if the gold is rationed — it marks what is live and
        nothing else, so it reads as a seal rather than decoration. */
-    --gilt: #85672A;
-    --hairline: rgba(26, 17, 36, 0.08);
+    --gilt: #7E6126;
+    --hairline: rgba(33, 22, 48, 0.08);
     --measure-prose: 560px;
     --measure-entry: 480px;
     --col-figure: 672px;
-    --plate-shadow: 0 1px 0 rgba(26, 17, 36, 0.10);
-    --plate-shadow-md: 0 14px 30px -16px rgba(26, 17, 36, 0.42), 1px 1px 0 rgba(26, 17, 36, 0.08);
-    --plate-shadow-lg: 0 26px 52px -30px rgba(26, 17, 36, 0.42);
+    --plate-shadow: 0 1px 0 rgba(33, 22, 48, 0.10);
+    --plate-shadow-md: 0 14px 30px -16px rgba(33, 22, 48, 0.42), 1px 1px 0 rgba(33, 22, 48, 0.08);
+    --plate-shadow-lg: 0 26px 52px -30px rgba(33, 22, 48, 0.42);
     /* Diagrams are drawn in black ink on white; the ground is a token so an
        undecoded plate never flashes as a slab of pure white at night. */
     --plate-ground: #FFFFFF;
@@ -114,7 +119,7 @@
 
     /* Quieter paper grain — barely there */
     background-image:
-      radial-gradient(rgba(26, 17, 36, 0.030) 0.5px, transparent 0.5px);
+      radial-gradient(rgba(33, 22, 48, 0.030) 0.5px, transparent 0.5px);
     background-size: 24px 24px;
     background-position: 0 0;
   }
@@ -129,37 +134,37 @@
 }
 
 :root[data-theme="dark"] body {
-  --bg: #14111A;
-  --rail: color-mix(in srgb, var(--accent) 11%, var(--bg));
-  --panel: rgba(234, 229, 238, 0.035);
-  --text: #F1EDF6;
-  --muted: rgba(241, 237, 246, 0.94);
-  --faint: rgba(241, 237, 246, 0.80);
-  --border: rgba(234, 229, 238, 0.15);
+  --bg: #16121C;
+  --rail: color-mix(in srgb, var(--text) 4.5%, var(--bg));
+  --panel: rgba(242, 237, 247, 0.035);
+  --text: #F2EDF7;
+  --muted: rgba(242, 237, 247, 0.94);
+  --faint: rgba(242, 237, 247, 0.80);
+  --border: rgba(242, 237, 247, 0.15);
   /* On night paper the aubergine has to come up to stay legible, so it lifts
      to a pale wisteria at the same hue. */
-  --accent: #C3A3D2;
-  --accent-2: #C3A3D2;
+  --accent: #C6A6D6;
+  --accent-2: #C6A6D6;
   --gilt: #CBA85F;
-  --hairline: rgba(234, 229, 238, 0.11);
+  --hairline: rgba(242, 237, 247, 0.11);
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
   --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
   --plate-ground: #CFC9BE;
 
   background-image:
-    radial-gradient(rgba(234, 229, 238, 0.035) 0.5px, transparent 0.5px);
+    radial-gradient(rgba(242, 237, 247, 0.035) 0.5px, transparent 0.5px);
 }
 
 /* .hero paints an opaque ground over the body, so it carries its own grain */
 :root[data-theme="dark"] .hero {
-  background-image: radial-gradient(rgba(234, 229, 238, 0.035) 0.5px, transparent 0.5px) !important;
+  background-image: radial-gradient(rgba(242, 237, 247, 0.035) 0.5px, transparent 0.5px) !important;
 }
 
 :root[data-theme="dark"] .hero-aura {
   background:
-    radial-gradient(52% 48% at 82% 12%, rgba(234, 229, 238, 0.055), transparent 70%),
-    radial-gradient(40% 40% at 8% 96%, rgba(234, 229, 238, 0.04), transparent 72%) !important;
+    radial-gradient(54% 50% at 82% 10%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(42% 42% at 8% 96%, color-mix(in srgb, var(--gilt) 6%, transparent), transparent 72%) !important;
 }
 
 /* The splash is painted for white paper, where multiply would sink it into the
@@ -351,7 +356,7 @@
 
 .hero {
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(26, 17, 36, 0.030) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(33, 22, 48, 0.030) 0.5px, transparent 0.5px);
   background-size: 24px 24px;
 }
 
@@ -359,9 +364,13 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Atmosphere, in the page's own colours. Mixed from the ink these were a
+     dark neutral, and a dark neutral laid over bone paper is simply grey —
+     which is what made the top of the page read as a different, greyer sheet
+     from the rest of it. Aubergine in one corner, gilt in the other. */
   background:
-    radial-gradient(52% 48% at 82% 12%, color-mix(in srgb, var(--text) 5%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 8% 96%, color-mix(in srgb, var(--text) 4%, transparent), transparent 72%);
+    radial-gradient(54% 50% at 82% 10%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
+    radial-gradient(42% 42% at 8% 96%, color-mix(in srgb, var(--gilt) 5%, transparent), transparent 72%);
 }
 
 .hero-name {

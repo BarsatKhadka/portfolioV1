@@ -809,8 +809,8 @@ export default function Home() {
             alt=""
             className="w-full h-auto block"
             style={{
-              opacity: 0.55,
-              filter: 'saturate(0.85) contrast(1.05) brightness(1.08) blur(0.5px)',
+              opacity: 0.66,
+              filter: 'saturate(1.18) contrast(1.06) brightness(1.04) blur(0.5px)',
               mixBlendMode: 'multiply',
               maskImage: 'radial-gradient(ellipse 50% 74% at 45% 44%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 20%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.03) 70%, rgba(0,0,0,0.005) 85%, transparent 100%)',
               WebkitMaskImage: 'radial-gradient(ellipse 50% 74% at 45% 44%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 20%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0.03) 70%, rgba(0,0,0,0.005) 85%, transparent 100%)',
