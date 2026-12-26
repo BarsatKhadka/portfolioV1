@@ -721,3 +721,27 @@ button:focus-visible {
   padding: 0.12em 0.34em;
   border-radius: 2px;
 }
+
+/* A code block that scrolls needs to say so. macOS hides overlay scrollbars,
+   so the only cue was a line sliced mid-glyph at the edge. */
+.code-block {
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--text) 30%, transparent) transparent;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+}
+
+.code-block::-webkit-scrollbar {
+  height: 8px;
+}
+
+.code-block::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text) 26%, transparent);
+  border-radius: 4px;
+}
+
+/* An inline chip should not push the punctuation that follows it away */
+.code-inline {
+  margin: 0 -0.08em;
+}

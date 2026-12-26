@@ -11,7 +11,7 @@ export default function SwiftCTSFigure({ title = 'The SwiftCTS pipeline' }) {
     { x: 0, w: 112, label: 'Placement data', sub: ['DEF · SAIF', 'timing paths'] },
     { x: 162, w: 128, label: 'Surrogate model', sub: ['power · wirelength', 'skew'] },
     { x: 340, w: 134, label: 'K-shot calibration', sub: ['once per design'] },
-    { x: 524, w: 148, label: 'NSGA-II search', sub: ['Pareto front, verified', 'in OpenROAD'] },
+    { x: 524, w: 148, label: 'NSGA-II search', sub: ['Pareto front, verified', 'in OpenROAD'], flat: 'Pareto front, verified in OpenROAD' },
   ];
 
   return (
@@ -25,7 +25,7 @@ export default function SwiftCTSFigure({ title = 'The SwiftCTS pipeline' }) {
             {i > 0 && <span aria-hidden="true" style={{ color: 'var(--faint)', marginRight: 8 }}>↓</span>}
             {st.label}
           </p>
-          <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--faint)' }}>{st.sub.join(' · ')}</p>
+          <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--faint)' }}>{st.flat || st.sub.join(' · ')}</p>
         </li>
       ))}
       <li>

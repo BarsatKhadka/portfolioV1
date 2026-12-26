@@ -301,7 +301,7 @@ function Head({ children, kicker }) {
 
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
-function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref }) {
+function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind }) {
   const Inner = (
     <>
       <h3
@@ -317,6 +317,14 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
         {year}
       </span>
       <span className="nums lg:hidden block mt-1 text-[14px]" style={{ color: 'var(--text)' }}>{year}</span>
+      {kind && (
+        <span
+          className="block mt-2 text-[13.5px] italic min-[1160px]:absolute min-[1160px]:right-0 min-[1160px]:top-[2px] min-[1160px]:mt-0 min-[1160px]:w-[88px] min-[1160px]:text-right"
+          style={{ color: 'var(--faint)' }}
+        >
+          {kind}
+        </span>
+      )}
       {children && (
         <p className="m-0 mt-2 text-[17px] leading-7 max-w-[448px]" style={{ color: 'var(--text)' }}>
           {children}
@@ -1168,25 +1176,21 @@ export default function Home() {
                   </div>
 
                   {project.title === 'Vinaya Journal' && (
-                    <figure className="mt-12 max-w-[672px] m-0 overflow-hidden" style={{ border: '1px solid var(--border)', background: 'var(--bg)', boxShadow: 'var(--plate-shadow-lg)' }}>
-                      <div className="flex items-center gap-1.5 px-3.5 py-2.5" style={{ borderBottom: '1px solid var(--border)' }}>
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: VERMILLION, display: 'inline-block' }} />
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--faint)', display: 'inline-block' }} />
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--faint)', display: 'inline-block' }} />
-                        <span className="ml-3 text-[11px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
-                          vinaya-journal.vercel.app
-                        </span>
-                      </div>
+                    <figure className="mt-12 m-0 max-w-[480px]">
                       <a href={project.link} target="_blank" rel="noopener noreferrer" className="block">
                         <img
                           src={projectImage}
                           alt="Vinaya Journal — offline-first AI journaling app"
                           loading="lazy"
                           decoding="async"
-                          className="w-full block"
-                          style={{ filter: 'grayscale(0.06) contrast(0.99)' }}
+                          className="figure-plate w-full block"
+                          style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
                         />
                       </a>
+                      <figcaption className="m-0 mt-4 text-[14px] leading-[1.7] max-w-[480px]" style={{ color: 'var(--text)' }}>
+                        <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>App</span>
+                        Journals are written and analysed on the machine they are written on; the model never leaves it.
+                      </figcaption>
                     </figure>
                   )}
                 </li>
@@ -1234,10 +1238,8 @@ export default function Home() {
 
             <ol className="list-none p-0 m-0 space-y-10">
               {publications.map((pub) => (
-                <IndexEntry key={pub.slug} to={`/blogs/${pub.slug}`} title={pub.title} year={pub.year}>
+                <IndexEntry key={pub.slug} to={`/blogs/${pub.slug}`} title={pub.title} year={pub.year} kind={pub.type}>
                   {pub.description}
-                  <span className="mx-1.5" style={{ color: 'var(--faint)' }}>·</span>
-                  <span>{pub.type}</span>
                 </IndexEntry>
               ))}
             </ol>
@@ -1331,7 +1333,12 @@ export default function Home() {
               </div>
             </div>
 
-          <footer data-reveal className="relative pb-24 lg:pb-32">
+        </main>
+
+
+      </div>
+
+      <footer data-reveal className="relative px-5 sm:px-8 lg:px-0 lg:ml-[496px] xl:ml-[528px] pb-24 lg:pb-32">
             <div className="max-w-[560px] pt-14">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka
@@ -1351,10 +1358,6 @@ export default function Home() {
               </p>
             </div>
           </footer>
-
-        </main>
-
-      </div>
     </div>
   );
 }
