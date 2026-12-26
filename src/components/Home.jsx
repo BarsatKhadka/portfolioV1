@@ -1571,24 +1571,24 @@ export default function Home() {
 
       </div>
 
-      <footer data-reveal className="page-footer relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
+      <footer data-reveal className="page-footer colophon relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
             {/* Centred: it is the page signing off, not another left-hung
               column, so it sits on the page's own axis. */}
           <div className="max-w-[560px] mx-auto pt-14 text-center">
-              <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--text)' }}>
+              <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--colophon-ink)' }}>
                 Barsat Khadka
-                <span style={{ fontFamily: DEVANAGARI, color: 'var(--faint)', marginLeft: 10, fontSize: 20, fontWeight: 400 }} lang="ne">बर्सत खड्का</span>
+                <span style={{ fontFamily: DEVANAGARI, color: 'var(--gilt)', marginLeft: 10, fontSize: 20, fontWeight: 400 }} lang="ne">बर्सत खड्का</span>
               </p>
-              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
+              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--colophon-ink)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
-                <span style={{ color: 'var(--faint)' }}>·</span>
+                <span style={{ color: 'var(--colophon-faint)' }}>·</span>
                 <a href="https://github.com/BarsatKhadka" target="_blank" rel="noopener noreferrer" className="link-slide">GitHub</a>
-                <span style={{ color: 'var(--faint)' }}>·</span>
+                <span style={{ color: 'var(--colophon-faint)' }}>·</span>
                 <a href="https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="link-slide">Scholar</a>
-                <span style={{ color: 'var(--faint)' }}>·</span>
+                <span style={{ color: 'var(--colophon-faint)' }}>·</span>
                 <a href="https://www.linkedin.com/in/barsat-khadka" target="_blank" rel="noopener noreferrer" className="link-slide">LinkedIn</a>
               </nav>
-              <p className="mt-8 text-[14px]" style={{ color: 'var(--text)' }}>
+              <p className="mt-8 text-[14px]" style={{ color: 'var(--colophon-faint)' }}>
                 open source, open science
               </p>
             </div>

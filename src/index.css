@@ -184,29 +184,10 @@
   -webkit-mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
 }
 
-/* With only the orb left, the art is an object rather than a wash, so the
-   frame follows it into the hero's empty middle. */
-:root[data-theme="dark"] .hero-splash {
-  left: 50% !important;
-  top: -1vh !important;
-  width: clamp(420px, 120vw, 760px) !important;
-}
-
-@media (min-width: 640px) {
-  :root[data-theme="dark"] .hero-splash {
-    left: 47.4% !important;
-    top: 0vh !important;
-    width: clamp(680px, 110vw, 1100px) !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  :root[data-theme="dark"] .hero-splash {
-    left: calc(var(--shell-x) + 0.424 * var(--shell-w)) !important;
-    top: 3vh !important;
-    width: clamp(800px, 70vw, 1440px) !important;
-  }
-}
+/* The splash sits in the same frame in both themes: the dark overrides
+   here existed because night used to show only the orb, cropped, and the
+   frame was recentred on it. The whole scene shows now, so the geometry is
+   the light geometry and the two modes line up. */
 
 /* The figure, brought back for the night rather than cropped out. Inverted at
    full strength he came back a bright ghost, which is why he was hidden; held
@@ -551,19 +532,17 @@ button:focus-visible {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--rail-w);
-  background: var(--rail);
   pointer-events: none;
   z-index: 0;
-  /* Dissolves on its right edge and eases in from the masthead, so it reads as
-     the paper being shaded on one side rather than a panel with four corners. */
-  -webkit-mask-image:
-    linear-gradient(90deg, #000 0, #000 calc(100% - 112px), transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 190px);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, #000 0, #000 calc(100% - 112px), transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 190px);
-  mask-composite: intersect;
+  /* No fill. The rail has been a tinted panel in four different mixes and it
+     read as a box pasted on the page every time — which is what the editorial
+     sources warn a mid-tint aside does: it adds visual weight without adding
+     structural information. The margin is now defined the other way they
+     allow, by one hairline and by the typographic register inside it. The
+     rule fades out at both ends so it has no corners to be a box with. */
+  border-right: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 190px, #000 calc(100% - 180px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 190px, #000 calc(100% - 180px), transparent 100%);
 }
 
 /* so the shaded margin stays behind everything the body holds */
@@ -905,4 +884,41 @@ button:focus-visible {
 
 .callout:hover path {
   opacity: 0.85;
+}
+
+/* The colophon. A light page with no deep field anywhere is refined but never
+   quite rich — the premium palettes all anchor on a dark, desaturated ground
+   somewhere, and the end of a page is where a book puts one. It runs the full
+   width beneath the rail and the reading column both, so the page closes on a
+   single plate rather than trailing off. */
+.colophon {
+  margin-left: 0;
+  margin-top: 96px;
+  padding-top: 8px;
+  background: var(--colophon-bg);
+  --colophon-bg: color-mix(in srgb, var(--accent) 88%, #0B0510);
+  --colophon-ink: #EFE8F2;
+  --colophon-faint: rgba(239, 232, 242, 0.76);
+  /* the plate is dark, so the metallic has to be the night value — the day
+     one is a dark bronze and would sink into it */
+  --gilt: #D6B36A;
+}
+
+:root[data-theme="dark"] .colophon {
+  /* at night the page is already dark, so the plate lifts rather than drops */
+  --colophon-bg: color-mix(in srgb, var(--accent) 16%, var(--bg));
+  --colophon-ink: var(--text);
+  --colophon-faint: var(--faint);
+}
+
+.colophon .link-slide {
+  color: var(--colophon-ink);
+}
+
+@media print {
+  .colophon {
+    background: none !important;
+    --colophon-ink: #000000 !important;
+    --colophon-faint: #333333 !important;
+  }
 }
