@@ -56,7 +56,71 @@ function prerendered() {
         }
         if (page.markdown) writeFileSync(join('dist', `${slug}.md`), page.markdown)
       }
-      if (pages.length) console.log(`  prerendered ${pages.length} pages into dist/`)
+      if (!pages.length) return
+
+      // Generated here rather than kept by hand in public/, so they cannot
+      // drift from what is actually published.
+      const ORIGIN = 'https://barsat.dev'
+      const today = new Date().toISOString().slice(0, 10)
+      const essays = pages.filter((p) => p.path !== '/')
+      const xml = (s) =>
+        String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+      // A feed. Writing with no feed is writing with one discovery channel
+      // missing: aggregators, readers and several crawlers look for it first.
+      const entries = essays
+        .map(
+          (p) => `  <entry>
+    <title>${xml(p.title.replace(/ · Barsat Khadka$/, ''))}</title>
+    <link href="${p.canonical}" />
+    <id>${p.canonical}</id>
+    <updated>${today}T00:00:00Z</updated>
+    <summary>${xml(p.description || '')}</summary>
+    <author><name>Barsat Khadka</name><uri>${ORIGIN}/</uri></author>
+  </entry>`
+        )
+        .join('\n')
+      writeFileSync(
+        'dist/feed.xml',
+        `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Barsat Khadka</title>
+  <subtitle>Essays and technical notes on machine learning for chip design, EDA, and interpretability.</subtitle>
+  <link href="${ORIGIN}/feed.xml" rel="self" />
+  <link href="${ORIGIN}/" />
+  <id>${ORIGIN}/</id>
+  <updated>${today}T00:00:00Z</updated>
+  <author><name>Barsat Khadka</name><uri>${ORIGIN}/</uri></author>
+${entries}
+</feed>
+`
+      )
+
+      // The sitemap follows the routes that exist, with a real lastmod.
+      const urls = pages
+        .map(
+          (p) => `  <url>
+    <loc>${p.canonical}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${p.path === '/' ? 'weekly' : 'yearly'}</changefreq>
+    <priority>${p.path === '/' ? '1.0' : '0.8'}</priority>
+  </url>`
+        )
+        .join('\n')
+      writeFileSync(
+        'dist/sitemap.xml',
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+      )
+
+      // llms-full.txt: the whole corpus in one file, for a retriever that
+      // would rather take one fetch than five.
+      const summary = existsSync('public/llms.txt') ? readFileSync('public/llms.txt', 'utf8') : ''
+      writeFileSync(
+        'dist/llms-full.txt',
+        [summary, ...essays.map((p) => (p.markdown || '').replace(/^<!--.*-->\n\n/, ''))].join('\n\n---\n\n')
+      )
+
+      console.log(`  prerendered ${pages.length} pages · feed.xml · sitemap.xml · llms-full.txt`)
     },
   }
 }

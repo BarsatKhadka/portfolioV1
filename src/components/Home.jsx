@@ -734,7 +734,6 @@ export default function Home() {
         'https://github.com/BarsatKhadka',
         'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en',
         'https://www.linkedin.com/in/barsat-khadka',
-        'https://arxiv.org/a/khadka_b_1',
         'https://orcid.org/0009-0000-0026-4960',
       ],
       // ORCID is the universal identifier for a researcher: the one string
@@ -1125,14 +1124,14 @@ export default function Home() {
                     बर्सत खड्का
                   </p>
 
-                  <p className="m-0 mt-3 flex items-start gap-1.5" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
+                  <p className="m-0 mt-3 flex items-start gap-2.5" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
                     <svg
                       aria-hidden="true"
-                      width="11"
-                      height="11"
+                      width="20"
+                      height="20"
                       viewBox="0 0 24 24"
                       fill="currentColor"
-                      style={{ flexShrink: 0, marginTop: '0.28em', color: 'var(--accent)' }}
+                      style={{ flexShrink: 0, marginTop: '-0.05em', color: 'var(--text)' }}
                     >
                       <path d="M12 1.6c-3.9 0-7 3.1-7 7 0 5.1 6.3 13.1 6.6 13.4a.5.5 0 0 0 .8 0c.3-.3 6.6-8.3 6.6-13.4 0-3.9-3.1-7-7-7Zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />
                     </svg>
