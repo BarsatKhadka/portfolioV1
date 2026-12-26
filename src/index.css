@@ -50,11 +50,12 @@
 
   body {
     /* Sumi ink on washi paper */
-    /* A stock with some body in it. At #F7F4EF the page was a hair off white,
-       and a hue laid that thin reads as faded rather than mixed — which is
-       what made the masthead look like grey paper. Deeper ground, same hue
-       family, and the value contrast against the ink does the work. */
-    --bg: #F0EBE3;
+    /* Coloured stock, not tinted white. #F0EBE3 was still a warm neutral: the
+       hue lived in the ink and the accent and the paper stayed out of it, so
+       the page read as uncoloured however deep the type got. This is the
+       aubergine family at paper weight — a real step down in value from white,
+       which is what keeps it from being the pale wash that reads cheap. */
+    --bg: #E2D9E1;
     /* A tonal step, not a tinted box. The editorial convention for an aside
        is 2–4% off the reading surface with no border; past that the panel adds
        visual weight without adding structural information, which is what made
@@ -78,7 +79,7 @@
     /* The second half of the pairing. Purple and gold is the royal one, and it
        only stays royal if the gold is rationed — it marks what is live and
        nothing else, so it reads as a seal rather than decoration. */
-    --gilt: #7E6126;
+    --gilt: #74591F;
     --hairline: rgba(33, 22, 48, 0.08);
     --measure-prose: 560px;
     --measure-entry: 480px;
@@ -180,8 +181,8 @@
    reaches zero by the figure's shoulder and above the desk line. */
 :root[data-theme="dark"] .hero-splash img:first-of-type {
   opacity: 0.82 !important;
-  mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
-  -webkit-mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 25% 48% at 58% 38%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 30%, rgba(0,0,0,0.74) 50%, rgba(0,0,0,0.4) 66%, rgba(0,0,0,0.14) 82%, rgba(0,0,0,0.03) 93%, transparent 100%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 25% 48% at 58% 38%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.95) 30%, rgba(0,0,0,0.74) 50%, rgba(0,0,0,0.4) 66%, rgba(0,0,0,0.14) 82%, rgba(0,0,0,0.03) 93%, transparent 100%) !important;
 }
 
 /* The splash sits in the same frame in both themes: the dark overrides
@@ -203,8 +204,8 @@
      warm light, which on a dark page is exactly the right reading. */
   filter: saturate(0.88) contrast(1.04) brightness(0.9) !important;
   mix-blend-mode: normal !important;
-  mask-image: radial-gradient(ellipse 13% 19% at 28% 60%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.5) 54%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.04) 88%, transparent 100%) !important;
-  -webkit-mask-image: radial-gradient(ellipse 13% 19% at 28% 60%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.5) 54%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.04) 88%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 33% 38% at 33% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.66) 56%, rgba(0,0,0,0.34) 72%, rgba(0,0,0,0.12) 86%, transparent 100%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 33% 38% at 33% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.66) 56%, rgba(0,0,0,0.34) 72%, rgba(0,0,0,0.12) 86%, transparent 100%) !important;
 }
 
 :root[data-theme="dark"] .sidebar {

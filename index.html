@@ -13,7 +13,7 @@
     <meta name="author" content="Barsat Khadka" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F3" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121110" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
 
     <link rel="canonical" href="https://barsatkhadka.com/" />
 
@@ -76,11 +76,13 @@
       // is one, the system's preference otherwise. No flash of the wrong paper.
       (function () {
         try {
+          // Night is the default. A visitor who has chosen keeps their choice;
+          // everyone else arrives on the dark page, whatever their OS prefers.
           var stored = localStorage.getItem('theme');
-          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = stored ? stored === 'dark' : true;
           document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>
