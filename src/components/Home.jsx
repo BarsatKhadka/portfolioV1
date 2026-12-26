@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import projectImage from '../assets/image.png';
 import canvasImage from './canvas.png';
-import myImage from './MyImage.webp';
+import portrait from './portrait.webp';
 import plateImage from './image.webp';
 import plateImage2 from './image2.webp';
 import heroSplash from './heroSplash.webp';
@@ -738,7 +738,7 @@ export default function Home() {
             <div className="pb-2">
               <div className="flex items-start gap-5">
                 <img
-                  src={myImage}
+                  src={portrait}
                   alt="Barsat Khadka"
                   width="120"
                   height="160"
@@ -748,7 +748,7 @@ export default function Home() {
                   style={{
                     width: 120,
                     height: 160,
-                    objectPosition: 'center 28%',
+                    objectPosition: 'center top',
                     filter: 'grayscale(0.15) contrast(1.02)',
                     boxShadow: 'var(--plate-shadow)',
                   }}
