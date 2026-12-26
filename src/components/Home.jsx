@@ -566,6 +566,37 @@ export default function Home() {
     fetchRepoStats();
   }, []);
 
+  // The papers, machine-readable. Built from the same array the section
+  // renders, so a paper added above cannot go missing here. A preprint under
+  // review says so and claims no venue — the markup must not assert an
+  // acceptance the page itself does not.
+  useEffect(() => {
+    const node = document.createElement('script');
+    node.type = 'application/ld+json';
+    node.dataset.generated = 'research';
+    node.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': research.map((item) => {
+        const accepted = item.status === 'accepted';
+        return {
+          '@type': 'ScholarlyArticle',
+          headline: item.title,
+          name: item.title,
+          author: item.authors.split(',').map((a) => ({
+            '@type': 'Person',
+            name: a.trim().replace(/^Dr\.\s*/, ''),
+          })),
+          url: item.link,
+          ...(accepted
+            ? { isPartOf: { '@type': 'PublicationEvent', name: item.venue } }
+            : { creativeWorkStatus: 'Preprint, under review' }),
+        };
+      }),
+    });
+    document.head.appendChild(node);
+    return () => node.remove();
+  }, []);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
