@@ -8,6 +8,7 @@ import plateImage from './image.webp';
 import plateImage2 from './image2.webp';
 import heroSplash from './heroSplash.webp';
 import personal1 from './personal1.webp';
+import ThemeToggle from './ThemeToggle';
 import figMechRL from './fig-mechrl.webp';
 import figSwiftCTS from './fig-swiftcts.webp';
 
@@ -244,35 +245,6 @@ const STATUS_META = {
   accepted: { label: 'Accepted', fg: VERMILLION },
   'under review': { label: 'Under review', fg: 'var(--text)' },
 };
-
-// Paper or night paper. The initial value is resolved in index.html before
-// first paint; this only flips it and remembers the choice.
-function ThemeToggle({ className = '' }) {
-  const [dark, setDark] = useState(() =>
-    typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
-  );
-
-  const flip = () => {
-    const next = dark ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch { /* private window */ }
-    setDark(!dark);
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={flip}
-      aria-pressed={dark}
-      aria-label={dark ? 'Dark theme. Switch to light.' : 'Light theme. Switch to dark.'}
-      className={`inline-flex items-center gap-2 text-[12px] ${className}`}
-      style={{ fontFamily: UI, color: 'var(--muted)' }}
-    >
-      <span aria-hidden="true" style={{ fontSize: 13, lineHeight: 1 }}>{dark ? '☾' : '☀'}</span>
-      <span className="link-slide">{dark ? 'Dark' : 'Light'}</span>
-    </button>
-  );
-}
 
 // The sidebar's kicker — the same small serif label the page uses elsewhere
 function SideLabel({ children, tone = 'var(--text)' }) {

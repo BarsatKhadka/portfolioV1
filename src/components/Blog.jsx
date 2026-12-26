@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle';
 
 export default function Blog() {
   const { slug } = useParams();
@@ -11,7 +13,7 @@ export default function Blog() {
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
 
           <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
-            August 2026 &bull; Technical
+            August 2026 · Technical
           </p>
 
           <p>
@@ -19,7 +21,7 @@ export default function Blog() {
             design flow, and released only the <strong>GDS</strong> &mdash; the geometry file a
             foundry would use to actually manufacture it. Every human-readable name was stripped
             along the way. Your job is to work out what the chip does and make its{' '}
-            <code className="font-mono text-[13px]">success</code> output go high.
+            <code className="code-inline">success</code> output go high.
           </p>
 
           <p>
@@ -32,24 +34,24 @@ export default function Blog() {
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What you actually get</h2>
 
           <p>
-            One file matters: <code className="font-mono text-[13px]">puzzle.gds</code>. It is
+            One file matters: <code className="code-inline">puzzle.gds</code>. It is
             1.4&nbsp;MB of rectangles &mdash; roughly 50,000 of them &mdash; describing about
-            200&nbsp;&times;&nbsp;353&nbsp;&micro;m of silicon in SkyWater&apos;s open 130&nbsp;nm
+            200&nbsp;&times;&nbsp;353&nbsp;&micro;m of silicon in SkyWater’s open 130&nbsp;nm
             process. No module names, no signal names, no comments. Just shapes on layers.
           </p>
 
           <p>The chip exposes six signals:</p>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li><code className="font-mono text-[13px]">clk</code>, <code className="font-mono text-[13px]">rst_n</code>, <code className="font-mono text-[13px]">enable</code> &mdash; the usual controls</li>
-            <li><code className="font-mono text-[13px]">I</code> &mdash; a one-bit serial input</li>
-            <li><code className="font-mono text-[13px]">O[7:0]</code> &mdash; an eight-bit output</li>
-            <li><code className="font-mono text-[13px]">success</code> &mdash; the &ldquo;you got it&rdquo; flag</li>
+            <li><code className="code-inline">clk</code>, <code className="code-inline">rst_n</code>, <code className="code-inline">enable</code> &mdash; the usual controls</li>
+            <li><code className="code-inline">I</code> &mdash; a one-bit serial input</li>
+            <li><code className="code-inline">O[7:0]</code> &mdash; an eight-bit output</li>
+            <li><code className="code-inline">success</code> &mdash; the &ldquo;you got it&rdquo; flag</li>
           </ul>
 
           <p>
             So it is a lock. You feed it bits and it decides. There is also a recording of somebody
-            entering a wrong answer, and a <code className="font-mono text-[13px]">warmup/</code>{' '}
+            entering a wrong answer, and a <code className="code-inline">warmup/</code>{' '}
             directory containing a small practice design <em>with its original source</em> &mdash;
             which turns out to be the most valuable file in the repository.
           </p>
@@ -64,7 +66,7 @@ export default function Blog() {
             &mdash; the pre-made logic bricks the chip is assembled from:
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`sky130_fd_sc_hd__nand2_2   at (177.10, 92.48)
 sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
 ... 726 more`}
@@ -77,8 +79,8 @@ sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
           </p>
 
           <p>
-            Better still, each cell&apos;s own drawing carries text labels naming its pins &mdash;{' '}
-            <code className="font-mono text-[13px]">&quot;A&quot;</code> at (175.005, 90.950), and
+            Better still, each cell’s own drawing carries text labels naming its pins &mdash;{' '}
+            <code className="code-inline">&quot;A&quot;</code> at (175.005, 90.950), and
             so on. So the entire problem collapses to one question:{' '}
             <strong>which pins are wired together?</strong> That, the flow really did erase.
           </p>
@@ -113,7 +115,7 @@ sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
 
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Did it work?</h3>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`cut li1 ->met1 : 19764/19764 bridged
 cut met1->met2 :  6869/6869  bridged
 cut met2->met3 :  3423/3423  bridged
@@ -145,7 +147,7 @@ cut met4->met5 :   108/108   bridged`}
             reliable.</strong>
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`nor3:   Y = !(A | B | C | !D)      <- nor3 has no D input
 nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
           </pre>
@@ -169,18 +171,18 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
           <p>
             The warm-up ships a small design run through the same flow, including its original
             Verilog, which says the design asserts its output when{' '}
-            <code className="font-mono text-[13px]">A + B == 496</code>. So: run the identical
+            <code className="code-inline">A + B == 496</code>. So: run the identical
             pipeline on the warm-up GDS, which has names stripped exactly like the puzzle, and check
             against the known answer. I tested all 65,536 input pairs.
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`ERRORS=0   S_high_count=15 (expected 15)`}
           </pre>
 
           <p>
             Zero mismatches. Fifteen is right: with eight-bit operands,{' '}
-            <code className="font-mono text-[13px]">a + b == 496</code> has exactly fifteen
+            <code className="code-inline">a + b == 496</code> has exactly fifteen
             solutions.
           </p>
 
@@ -188,19 +190,19 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
 
           <p>
             The provided VCD records a wrong attempt. Decoding the{' '}
-            <code className="font-mono text-[13px]">O</code> bus as ASCII gave the first real clue
+            <code className="code-inline">O</code> bus as ASCII gave the first real clue
             about the chip:
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`0x54 0x52 0x59 0x20 0x41 0x47 0x41 0x49 0x4E
   T    R    Y   ' '   A    G    A    I    N`}
           </pre>
 
           <p>
             The chip talks back. So I replayed the same stimulus through my reconstruction and
-            compared <code className="font-mono text-[13px]">O</code> and{' '}
-            <code className="font-mono text-[13px]">success</code> at every sample:{' '}
+            compared <code className="code-inline">O</code> and{' '}
+            <code className="code-inline">success</code> at every sample:{' '}
             <strong>0 mismatches over 624 golden samples</strong>, same characters at the same clock
             ticks.
           </p>
@@ -212,7 +214,7 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             the official SkyWater cell models, with none of my own code in the loop:
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`== warm-up netlist vs known answer, all 65536 pairs ==
 ERRORS=0  S_high_count=15 (expected 15)
 
@@ -225,7 +227,7 @@ VCD wrong input: success=0  message="TRY AGAIN"`}
 
           <p>Reading clock edges out of the VCD makes the interface obvious:</p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`edges 0-2    rst_n = 0            reset
 edge  3      rst_n = 1
 edges 4-124  enable = 1           <- 121 bits shifted in on I
@@ -234,7 +236,7 @@ edge  125    enable = 0           <- message begins immediately`}
 
           <p>
             <strong>121 input bits.</strong> Tracing back from{' '}
-            <code className="font-mono text-[13px]">success</code> shows a sticky flag whose set
+            <code className="code-inline">success</code> shows a sticky flag whose set
             condition is a wide AND tree &mdash; and that tree decomposes into two groups of{' '}
             <em>eleven</em> near-identical two-bit comparisons, each checking a counter equals two.
             Eleven of one thing, eleven of another, everything compared against two. I did not read
@@ -258,7 +260,7 @@ edge  125    enable = 0           <- message begins immediately`}
             I unrolled the netlist over 129 clock cycles and Tseitin-encoded every gate from its
             primitive structure, giving a gate-exact CNF of <strong>370,618 clauses</strong> over{' '}
             <strong>109,256 variables</strong>, plus one extra clause:{' '}
-            <code className="font-mono text-[13px]">success = 1</code>.
+            <code className="code-inline">success = 1</code>.
           </p>
 
           <p>
@@ -266,7 +268,7 @@ edge  125    enable = 0           <- message begins immediately`}
             and re-solving returned UNSAT &mdash; the key is unique.
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`cycle 121 | 0x28 '('  success=1
 cycle 122 | 0x2a '*'  success=1
 cycle 123 | 0x20 ' '  success=1
@@ -288,7 +290,7 @@ cycle 135 | 0x29 ')'  success=1`}
 
           <p>Then I looked at the key itself. <strong>121 = 11 &times; 11.</strong></p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`. . . . . . . * . * .
 * . . . . * . . . . .
 . . . . . . . * . * .
@@ -315,14 +317,14 @@ cycle 135 | 0x29 ')'  success=1`}
 
           <p>
             Star Battle also needs irregular regions, two stars each. Those are baked into the
-            chip&apos;s logic, so I extracted them by probing: shift in a grid with a single star at
+            chip’s logic, so I extracted them by probing: shift in a grid with a single star at
             cell <em>i</em>, diff the 92-bit flop state against the empty grid, repeat for all 121
             cells. Cells feeding the same counter belong to the same region.
           </p>
 
           <p>Eleven flops partition the 121 cells exactly, with nothing left over:</p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`A A A A A B B C D D E
 A A F A A B C C D D E
 A A F B B B B C C D E
@@ -349,7 +351,7 @@ B J J K E E E E E E E`}
             the standard rules, and made no reference to the circuit at all.
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`independent Star Battle solutions: 1
 matches chip solution: True`}
           </pre>
@@ -368,12 +370,12 @@ matches chip solution: True`}
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
-            <li><code className="font-mono text-[13px]">TRY AGAIN</code> &mdash; any ordinary wrong grid</li>
-            <li><code className="font-mono text-[13px]">EMPTY SKY</code> &mdash; all 121 bits zero</li>
-            <li><code className="font-mono text-[13px]">BIG BANG</code> &mdash; all 121 bits one</li>
-            <li><code className="font-mono text-[13px]">(* TWO STARS *)</code> &mdash; the correct grid</li>
+            <li><code className="code-inline">TRY AGAIN</code> &mdash; any ordinary wrong grid</li>
+            <li><code className="code-inline">EMPTY SKY</code> &mdash; all 121 bits zero</li>
+            <li><code className="code-inline">BIG BANG</code> &mdash; all 121 bits one</li>
+            <li><code className="code-inline">(* TWO STARS *)</code> &mdash; the correct grid</li>
             <li>
-              <code className="font-mono text-[13px]">TWO&quot;NOT TOUCH</code> &mdash; the alternate
+              <code className="code-inline">TWO&quot;NOT TOUCH</code> &mdash; the alternate
               name for Star Battle, encoded in the output generator but{' '}
               <strong>unreachable from any input</strong>. I proved that with SAT: constrain the
               output bus to those bytes over a free starting state and it is satisfiable; do the
@@ -384,9 +386,9 @@ matches chip solution: True`}
 
           <p>
             There are quieter ones too. The provided VCD is dated{' '}
-            <code className="font-mono text-[13px]">Sat Dec 31 23:59:60 2016</code> &mdash; a real
+            <code className="code-inline">Sat Dec 31 23:59:60 2016</code> &mdash; a real
             leap second &mdash; and its version field reads &ldquo;Leave no stone unturned!&rdquo;.
-            And the warm-up&apos;s magic constant, 496, is the third perfect number.
+            And the warm-up’s magic constant, 496, is the third perfect number.
           </p>
 
 
@@ -409,7 +411,7 @@ matches chip solution: True`}
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Tools</h2>
 
           <p>
-            Everything is free and open source, which is clearly deliberate on Jane Street&apos;s
+            Everything is free and open source, which is clearly deliberate on Jane Street’s
             part: <strong>gdstk</strong> to read and flatten the GDS, <strong>shapely</strong> for
             geometry and spatial indexing, the <strong>SkyWater sky130 PDK</strong> for cell
             semantics, <strong>python-sat</strong> with CaDiCaL for solving,{' '}
@@ -445,7 +447,7 @@ matches chip solution: True`}
 
           {/* ── Human intro ── */}
           <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
-            April 2026 &bull; Essay
+            April 2026 · Essay
           </p>
 
           <p>
@@ -462,7 +464,7 @@ matches chip solution: True`}
 
 
           {/* ── What is AGI ── */}
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">First, what are we even talking about?</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>First, what are we even talking about?</h2>
 
           <p>
             AGI — Artificial General Intelligence — is one of those terms that everyone uses and nobody fully agrees on. So let me be honest about what I mean when I use it, because the definition shapes the whole argument.
@@ -482,7 +484,7 @@ matches chip solution: True`}
 
 
           {/* ── What RL actually is ── */}
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">What traditional RL actually does</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What traditional RL actually does</h2>
 
           <p>
             At its core, reinforcement learning is elegant and simple: an agent acts in an environment, receives a scalar reward signal, and updates its behavior to maximize the expected sum of future rewards. That’s it. Everything else — policy gradients, Q-learning, actor-critic methods, PPO — is engineering layered on top of that loop.
@@ -494,9 +496,9 @@ matches chip solution: True`}
 
 
           {/* ── The problems ── */}
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">The problems — one by one</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The problems — one by one</h2>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">1. The reward specification problem</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>1. The reward specification problem</h3>
 
           <p>
             Every RL system needs someone to define what “good” looks like as a scalar number. This sounds trivial. It is not. The economist Charles Goodhart captured it in what became Goodhart’s Law: <em>when a measure becomes a target, it ceases to be a good measure.</em>
@@ -510,7 +512,7 @@ matches chip solution: True`}
             Now scale this problem up. What reward do you specify for “be a good general assistant”? For “understand the world”? For “be curious”? Human values aren’t a scalar. They’re a tangled, context-dependent, culturally-embedded web of preferences, and we don’t know how to compress them into a number without losing everything important.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">2. Sample inefficiency</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>2. Sample inefficiency</h3>
 
           <p>
             AlphaGo needed roughly 30 million games of self-play before it surpassed world-champion human players. A child can learn the rules of Go in an afternoon and be playing reasonably within a few days. The human brain runs on about 20 watts. A data center runs on megawatts.
@@ -524,7 +526,7 @@ matches chip solution: True`}
             This might improve with better algorithms. But the degree of improvement required isn’t incremental — it’s many orders of magnitude. That suggests the gap isn’t about optimization efficiency. It’s architectural.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">3. Brittle generalization</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>3. Brittle generalization</h3>
 
           <p>
             Train an RL agent to walk on flat terrain. Change the floor texture slightly — it falls over. Move the goal one meter to the left — it fails. This is not a caricature: it is the consistent, documented result across years of robotics and game-playing RL research.
@@ -538,7 +540,7 @@ matches chip solution: True`}
             Humans, meanwhile, generalize effortlessly across contexts that share underlying structure, even when the surface features are completely different. This is because we reason about causes, not just correlations.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">4. No causal understanding</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>4. No causal understanding</h3>
 
           <p>
             Judea Pearl, the computer scientist and philosopher who developed the mathematical theory of causation, draws a hierarchy: association (seeing), intervention (doing), and counterfactual (imagining). Traditional RL operates almost entirely at the first level. It sees correlations between states, actions, and rewards. It can intervene — that’s what taking an action is — but it cannot reason about counterfactuals in the way humans naturally do.
@@ -552,7 +554,7 @@ matches chip solution: True`}
             Without causal reasoning, you cannot have genuine planning. You can have lookahead search (which is what tree-search methods like AlphaZero do), but that requires a perfect simulator — another thing the real world doesn’t provide.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">5. The transfer problem</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>5. The transfer problem</h3>
 
           <p>
             A system that learns to play Go cannot play chess. A system that learns to manipulate blocks cannot fold laundry. Every new task requires starting from scratch, with millions of samples, and a new reward function.
@@ -562,7 +564,7 @@ matches chip solution: True`}
             AGI, by definition, must transfer knowledge across domains. Humans do this constantly — we apply game theory to salary negotiations, use cooking intuitions in chemistry labs, and understand new languages by analogy to ones we already know. The machinery that enables this transfer is not a reward signal. It’s something closer to a structured, compositional, symbolic-ish world model built over a lifetime of embodied experience.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">6. The environment stationarity assumption</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>6. The environment stationarity assumption</h3>
 
           <p>
             MDPs assume the environment’s transition and reward functions are fixed. The real world is not stationary. Other agents are learning and adapting. Social contexts shift. Physical conditions change. Goals evolve. An agent optimizing against a fixed world model will, over time, be optimizing against a fiction.
@@ -574,7 +576,7 @@ matches chip solution: True`}
 
 
           {/* ── What AGI requires ── */}
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">What AGI actually requires</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What AGI actually requires</h2>
 
           <p>
             I want to be careful not to just list problems without gesturing at what a solution might look like. My read, after absorbing a lot of research across cognitive science, AI, and philosophy of mind, is something like this:
@@ -600,7 +602,7 @@ matches chip solution: True`}
 
 
           {/* ── What might work ── */}
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">So what might actually work?</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>So what might actually work?</h2>
 
           <p>
             I don’t have a clean answer here — if I did, I’d be writing a paper, not an essay. But I think the most promising threads combine elements that traditional RL explicitly does not have:
@@ -620,7 +622,7 @@ matches chip solution: True`}
 
 
           {/* ── Conclusion ── */}
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">The uncomfortable conclusion</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The uncomfortable conclusion</h2>
 
           <p>
             I want to end with the thing I actually believe, stated plainly: reinforcement learning is a tool for solving well-specified optimization problems in known environments. It is a remarkable tool. It has produced systems that beat the best humans at Go, Dota 2, and StarCraft. It will continue to produce remarkable engineering achievements.
@@ -709,7 +711,7 @@ matches chip solution: True`}
           </p>
 
           <p>
-            👉 <a href="https://gitlab.com/surfer-project/wave2saif" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>Download wave2saif here</a>
+            <a href="https://gitlab.com/surfer-project/wave2saif" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>Download wave2saif here</a>
           </p>
 
           <p>
@@ -735,7 +737,7 @@ matches chip solution: True`}
           <h4 className="text-lg lg:text-xl font-semibold mt-4 mb-2">1. Compilation</h4>
           <p className="mb-2">We combine the testbench, the design netlist, and the standard cell behavioral models.</p>
           
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`iverilog -o sim_gate.out \\
     -DFUNCTIONAL -DUNIT_DELAY=#1 \\
     testbench.v \\
@@ -747,7 +749,7 @@ matches chip solution: True`}
           <h4 className="text-lg lg:text-xl font-semibold mt-4 mb-2">2. Execution</h4>
           <p className="mb-2">We run the compiled executable. The testbench must be set up to dump VCD data (usually using $dumpfile and $dumpvars system tasks in Verilog).</p>
           
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`vvp sim_gate.out`}
           </pre>
 
@@ -761,7 +763,7 @@ matches chip solution: True`}
             This is where wave2saif shines. It reads the massive time-domain VCD file and calculates the toggle statistics needed for SAIF.
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`/path/to/wave2saif -o design.saif output.vcd`}
           </pre>
 
@@ -783,7 +785,7 @@ matches chip solution: True`}
             Review the script below to see how it orchestrates the command-line tools we just discussed.
           </p>
 
-          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
+          <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`import os
 import subprocess
 import sys
@@ -932,6 +934,14 @@ print(f"SAIF file generated at: {SAIF_FILE}")
 
   const currentBlog = blogContent[slug];
 
+  // Each essay names its own tab; a reader arriving from arXiv should see the
+  // piece's title, not the site's.
+  useEffect(() => {
+    const previous = document.title;
+    if (currentBlog) document.title = `${currentBlog.title} · Barsat Khadka`;
+    return () => { document.title = previous; };
+  }, [currentBlog]);
+
   if (!currentBlog) {
     return (
       <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
@@ -953,19 +963,21 @@ print(f"SAIF file generated at: {SAIF_FILE}")
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
-      <div className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 680 }}>
-        {/* Back to Home Link */}
-        <Link 
-          to="/" 
-          className="link-slide inline-flex items-center gap-2 mb-12 text-[14px]"
-          style={{ color: 'var(--muted)' }}
-        >
-          <span aria-hidden="true">←</span>
-          <span>Back</span>
-        </Link>
+      <a href="#essay" className="skip-link">Skip to content</a>
+      <main className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 680 }}>
+        <div className="mb-12 flex items-baseline justify-between gap-6">
+          <Link
+            to="/"
+            className="link-slide inline-flex items-center gap-2 text-[14px]"
+            style={{ color: 'var(--muted)' }}
+          >
+            <span aria-hidden="true">←</span>
+            <span>Barsat Khadka</span>
+          </Link>
+          <ThemeToggle />
+        </div>
 
-        {/* Blog Content */}
-        <article className="prose prose-lg max-w-none">
+        <article id="essay">
           <h1
             className="mb-8 text-[32px] lg:text-[40px] leading-[1.12]"
             style={{ fontWeight: 600, letterSpacing: '-0.022em' }}
@@ -975,7 +987,13 @@ print(f"SAIF file generated at: {SAIF_FILE}")
 
           {currentBlog.content}
         </article>
-      </div>
+
+        <footer className="mt-24 pt-10 text-[14px]" style={{ color: 'var(--faint)' }}>
+          <Link to="/" className="link-slide" style={{ color: 'var(--accent)' }}>
+            Back to the index
+          </Link>
+        </footer>
+      </main>
     </div>
   );
 }

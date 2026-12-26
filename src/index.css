@@ -710,3 +710,13 @@ button:focus-visible {
   text-decoration-color: color-mix(in srgb, currentColor 34%, transparent);
   color: var(--accent);
 }
+
+/* Inline code sits inside a line of serif prose, so it takes its size from
+   that line rather than a fixed pixel value. */
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  padding: 0.12em 0.34em;
+  border-radius: 2px;
+}
