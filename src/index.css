@@ -483,7 +483,9 @@ button:focus-visible {
 .paper::before {
   content: '';
   position: absolute;
-  inset: -18px -16px;
+  /* Bleeds left into the empty gutter only: a right-hand bleed pushed the
+     document 16px wide at the widths where the column has no slack. */
+  inset: -18px 0 -18px -16px;
   border-radius: 3px;
   background-color: transparent;
   transition: background-color 200ms ease;
