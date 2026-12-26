@@ -648,6 +648,7 @@ export default function Home() {
 
           {/* News */}
           <aside
+            aria-label="News"
             className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 border-t min-[1120px]:border-t-0 pt-7 min-[1120px]:pt-1"
             style={{ borderColor: 'var(--hairline)', animationDelay: '0.9s' }}
           >
@@ -683,7 +684,7 @@ export default function Home() {
 
         {/* Bottom — contents index */}
         <div className="hero-fade relative z-10 flex flex-wrap items-end justify-between gap-y-4 gap-x-8 border-t pt-5" style={{ borderColor: 'var(--hairline)', animationDelay: '1s' }}>
-          <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {[
               { id: 'about', n: 'i', label: 'Currently' },
               { id: 'research', n: 'ii', label: 'Research' },
@@ -865,7 +866,7 @@ export default function Home() {
             </div>
 
             {/* Navigation */}
-            <nav className="mb-8">
+            <nav aria-label="Contents" className="mb-8">
               <ul className="space-y-1.5">
                 {[
                   { id: 'about', label: 'Currently', num: 'i' },
@@ -1324,7 +1325,7 @@ export default function Home() {
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: VERMILLION, marginLeft: 10, fontSize: 19 }} lang="ne">बर्सत खड्का</span>
               </p>
-              <nav className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
+              <nav aria-label="Elsewhere" className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://github.com/BarsatKhadka" target="_blank" rel="noopener noreferrer" className="link-slide">GitHub</a>
@@ -1343,6 +1344,7 @@ export default function Home() {
 
         {/* Right Sidebar — marginalia */}
         <aside
+          aria-label="Notes in the margin"
           className="hidden min-[1120px]:block w-[224px] xl:w-[264px] 2xl:w-[300px] flex-shrink-0 pl-8 pr-5 lg:pr-10 pt-8 lg:pt-14 text-sm"
           style={{ borderLeft: '1px solid var(--hairline)' }}
         >
