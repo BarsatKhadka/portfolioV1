@@ -133,7 +133,7 @@ const technicalReports = [
     href: '/POLYRHYTHM-paper.pdf',
     venue: 'Jane Street "Can you design a chip?" challenge · Tiny Tapeout IHP 130 nm CMOS5L',
     year: 'Dec 2026',
-    image: '/polyrhythm_architecture.png'
+    image: '/polyrhythm_architecture.webp'
   },
   {
     title: 'CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator',
@@ -299,6 +299,8 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
         <img
           src={image}
           alt={imageAlt || ''}
+          width="1800"
+          height="897"
           loading="lazy"
           decoding="async"
           className="mt-3.5 w-full rounded-sm"
@@ -1097,6 +1099,8 @@ export default function Home() {
                           <img
                             src={item.figure}
                             alt={`Figure 1 from ${item.title}`}
+                            width="1600"
+                            height="800"
                             loading="lazy"
                             decoding="async"
                             className="figure-plate w-full h-auto block"
