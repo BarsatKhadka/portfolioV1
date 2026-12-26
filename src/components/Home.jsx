@@ -241,6 +241,35 @@ const STATUS_META = {
   'under review': { label: 'Under review', seal: false, fg: 'var(--faint)', bg: 'transparent', bd: 'var(--hairline)' },
 };
 
+// Paper or night paper. The initial value is resolved in index.html before
+// first paint; this only flips it and remembers the choice.
+function ThemeToggle({ className = '' }) {
+  const [dark, setDark] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
+  );
+
+  const flip = () => {
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch { /* private window */ }
+    setDark(!dark);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={flip}
+      aria-pressed={dark}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      className={`inline-flex items-center gap-2 text-[12px] ${className}`}
+      style={{ fontFamily: UI, color: 'var(--muted)' }}
+    >
+      <span aria-hidden="true" style={{ fontSize: 13, lineHeight: 1 }}>{dark ? '☾' : '☀'}</span>
+      <span className="link-slide">{dark ? 'Dark' : 'Light'}</span>
+    </button>
+  );
+}
+
 // The sidebar's kicker — the same small serif label the page uses elsewhere
 function SideLabel({ children, tone = 'var(--muted)', mark = false }) {
   return (
@@ -704,11 +733,11 @@ export default function Home() {
         <div className="hero-fade relative z-10 flex flex-wrap items-end justify-between gap-y-4 gap-x-8 border-t pt-5" style={{ borderColor: 'var(--hairline)', animationDelay: '1s' }}>
           <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {[
-              { id: 'about', n: 'i', label: 'Currently' },
-              { id: 'research', n: 'ii', label: 'Research' },
-              { id: 'projects', n: 'iii', label: 'Projects' },
-              { id: 'publications', n: 'iv', label: 'Writing' },
-              { id: 'philosophy', n: 'v', label: 'Philosophy' },
+              { id: 'about', label: 'Currently' },
+              { id: 'research', label: 'Research' },
+              { id: 'projects', label: 'Projects' },
+              { id: 'publications', label: 'Writing' },
+              { id: 'philosophy', label: 'Philosophy' },
             ].map((s) => {
               const active = activeSection === s.id;
               return (
@@ -720,7 +749,6 @@ export default function Home() {
                 className="hero-nav-link group inline-flex items-baseline gap-2 py-2 text-[12.5px] sm:text-[13px] tracking-[0.04em]"
                 style={{ color: 'var(--muted)', fontFamily: UI }}
               >
-                <span style={{ fontFamily: SERIF, fontStyle: 'italic', color: VERMILLION, letterSpacing: 0, fontSize: 12 }}>{s.n}</span>
                 <span className="link-slide" style={{ color: 'var(--text)' }}>{s.label}</span>
               </button>
               );
@@ -733,11 +761,11 @@ export default function Home() {
 
         {/* Left Sidebar */}
         <aside className="sidebar w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0 lg:border-r border-[color:var(--hairline)]">
-          <div className="px-5 sm:px-8 lg:px-10 pt-10 lg:pt-16 pb-14">
+          <div className="sidebar-inner px-5 sm:px-8 lg:px-10 pt-10 lg:pt-14 pb-12">
 
             {/* Masthead band — the portrait and the identity as two boxes of one height.
                 It pins; the dossier below it scrolls away with the page. */}
-            <div className="sidebar-pin pb-6" style={{ borderBottom: '1px solid var(--hairline)' }}>
+            <div className="pb-6" style={{ borderBottom: '1px solid var(--hairline)' }}>
               <div className="flex items-start gap-5">
                 <img
                   src={myImage}
@@ -807,12 +835,12 @@ export default function Home() {
               <nav aria-label="Contents" className="hidden lg:block mt-7">
                 <ul className="list-none p-0 m-0 space-y-2">
                   {[
-                    { id: 'about', label: 'Currently', num: 'i' },
-                    { id: 'research', label: 'Research', num: 'ii' },
-                    { id: 'projects', label: 'Projects', num: 'iii' },
-                    { id: 'publications', label: 'Writing', num: 'iv' },
-                    { id: 'philosophy', label: 'Philosophy', num: 'v' },
-                  ].map(({ id, label, num }) => {
+                    { id: 'about', label: 'Currently' },
+                    { id: 'research', label: 'Research' },
+                    { id: 'projects', label: 'Projects' },
+                    { id: 'publications', label: 'Writing' },
+                    { id: 'philosophy', label: 'Philosophy' },
+                  ].map(({ id, label }) => {
                     const active = activeSection === id;
                     return (
                       <li key={id}>
@@ -824,20 +852,16 @@ export default function Home() {
                           style={{ color: active ? 'var(--text)' : 'var(--muted)' }}
                         >
                           <span
-                            className="w-5 text-right shrink-0"
-                            style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: active ? VERMILLION : 'var(--muted)' }}
-                          >
-                            {num}
-                          </span>
+                            aria-hidden="true"
+                            className="shrink-0"
+                            style={{ width: 14, height: 1, background: active ? VERMILLION : 'var(--hairline)', alignSelf: 'center' }}
+                          />
                           <span
                             className="transition-all"
                             style={{ fontWeight: active ? 500 : 400, fontSize: 16, letterSpacing: '-0.01em', lineHeight: 1.25 }}
                           >
                             {label}
                           </span>
-                          {active && (
-                            <span aria-hidden="true" style={{ width: 18, height: 1, background: VERMILLION, marginLeft: 6, alignSelf: 'center' }} />
-                          )}
                         </a>
                       </li>
                     );
@@ -848,7 +872,7 @@ export default function Home() {
 
             {/* ── Dossier ─────────────────────────────────────────────── */}
 
-            <div className="mt-10">
+            <div className="mt-9">
               <SideLabel>Studying at</SideLabel>
               <div className="flex items-start gap-3.5">
                 <img
@@ -891,30 +915,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-10 pt-10" style={{ borderTop: '1px solid var(--hairline)' }}>
-              <SideLabel>Formerly</SideLabel>
-              <ol className="list-none p-0 m-0 space-y-5">
-                {formerRoles.map((x) => (
-                  <li key={x.role}>
-                    <p className="m-0" style={{ fontSize: 13, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em', color: 'var(--text)' }}>
-                      {x.role}
-                    </p>
-                    <p className="m-0 mt-[2px] text-[12px] leading-[1.35]" style={{ color: 'var(--muted)' }}>{x.org}</p>
-                    {x.detail && (
-                      <p className="nums m-0 mt-[2px] text-[11px] leading-[1.4]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="mt-10 pt-10" style={{ borderTop: '1px solid var(--hairline)' }}>
-              <SideLabel>Research interests</SideLabel>
-              <ul className="list-none p-0 m-0 space-y-1.5">
-                {researchInterests.map((r) => (
-                  <li key={r} className="text-[12.5px] leading-[1.45]" style={{ color: 'var(--text)' }}>{r}</li>
-                ))}
-              </ul>
+            <div className="mt-9 pt-7" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <ThemeToggle />
             </div>
 
           </div>
@@ -981,6 +983,7 @@ export default function Home() {
               </li>
             </ul>
 
+
             {/* Opener */}
             <div className="text-[17px] lg:text-[18px] leading-[1.78] max-w-[560px]">
               <p className="m-0">
@@ -989,6 +992,34 @@ export default function Home() {
                 mostly early Buddhism and Stoicism (I love Marcus Aurelius). I like
                 those who live by their philosophy.
               </p>
+            </div>
+
+            {/* The record that used to sit in the margin */}
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 max-w-[672px]">
+              <div>
+                <SideLabel>Formerly</SideLabel>
+                <ol className="list-none p-0 m-0 space-y-4">
+                  {formerRoles.map((x) => (
+                    <li key={x.role}>
+                      <p className="m-0" style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.35, letterSpacing: '-0.01em', color: 'var(--text)' }}>
+                        {x.role}
+                      </p>
+                      <p className="m-0 mt-0.5 text-[13px] leading-[1.4]" style={{ color: 'var(--muted)' }}>{x.org}</p>
+                      {x.detail && (
+                        <p className="nums m-0 mt-0.5 text-[12px] leading-[1.45]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <SideLabel>Research interests</SideLabel>
+                <ul className="list-none p-0 m-0 space-y-2">
+                  {researchInterests.map((r) => (
+                    <li key={r} className="text-[14.5px] leading-[1.45]" style={{ color: 'var(--text)' }}>{r}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </section>
 

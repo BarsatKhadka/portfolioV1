@@ -65,12 +65,14 @@
      Same ink-on-paper logic, inverted: a warm near-black ground, bone-white
      text, and the vermilion seal pushed brighter so it still reads as a seal
      rather than a smudge. Only the tokens change; no component knows. */
-  @media (prefers-color-scheme: dark) {
-    html {
+/* ── Night paper ────────────────────────────────────────────────────────
+   Driven by [data-theme] on the root, set before first paint by a snippet
+   in index.html, so the choice can be the system's or the reader's. */
+:root[data-theme="dark"] {
       background-color: #121110;
     }
 
-    body {
+:root[data-theme="dark"] body {
       --bg: #121110;
       --panel: rgba(240, 234, 222, 0.035);
       --text: #EDE7DA;
@@ -88,32 +90,32 @@
         radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
     }
 
-    /* .hero paints an opaque ground over the body, so it carries its own grain */
+:root[data-theme="dark"] /* .hero paints an opaque ground over the body, :root[data-theme="dark"] so it carries its own grain */
     .hero {
       background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px) !important;
     }
 
-    .hero-aura {
+:root[data-theme="dark"] .hero-aura {
       background:
         radial-gradient(52% 48% at 82% 12%, rgba(226, 113, 77, 0.10), transparent 70%),
         radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%) !important;
     }
 
-    /* The splash is painted for white paper: multiply would sink it into the
-       ground, so invert it and let it glow faintly instead.
+:root[data-theme="dark"] /* The splash is painted for white paper: multiply would sink it into the
+       ground, :root[data-theme="dark"] so invert it and let it glow faintly instead.
 
        But inverting flips the subject: the seated figure is a near-black
-       silhouette on paper, so it comes back as a pale grey ghost, while the
-       orb — pale on paper, ringed with deep blue wash — is what actually
+       silhouette on paper, :root[data-theme="dark"] so it comes back as a pale grey ghost, :root[data-theme="dark"] while the
+       orb — pale on paper, :root[data-theme="dark"] ringed with deep blue wash — is what actually
        lights up. Dark mode keeps the orb and lets the figure go. */
     .hero-splash img {
       filter: invert(0.92) hue-rotate(190deg) saturate(0.62) contrast(1.42) brightness(1.08) !important;
       mix-blend-mode: screen !important;
     }
 
-    /* Mask recentred on the orb (0.62, 0.36 of the artwork) and tightened, so
-       it is already at zero by the figure's shoulder (x ≈ 0.40), nowhere near
-       its head (x ≈ 0.26), and above the desk line (y ≈ 0.65). */
+:root[data-theme="dark"] /* Mask recentred on the orb (0.62, :root[data-theme="dark"] 0.36 of the artwork) and tightened, :root[data-theme="dark"] so
+       it is already at zero by the figure's shoulder (x ≈ 0.40), :root[data-theme="dark"] nowhere near
+       its head (x ≈ 0.26), :root[data-theme="dark"] and above the desk line (y ≈ 0.65). */
     .hero-splash img:first-of-type {
       /* One subject instead of a full-width wash, so it can afford to be
          brighter than the paper version without flooding the page */
@@ -122,10 +124,10 @@
       -webkit-mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
     }
 
-    /* Only the orb is left, so the art is no longer a full-bleed wash and the
+:root[data-theme="dark"] /* Only the orb is left, :root[data-theme="dark"] so the art is no longer a full-bleed wash and the
        frame must follow it: slide the plate ~6.5vw left of its light-mode
-       position so the orb lands in the empty middle of the hero, clear of the
-       name on one side and the news column on the other, instead of hugging
+       position so the orb lands in the empty middle of the hero, :root[data-theme="dark"] clear of the
+       name on one side and the news column on the other, :root[data-theme="dark"] instead of hugging
        the right rail (desktop) or falling off the edge (phone). */
     .hero-splash {
       left: 50% !important;
@@ -135,42 +137,42 @@
       width: clamp(420px, 120vw, 760px) !important;
     }
 
-    @media (min-width: 640px) {
-      .hero-splash {
-        left: 47.4% !important;
-        top: 0vh !important;
-        width: clamp(680px, 110vw, 1100px) !important;
-      }
-    }
+@media (min-width: 640px) {
+  :root[data-theme="dark"] .hero-splash {
+    left: 47.4% !important;
+    top: 0vh !important;
+    width: clamp(680px, 110vw, 1100px) !important;
+  }
+}
 
-    @media (min-width: 1024px) {
-      .hero-splash {
-        left: 42.4% !important;
-        top: 3vh !important;
-        width: clamp(800px, 70vw, 1440px) !important;
-      }
-    }
+@media (min-width: 1024px) {
+  :root[data-theme="dark"] .hero-splash {
+    left: 42.4% !important;
+    top: 3vh !important;
+    width: clamp(800px, 70vw, 1440px) !important;
+  }
+}
 
-    /* The second pass exists only to warm the left side under the name — i.e.
-       exactly the figure. In dark mode that is the smear, so it is dropped. */
+:root[data-theme="dark"] /* The second pass exists only to warm the left side under the name — i.e.
+       exactly the figure. In dark mode that is the smear, :root[data-theme="dark"] so it is dropped. */
     .hero-splash img + img {
       display: none !important;
     }
 
-    .sidebar {
+:root[data-theme="dark"] .sidebar {
       --sidebar-bg: color-mix(in srgb, #F0EADE 3.5%, var(--bg));
     }
 
-    .usm-seal {
+:root[data-theme="dark"] .usm-seal {
       filter: invert(1) brightness(1.05);
     }
 
-    /* Figures stay on their white plates — a diagram drawn in black ink needs
-       its own paper, whatever the page is doing. */
+:root[data-theme="dark"] /* Figures stay on their white plates — a diagram drawn in black ink needs
+       its own paper, :root[data-theme="dark"] whatever the page is doing. */
     .figure-plate {
       border-color: rgba(237, 231, 218, 0.18) !important;
     }
-  }
+
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
@@ -445,17 +447,14 @@ button:focus-visible {
   border-color: var(--border) !important;
 }
 
-.sidebar-pin {
-  background: var(--sidebar-bg);
-}
-
+/* The column holds still while the page moves under it. It is sized to fit a
+   screen, so nothing is trapped in an inner scroller. */
 @media (min-width: 1024px) {
-  .sidebar-pin {
+  .sidebar-inner {
     position: sticky;
     top: 0;
-    z-index: 2;
-    padding-top: 24px;
-    margin-top: -24px;
+    max-height: 100svh;
+    overflow: hidden;
   }
 }
 
