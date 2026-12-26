@@ -18,8 +18,8 @@
     --bg: #FAF8F3;
     --panel: rgba(26, 26, 27, 0.026);
     --text: #16140F;
-    --muted: rgba(34, 30, 24, 0.65);
-    --faint: rgba(34, 30, 24, 0.62);
+    --muted: rgba(34, 30, 24, 0.86);
+    --faint: rgba(34, 30, 24, 0.70);
     --border: rgba(34, 30, 24, 0.10);
     --accent: #1F3A52;       /* deep indigo ink */
     --accent-2: #B5341F;     /* vermilion seal */
@@ -76,8 +76,8 @@
       --bg: #121110;
       --panel: rgba(240, 234, 222, 0.035);
       --text: #EDE7DA;
-      --muted: rgba(237, 231, 218, 0.68);
-      --faint: rgba(237, 231, 218, 0.60);
+      --muted: rgba(237, 231, 218, 0.88);
+      --faint: rgba(237, 231, 218, 0.72);
       --border: rgba(237, 231, 218, 0.15);
       --accent: #9DBBD8;
       --accent-2: #E2714D;
@@ -293,8 +293,10 @@
 /* The news list is a bounded box — rules top and bottom so a half-shown
    entry at the edge reads as "there is more below", not as a cut-off page. */
 .news-list {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  /* The list is bounded by a fade at its foot — a half-dissolved line says
+     "there is more" without drawing a box around it. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%);
 }
 
 .hero-nav-link {

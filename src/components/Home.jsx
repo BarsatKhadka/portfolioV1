@@ -282,7 +282,7 @@ function SideLabel({ children, tone = 'var(--muted)', mark = false }) {
 
 function Head({ children, kicker }) {
   return (
-    <div className="mb-6 lg:mb-8">
+    <div className="mb-9 lg:mb-11">
       {kicker && (
         <p className="relative mb-4 text-[12px] leading-5 tracking-[0.08em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
           <span
@@ -304,16 +304,6 @@ function Head({ children, kicker }) {
       >
         {children}
       </h2>
-    </div>
-  );
-}
-
-function Rule() {
-  return (
-    <div className="flex items-center gap-3 mb-12 lg:mb-[72px]" aria-hidden="true">
-      <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
-      <span style={{ width: 4, height: 4, background: VERMILLION, borderRadius: '50%' }} />
-      <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
     </div>
   );
 }
@@ -340,7 +330,7 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
         </span>
       </div>
       {children && (
-        <p className="m-0 mt-2.5 text-[15px] leading-[1.6] max-w-[480px]" style={{ color: 'var(--muted)' }}>
+        <p className="m-0 mt-2.5 text-[15px] leading-[1.6] max-w-[480px]" style={{ color: 'var(--text)' }}>
           {children}
         </p>
       )}
@@ -696,8 +686,8 @@ export default function Home() {
           {/* News */}
           <aside
             aria-label="News"
-            className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 border-t min-[1120px]:border-t-0 pt-7 min-[1120px]:pt-1"
-            style={{ borderColor: 'var(--hairline)', animationDelay: '0.9s' }}
+            className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 pt-7 min-[1120px]:pt-1"
+            style={{ animationDelay: '0.9s' }}
           >
             <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
               <span aria-hidden="true" style={{ width: 28, height: 1, background: VERMILLION, display: 'inline-block' }} />
@@ -730,7 +720,7 @@ export default function Home() {
         </div>
 
         {/* Bottom — contents index */}
-        <div className="hero-fade relative z-10 flex flex-wrap items-end justify-between gap-y-4 gap-x-8 border-t pt-5" style={{ borderColor: 'var(--hairline)', animationDelay: '1s' }}>
+        <div className="hero-fade relative z-10 flex flex-wrap items-end justify-between gap-y-4 gap-x-8 pt-2" style={{ animationDelay: '1s' }}>
           <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {[
               { id: 'about', label: 'Currently' },
@@ -760,12 +750,12 @@ export default function Home() {
       <div className="flex flex-col lg:flex-row">
 
         {/* Left Sidebar */}
-        <aside className="sidebar w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0 lg:border-r border-[color:var(--hairline)]">
+        <aside className="sidebar order-2 lg:order-none w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0">
           <div className="sidebar-inner px-5 sm:px-8 lg:px-10 pt-10 lg:pt-14 pb-12">
 
             {/* Masthead band — the portrait and the identity as two boxes of one height.
                 It pins; the dossier below it scrolls away with the page. */}
-            <div className="pb-6" style={{ borderBottom: '1px solid var(--hairline)' }}>
+            <div className="pb-2">
               <div className="flex items-start gap-5">
                 <img
                   src={myImage}
@@ -876,7 +866,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-9 pt-7" style={{ borderTop: '1px solid var(--hairline)' }}>
+            <div className="mt-12">
               <ThemeToggle />
             </div>
 
@@ -884,7 +874,7 @@ export default function Home() {
         </aside>
 
         {/* Main Content */}
-        <main id="main-content" className="main-content flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:px-0 lg:ml-20 xl:ml-24">
+        <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:px-0 lg:ml-20 xl:ml-24">
 
           {/* About Section */}
           <section
@@ -894,7 +884,6 @@ export default function Home() {
             className="relative pt-14 lg:pt-20 mb-24 lg:mb-40"
           >
             <Head>Currently</Head>
-            <Rule />
 
             {/* Roles */}
             <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px]">
@@ -965,7 +954,7 @@ export default function Home() {
                       <p className="m-0" style={{ fontSize: 14.5, fontWeight: 500, lineHeight: 1.35, letterSpacing: '-0.01em', color: 'var(--text)' }}>
                         {x.role}
                       </p>
-                      <p className="m-0 mt-0.5 text-[13px] leading-[1.4]" style={{ color: 'var(--muted)' }}>{x.org}</p>
+                      <p className="m-0 mt-0.5 text-[13px] leading-[1.4]" style={{ color: 'var(--text)' }}>{x.org}</p>
                       {x.detail && (
                         <p className="nums m-0 mt-0.5 text-[12px] leading-[1.45]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
                       )}
@@ -992,7 +981,6 @@ export default function Home() {
             className="relative mb-24 lg:mb-40"
           >
             <Head kicker="Papers & preprints">Research</Head>
-            <Rule />
 
             <ol className="list-none p-0 m-0">
               {research.map((item, index) => {
@@ -1000,8 +988,7 @@ export default function Home() {
                 return (
                   <li
                     key={index}
-                    className="paper group relative py-6 lg:py-8"
-                    style={{ borderTop: index === 0 ? 'none' : '1px solid var(--hairline)' }}
+                    className="paper group relative pb-14 lg:pb-16 last:pb-0"
                   >
                     {/* margin folio numeral */}
                     <span
@@ -1014,7 +1001,7 @@ export default function Home() {
                     <div className="max-w-[672px]">
                       {/* title + status stamp */}
                       <div>
-                        <h3 className="paper-title leading-[1.3] max-w-[560px]" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
+                        <h3 className="paper-title leading-[1.3] max-w-[672px]" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
                           {item.link ? (
                             <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)' }}>
                               {item.title}
@@ -1027,7 +1014,7 @@ export default function Home() {
 
                       {/* authors */}
                       {item.authors && (
-                        <p className="max-w-[560px] text-[15px] leading-6 mt-4" style={{ color: 'var(--muted)' }}>
+                        <p className="max-w-[560px] text-[15px] leading-6 mt-4" style={{ color: 'var(--text)' }}>
                           {item.authors.split('Barsat Khadka').map((part, i) => (
                             <React.Fragment key={i}>
                               {i > 0 && (
@@ -1110,7 +1097,6 @@ export default function Home() {
             className="relative mb-24 lg:mb-40"
           >
             <Head kicker="Built & building">Projects</Head>
-            <Rule />
 
             {/* Filter */}
             <p className="mb-12 text-[15px] tracking-[0.02em]" style={{ color: 'var(--muted)' }}>
@@ -1242,7 +1228,6 @@ export default function Home() {
             className="relative mb-24 lg:mb-40"
           >
             <Head kicker="From the notebook">Writing</Head>
-            <Rule />
 
             <p className="mb-12 text-[17px] lg:text-[18px] max-w-[560px] leading-[1.78]" style={{ color: 'var(--muted)' }}>
               Essays and technical notes — thinking out loud, in public.
@@ -1285,7 +1270,6 @@ export default function Home() {
             className="relative mb-24 lg:mb-40"
           >
             <Head kicker="The other half of the day">Philosophy</Head>
-            <Rule />
 
             <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-12" style={{ color: 'var(--text)' }}>
               When I&apos;m not doing research, I read philosophy — mostly early Buddhism and
@@ -1308,7 +1292,7 @@ export default function Home() {
           {/* Footer */}
 
             {/* Away from the desk — closing the page, not hanging beside it */}
-            <div className="mb-24 pt-14" style={{ borderTop: '1px solid var(--hairline)' }}>
+            <div className="mb-24 pt-20">
               <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
                 Away from the desk
               </p>
@@ -1341,7 +1325,7 @@ export default function Home() {
             </div>
 
           <footer data-reveal className="relative pb-24 lg:pb-32">
-            <div className="max-w-[560px] mx-auto pt-16 text-center" style={{ borderTop: '1px solid var(--hairline)' }}>
+            <div className="max-w-[560px] pt-20">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: VERMILLION, marginLeft: 10, fontSize: 19 }} lang="ne">बर्सत खड्का</span>
