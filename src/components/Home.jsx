@@ -275,10 +275,10 @@ function ThemeToggle({ className = '' }) {
 }
 
 // The sidebar's kicker — the same small serif label the page uses elsewhere
-function SideLabel({ children, tone = 'var(--text)', mark = false }) {
+function SideLabel({ children, tone = 'var(--text)' }) {
   return (
     <p className="m-0 mb-4 text-[11.5px] leading-4 uppercase tracking-[0.1em]" style={{ color: tone, fontFamily: SERIF }}>
-      {mark && <span aria-hidden="true" style={{ color: VERMILLION, fontStyle: 'italic', marginRight: 6 }}>✶</span>}
+
       {children}
     </p>
   );
@@ -659,7 +659,7 @@ export default function Home() {
                 className="inline-flex items-baseline gap-2 text-[13px] tracking-wide"
                 style={{ fontFamily: UI, color: 'var(--muted)' }}
               >
-                <span style={{ color: VERMILLION }}>{showCollab ? '−' : '+'}</span>
+                <span style={{ color: 'var(--faint)' }}>{showCollab ? '−' : '+'}</span>
                 <span style={{ textDecoration: 'underline', textUnderlineOffset: 3, textDecorationColor: 'var(--faint)' }}>
                   Interested in collaborating?
                 </span>
@@ -841,7 +841,7 @@ export default function Home() {
 
               {/* Same record, set flush under the school — no second rule */}
               <div className="mt-4 pl-10">
-                <SideLabel tone="var(--faint)" mark>Distinctions</SideLabel>
+                <SideLabel>Distinctions</SideLabel>
                 <ul className="list-none p-0 m-0 space-y-1.5">
                   {honors.map((h) => (
                     <li key={h.title} className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text)' }}>
@@ -1060,7 +1060,7 @@ export default function Home() {
                             />
                           </a>
                           <figcaption className="m-0 text-[13px] leading-[1.6] sm:w-[292px]" style={{ color: 'var(--text)' }}>
-                            <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: VERMILLION, marginRight: 10 }}>
+                            <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: 'var(--faint)', marginRight: 10 }}>
                               {`Fig. ${figureNumber}`}
                             </span>
                             {item.figureCaption}
@@ -1306,7 +1306,7 @@ export default function Home() {
                       }}
                     />
                     <figcaption className="mt-4 text-[14px] leading-[1.7]" style={{ color: 'var(--muted)' }}>
-                      <span style={{ fontStyle: 'italic', color: VERMILLION, marginRight: 6 }}>{plate.num}</span>
+                      <span style={{ fontStyle: 'italic', color: 'var(--faint)', marginRight: 6 }}>{plate.num}</span>
                       {plate.caption}
                     </figcaption>
                   </figure>
@@ -1318,7 +1318,7 @@ export default function Home() {
             <div className="max-w-[560px] pt-14">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka
-                <span style={{ fontFamily: DEVANAGARI, color: VERMILLION, marginLeft: 10, fontSize: 19 }} lang="ne">बर्सत खड्का</span>
+                <span style={{ fontFamily: DEVANAGARI, color: 'var(--faint)', marginLeft: 10, fontSize: 20 }} lang="ne">बर्सत खड्का</span>
               </p>
               <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
