@@ -622,7 +622,7 @@ export default function Home() {
 
         {/* Top line */}
         <div className="hero-fade relative z-10 flex items-center" style={{ animationDelay: '0.15s' }}>
-          <span className="text-[11px] sm:text-[11px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
+          <span className="text-[12.5px]" lang="ne" style={{ color: 'var(--muted)', fontFamily: DEVANAGARI }}>
             बर्सत खड्का
           </span>
         </div>
@@ -640,7 +640,7 @@ export default function Home() {
                 fontSize: 'clamp(54px, 8.2vw, 124px)',
               }}
             >
-              <span className="hero-line"><span className="hero-line-inner" style={{ animationDelay: '0.25s' }}>Barsat</span></span>
+              <span className="hero-line"><span className="hero-line-inner" style={{ animationDelay: '0.25s' }}>Barsat </span></span>
               <span className="hero-line"><span className="hero-line-inner" style={{ fontWeight: 400, color: 'var(--muted)' }}>Khadka</span></span>
             </h1>
 
@@ -695,7 +695,7 @@ export default function Home() {
                   >
                     {item.date}
                   </span>
-                  <span className="block text-[14.5px] leading-[1.62]" style={{ color: 'var(--text)', fontFamily: UI }}>
+                  <span className="block text-[14.5px] leading-[1.62]" style={{ color: 'var(--text)', fontFamily: UI, fontVariantNumeric: 'lining-nums' }}>
                     {item.href ? (
                       <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-link" style={{ color: 'var(--accent)' }}>
                         {item.text}
@@ -998,7 +998,7 @@ export default function Home() {
                           field that differs between entries, on its own alignment. */}
                       {st && (
                         <span
-                          className="paper-status block mt-2 text-[13.5px] italic min-[1200px]:absolute min-[1200px]:right-0 min-[1200px]:top-[4px] min-[1200px]:mt-0 min-[1200px]:w-[88px] min-[1200px]:text-right min-[1200px]:text-[14px] min-[1200px]:leading-7"
+                          className="paper-status block mt-2 text-[13.5px] italic min-[1160px]:absolute min-[1160px]:right-0 min-[1160px]:top-[4px] min-[1160px]:mt-0 min-[1160px]:w-[88px] min-[1160px]:text-right min-[1160px]:text-[14px] min-[1160px]:leading-7"
                           style={{ color: st.fg }}
                         >
                           {st.label}
@@ -1050,7 +1050,7 @@ export default function Home() {
                           >
                             <img
                               src={item.figure}
-                              alt={item.figureCaption ? `Figure ${figureNumber}. ${item.figureCaption}` : `Figure ${figureNumber} from ${item.title}`}
+                              alt={`Architecture diagram from ${item.title}`}
                               width={item.figureWidth || 1600}
                               height={item.figureHeight || 800}
                               loading="lazy"
@@ -1129,10 +1129,12 @@ export default function Home() {
                         project.title
                       )}
                     </h3>
-                    {project.title === 'Vinaya Journal' && (
-                      <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
+                    {/* Unauthenticated GitHub calls are rate-limited; a project
+                        should not advertise itself as having nothing. */}
+                    {project.title === 'Vinaya Journal' && repoStats.stars > 0 && (
+                      <span className="nums inline-flex items-baseline gap-2 text-[13px]" style={{ color: 'var(--faint)' }}>
                         {repoStats.stars} stars
-                        <span className="opacity-40">·</span>
+                        <span style={{ color: 'var(--faint)' }}>·</span>
                         {repoStats.forks} forks
                       </span>
                     )}
@@ -1316,7 +1318,7 @@ export default function Home() {
             <div className="max-w-[560px] pt-14">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka
-                <span style={{ fontFamily: DEVANAGARI, color: 'var(--faint)', marginLeft: 10, fontSize: 20 }} lang="ne">बर्सत खड्का</span>
+                <span style={{ fontFamily: DEVANAGARI, color: 'var(--faint)', marginLeft: 10, fontSize: 20, fontWeight: 400 }} lang="ne">बर्सत खड्का</span>
               </p>
               <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
