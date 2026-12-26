@@ -1,8 +1,6 @@
 /* eslint-disable react/prop-types */
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { FiMail, FiGithub, FiLinkedin, FiFileText, FiMapPin } from 'react-icons/fi';
-import { SiGooglescholar } from 'react-icons/si';
 import projectImage from '../assets/image.png';
 import canvasImage from './canvas.png';
 import myImage from './MyImage.webp';
@@ -216,6 +214,13 @@ const formerRoles = [
   { role: 'Computer Hardware Intern', org: 'Namo Buddha Service Center' },
 ];
 
+const contacts = [
+  { label: 'GitHub', href: 'https://github.com/BarsatKhadka' },
+  { label: 'Scholar', href: 'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/barsat-khadka' },
+  { label: 'CV', href: '/Barsat-Khadka-CV.pdf' },
+];
+
 const honors = [
   { title: 'Honors Scholar' },
   { title: 'Academic Excellence Scholarship', detail: 'full tuition' },
@@ -223,8 +228,6 @@ const honors = [
 ];
 
 // A personal snapshot, kept small, off to the side.
-const personalPhotos = [personal1];
-
 const SERIF = "'Source Serif 4', 'Iowan Old Style', Georgia, serif";
 const DISPLAY = SERIF;
 const NAME = SERIF;
@@ -238,14 +241,24 @@ const STATUS_META = {
   'under review': { label: 'Under review', seal: false, fg: 'var(--faint)', bg: 'transparent', bd: 'var(--hairline)' },
 };
 
+// The sidebar's kicker — the same small serif label the page uses elsewhere
+function SideLabel({ children, tone = 'var(--muted)', mark = false }) {
+  return (
+    <p className="m-0 mb-3 text-[11px] leading-[1.5] tracking-[0.06em]" style={{ color: tone, fontFamily: SERIF }}>
+      {mark && <span aria-hidden="true" style={{ color: VERMILLION, fontStyle: 'italic', marginRight: 6 }}>✶</span>}
+      {children}
+    </p>
+  );
+}
+
 function Head({ children, kicker }) {
   return (
-    <div className="mb-3">
+    <div className="mb-6 lg:mb-8">
       {kicker && (
-        <p className="relative mb-2.5 text-[11px] leading-5 tracking-[0.06em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
+        <p className="relative mb-4 text-[12px] leading-5 tracking-[0.08em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
           <span
             aria-hidden="true"
-            className="hidden lg:block absolute -left-14 w-10 top-[9px]"
+            className="hidden lg:block absolute -left-20 w-14 top-[9px]"
             style={{ height: 1, background: VERMILLION }}
           />
           {kicker}
@@ -268,7 +281,7 @@ function Head({ children, kicker }) {
 
 function Rule() {
   return (
-    <div className="flex items-center gap-3 mb-6 lg:mb-7" aria-hidden="true">
+    <div className="flex items-center gap-3 mb-12 lg:mb-[72px]" aria-hidden="true">
       <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
       <span style={{ width: 4, height: 4, background: VERMILLION, borderRadius: '50%' }} />
       <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
@@ -284,7 +297,7 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
       <div className="flex flex-col sm:flex-row sm:items-baseline gap-2">
         <h3
           className="min-w-0"
-          style={{ fontSize: 16, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.3, color: 'var(--accent)' }}
+          style={{ fontSize: 18, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.45, color: 'var(--accent)' }}
         >
           <span className="link-slide">{title}</span>
         </h3>
@@ -293,12 +306,12 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
           className="flex-1 mx-1 mb-1 hidden md:block"
           style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
         />
-        <span className="nums shrink-0 text-[12.5px] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
+        <span className="nums shrink-0 text-[14px] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
           {year}
         </span>
       </div>
       {children && (
-        <p className="m-0 mt-1 text-[12.5px] leading-[1.5] max-w-[62ch]" style={{ color: 'var(--muted)' }}>
+        <p className="m-0 mt-2.5 text-[15px] leading-[1.6] max-w-[480px]" style={{ color: 'var(--muted)' }}>
           {children}
         </p>
       )}
@@ -310,7 +323,7 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
           height="897"
           loading="lazy"
           decoding="async"
-          className="mt-3.5 w-full rounded-sm"
+          className="mt-6 w-full rounded-sm"
           style={{ border: '1px solid var(--border)' }}
         />
       )}
@@ -321,7 +334,7 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
     <li className="relative">
       {marker && (
         <span
-          className="absolute -left-14 w-10 text-right top-[3px] hidden lg:block select-none"
+          className="absolute -left-20 w-14 text-right top-[3px] hidden lg:block select-none"
           style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: 'var(--faint)' }}
         >
           {marker}
@@ -627,9 +640,7 @@ export default function Home() {
               className="hero-fade mt-7 lg:mt-9 text-[17px] lg:text-[20px] leading-[1.6]"
               style={{ animationDelay: '0.78s', fontFamily: SERIF, color: 'var(--text)', maxWidth: '46ch' }}
             >
-              Computer engineering student and researcher. I work on machine learning for
-              chip design, reinforcement learning, world models, and interpretability and I
-              read philosophy with the other half of my time.
+              I like and enjoy research. I also love to read philosophy.
             </p>
 
             <div className="hero-fade mt-4" style={{ animationDelay: '0.82s' }}>
@@ -721,254 +732,210 @@ export default function Home() {
       <div className="flex flex-col lg:flex-row">
 
         {/* Left Sidebar */}
-        <aside className="sidebar w-full lg:w-[320px] xl:w-[360px] 2xl:w-[400px] flex-shrink-0 lg:border-r border-[color:var(--hairline)] lg:sticky lg:top-0 lg:h-[100svh] lg:overflow-y-auto">
-          <div className="px-5 sm:px-8 lg:px-10 pt-8 lg:pt-14 pb-10">
+        <aside className="sidebar w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0 lg:border-r border-[color:var(--hairline)]">
+          <div className="px-5 sm:px-8 lg:px-10 pt-10 lg:pt-16 pb-14">
 
-            {/* Portrait, with a few personal snapshots spread beside it */}
-            <div className="mb-2 flex items-start gap-2 flex-wrap">
-              <img
-                src={myImage}
-                alt="Barsat Khadka"
-                fetchPriority="high"
-                decoding="async"
-                className="w-28 h-36 sm:w-32 sm:h-40 lg:w-36 lg:h-44 object-cover"
-                style={{
-                  objectPosition: 'center 28%',
-                  filter: 'grayscale(0.15) contrast(1.02)',
-                  boxShadow: 'var(--plate-shadow)'
-                }}
-              />
-              {personalPhotos.map((src, i) => (
-                <a
-                  key={i}
-                  href={src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block overflow-hidden"
-                  style={{ boxShadow: 'var(--plate-shadow)' }}
-                >
-                  <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="block"
-                    style={{ height: 56, width: 'auto', filter: 'grayscale(0.1) contrast(1.02)' }}
-                  />
-                </a>
-              ))}
-            </div>
-            <p className="mb-8 text-[11px] tracking-[0.06em]" style={{ color: 'var(--faint)', fontFamily: SERIF }}>
-              (click to view photo)
-            </p>
+            {/* Masthead band — the portrait and the identity as two boxes of one height.
+                It pins; the dossier below it scrolls away with the page. */}
+            <div className="sidebar-pin pb-6" style={{ borderBottom: '1px solid var(--hairline)' }}>
+              <div className="flex items-start gap-5">
+                <img
+                  src={myImage}
+                  alt="Barsat Khadka"
+                  width="120"
+                  height="160"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="shrink-0 object-cover"
+                  style={{
+                    width: 120,
+                    height: 160,
+                    objectPosition: 'center 28%',
+                    filter: 'grayscale(0.15) contrast(1.02)',
+                    boxShadow: 'var(--plate-shadow)',
+                  }}
+                />
 
-            {/* Masthead name */}
-            <p
-              className="mb-1 leading-[0.96]"
-              style={{
-                fontFamily: NAME,
-                fontWeight: 600,
-                fontSize: 'clamp(42px, 5.2vw, 60px)',
-                letterSpacing: '-0.025em',
-              }}
-            >
-              Barsat<br />
-              <span style={{ fontWeight: 400, color: 'var(--muted)' }}>Khadka</span>
-            </p>
-            <p
-              className="mt-2 text-[19px] leading-[1.3]"
-              style={{ fontFamily: DEVANAGARI, color: VERMILLION }}
-              lang="ne"
-            >
-              बर्सत खड्का
-            </p>
-            <p
-              className="mt-3 mb-6 text-[12.5px] tracking-[0.02em]"
-              style={{ color: 'var(--muted)', fontFamily: SERIF }}
-            >
-              Computer Engineer · Researcher
-            </p>
+                {/* -5px lifts the cap of the B flush with the top edge of the photo */}
+                <div className="min-w-0 flex flex-col" style={{ minHeight: 160, marginTop: -5 }}>
+                  <p
+                    className="m-0"
+                    style={{ fontFamily: NAME, fontSize: 22, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--text)' }}
+                  >
+                    Barsat Khadka
+                  </p>
+                  <p
+                    className="m-0 mt-[3px]"
+                    lang="ne"
+                    style={{ fontFamily: DEVANAGARI, fontSize: 14, lineHeight: 1.5, color: VERMILLION }}
+                  >
+                    बर्सत खड्का
+                  </p>
 
-            {/* Letterhead block */}
-            <address className="not-italic mb-6 text-[13px] leading-[1.5]" style={{ color: 'var(--text)' }}>
-              <div className="grid grid-cols-[14px_1fr] gap-x-2.5 gap-y-1.5 items-center">
-                <FiMapPin size={13} style={{ color: 'var(--muted)' }} />
-                <span style={{ color: 'var(--muted)' }}>Hattiesburg, Mississippi</span>
+                  <span aria-hidden="true" className="block my-2.5" style={{ width: 28, height: 1, background: 'var(--hairline)' }} />
 
-                <FiMail size={13} style={{ color: 'var(--muted)' }} />
-                <a href="mailto:khadkabarsat598@gmail.com" className="link-slide truncate">khadkabarsat598@gmail.com</a>
+                  <p className="m-0" style={{ fontFamily: SERIF, fontSize: 12, lineHeight: 1.5, color: 'var(--muted)' }}>
+                    Computer Engineer · Researcher
+                    <br />
+                    Hattiesburg, Mississippi
+                  </p>
 
-                <FiGithub size={13} style={{ color: 'var(--muted)' }} />
-                <a href="https://github.com/BarsatKhadka" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>github.com/BarsatKhadka</a>
-
-                <SiGooglescholar size={13} style={{ color: 'var(--muted)' }} />
-                <a href="https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>Google Scholar</a>
-
-                <FiLinkedin size={13} style={{ color: 'var(--muted)' }} />
-                <a href="https://www.linkedin.com/in/barsat-khadka" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>in/barsat-khadka</a>
-
-                <FiFileText size={13} style={{ color: 'var(--muted)' }} />
-                <a
-                  href="/Barsat-Khadka-CV.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-slide"
-                  style={{ color: 'var(--text)' }}
-                >
-                  Curriculum&nbsp;Vitæ
-                </a>
-              </div>
-            </address>
-
-            {/* Affiliation */}
-            <div className="mb-6">
-              <p className="text-[11px] tracking-[0.06em] mb-2" style={{ color: 'var(--muted)', fontFamily: SERIF }}>Studying at</p>
-              <div className="flex items-start gap-3">
-                <div className="w-11 h-11 lg:w-12 lg:h-12 rounded-md bg-[#FFD700] flex items-center justify-center flex-shrink-0" style={{ boxShadow: 'var(--plate-shadow)' }}>
-                  <img src={canvasImage} alt="USM" loading="lazy" decoding="async" className="w-7 h-7 lg:w-8 lg:h-8 object-contain" />
+                  {/* mt-auto drops the last baseline onto the photo's bottom edge */}
+                  <address className="not-italic m-0 mt-auto pt-3" style={{ fontFamily: UI, fontSize: 12, lineHeight: 1.6 }}>
+                    <a
+                      href="mailto:khadkabarsat598@gmail.com"
+                      className="link-slide block"
+                      style={{ color: 'var(--accent)', overflowWrap: 'anywhere' }}
+                    >
+                      khadkabarsat598@gmail.com
+                    </a>
+                    <span className="block mt-1" style={{ color: 'var(--faint)' }}>
+                      {contacts.map((c, i) => (
+                        <React.Fragment key={c.label}>
+                          {i > 0 && <span className="mx-[5px] opacity-60">·</span>}
+                          <a href={c.href} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
+                            {c.label}
+                          </a>
+                        </React.Fragment>
+                      ))}
+                    </span>
+                  </address>
                 </div>
-                <div className="leading-snug pt-[1px]">
-                  <p className="text-[14px] font-medium tracking-tight" style={{ color: 'var(--text)' }}>
+              </div>
+
+              {/* The hero's nav scrolls away; this one is the reason the band pins */}
+              <nav aria-label="Contents" className="hidden lg:block mt-7">
+                <ul className="list-none p-0 m-0 space-y-2">
+                  {[
+                    { id: 'about', label: 'Currently', num: 'i' },
+                    { id: 'research', label: 'Research', num: 'ii' },
+                    { id: 'projects', label: 'Projects', num: 'iii' },
+                    { id: 'publications', label: 'Writing', num: 'iv' },
+                    { id: 'philosophy', label: 'Philosophy', num: 'v' },
+                  ].map(({ id, label, num }) => {
+                    const active = activeSection === id;
+                    return (
+                      <li key={id}>
+                        <a
+                          href={`#${id}`}
+                          onClick={(e) => { e.preventDefault(); scrollToSection(id); }}
+                          aria-current={active ? 'true' : undefined}
+                          className="group flex items-baseline gap-3 transition-colors"
+                          style={{ color: active ? 'var(--text)' : 'var(--muted)' }}
+                        >
+                          <span
+                            className="w-5 text-right shrink-0"
+                            style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: active ? VERMILLION : 'var(--muted)' }}
+                          >
+                            {num}
+                          </span>
+                          <span
+                            className="transition-all"
+                            style={{ fontWeight: active ? 500 : 400, fontSize: 16, letterSpacing: '-0.01em', lineHeight: 1.25 }}
+                          >
+                            {label}
+                          </span>
+                          {active && (
+                            <span aria-hidden="true" style={{ width: 18, height: 1, background: VERMILLION, marginLeft: 6, alignSelf: 'center' }} />
+                          )}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            </div>
+
+            {/* ── Dossier ─────────────────────────────────────────────── */}
+
+            <div className="mt-10">
+              <SideLabel>Studying at</SideLabel>
+              <div className="flex items-start gap-3.5">
+                <img
+                  src={canvasImage}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
+                  className="usm-seal shrink-0 object-contain"
+                  style={{ width: 26, height: 26, marginTop: 1, opacity: 0.85 }}
+                />
+                <div className="min-w-0">
+                  <p className="m-0" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em', color: 'var(--text)' }}>
                     {education.school}
                   </p>
-                  <p className="text-[12.5px] leading-[1.35]" style={{ color: 'var(--muted)' }}>
+                  <p className="m-0 mt-[3px] text-[12.5px] leading-[1.4]" style={{ color: 'var(--muted)' }}>
                     {education.degree}
                   </p>
-                  <p className="text-[12.5px] leading-[1.35]" style={{ color: 'var(--faint)' }}>
+                  <p className="nums m-0 mt-[2px] text-[12.5px] leading-[1.4]" style={{ color: 'var(--faint)' }}>
                     {education.year}
                   </p>
                 </div>
               </div>
 
-              {/* Distinctions */}
-              <div className="mt-3.5 pt-3.5" style={{ borderTop: '1px solid var(--hairline)' }}>
-                <p className="text-[11px] tracking-[0.06em] mb-2.5" style={{ color: 'var(--faint)', fontFamily: SERIF }}>
-                  Distinctions
-                </p>
-                <ul className="space-y-1.5">
+              {/* Same record, set flush under the school — no second rule */}
+              <div className="mt-4 pl-10">
+                <SideLabel tone="var(--faint)" mark>Distinctions</SideLabel>
+                <ul className="list-none p-0 m-0 space-y-1.5">
                   {honors.map((h) => (
-                    <li key={h.title} className="flex items-baseline gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="text-[11px] flex-shrink-0 translate-y-[-0.5px]"
-                        style={{ color: VERMILLION, fontFamily: SERIF, fontStyle: 'italic' }}
-                      >
-                        ✶
-                      </span>
-                      <span className="text-[12.5px] leading-[1.3]" style={{ color: 'var(--text)' }}>
-                        {h.title}
-                        {h.detail && (
-                          <span
-                            className="ml-1.5 text-[12.5px] whitespace-nowrap"
-                            style={{ color: 'var(--faint)', fontFamily: SERIF, fontStyle: 'italic' }}
-                          >
-                            {h.detail}
-                          </span>
-                        )}
-                      </span>
+                    <li key={h.title} className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text)' }}>
+                      {h.title}
+                      {h.detail && (
+                        <span className="ml-1.5 whitespace-nowrap" style={{ color: 'var(--faint)', fontFamily: SERIF, fontStyle: 'italic' }}>
+                          {h.detail}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
 
-            {/* Navigation */}
-            <nav aria-label="Contents" className="mb-8">
-              <ul className="space-y-1.5">
-                {[
-                  { id: 'about', label: 'Currently', num: 'i' },
-                  { id: 'research', label: 'Research', num: 'ii' },
-                  { id: 'projects', label: 'Projects', num: 'iii' },
-                  { id: 'publications', label: 'Writing', num: 'iv' },
-                  { id: 'philosophy', label: 'Philosophy', num: 'v' },
-                ].map(({ id, label, num }) => {
-                  const active = activeSection === id;
-                  return (
-                    <li key={id}>
-                      <a
-                        href={`#${id}`}
-                        onClick={(e) => { e.preventDefault(); scrollToSection(id); }}
-                        aria-current={active ? 'true' : undefined}
-                        className="group flex items-baseline gap-3 py-1 transition-colors"
-                        style={{ color: active ? 'var(--text)' : 'var(--muted)' }}
-                      >
-                        <span
-                          className="w-5 text-right shrink-0"
-                          style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: active ? VERMILLION : 'var(--muted)' }}
-                        >
-                          {num}
-                        </span>
-                        <span
-                          className="transition-all tracking-tight"
-                          style={{
-                            fontWeight: active ? 500 : 400,
-                            fontSize: 16,
-                            letterSpacing: '-0.01em',
-                            lineHeight: 1.2,
-                          }}
-                        >
-                          {label}
-                        </span>
-                        {active && (
-                          <span style={{ width: 18, height: 1, background: VERMILLION, marginLeft: 6, alignSelf: 'center' }} aria-hidden="true" />
-                        )}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-
-            {/* Formerly */}
-            <div className="mt-8 pt-7" style={{ borderTop: '1px solid var(--hairline)' }}>
-              <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
-                Formerly
-              </p>
-              <ol className="list-none p-0 m-0 space-y-4">
+            <div className="mt-10 pt-10" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <SideLabel>Formerly</SideLabel>
+              <ol className="list-none p-0 m-0 space-y-5">
                 {formerRoles.map((x) => (
                   <li key={x.role}>
-                    <p className="m-0 font-medium tracking-tight leading-[1.3]" style={{ fontSize: 13.5, color: 'var(--text)' }}>
+                    <p className="m-0" style={{ fontSize: 13, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em', color: 'var(--text)' }}>
                       {x.role}
                     </p>
-                    <p className="m-0 mt-0.5 text-[12.5px] leading-[1.35]" style={{ color: 'var(--muted)' }}>{x.org}</p>
+                    <p className="m-0 mt-[2px] text-[12px] leading-[1.35]" style={{ color: 'var(--muted)' }}>{x.org}</p>
                     {x.detail && (
-                      <p className="m-0 mt-0.5 text-[11px] leading-[1.4]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
+                      <p className="nums m-0 mt-[2px] text-[11px] leading-[1.4]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
                     )}
                   </li>
                 ))}
               </ol>
             </div>
 
-            {/* Research interests */}
-            <div className="pt-5" style={{ borderTop: '1px solid var(--hairline)' }}>
-              <p className="text-[11px] tracking-[0.06em] mb-2" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
-                Research interests
-              </p>
-              <p className="text-[13.5px] leading-[1.7] tracking-tight" style={{ color: 'var(--text)' }}>
-                {researchInterests.join(' · ')}
-              </p>
+            <div className="mt-10 pt-10" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <SideLabel>Research interests</SideLabel>
+              <ul className="list-none p-0 m-0 space-y-1.5">
+                {researchInterests.map((r) => (
+                  <li key={r} className="text-[12.5px] leading-[1.45]" style={{ color: 'var(--text)' }}>{r}</li>
+                ))}
+              </ul>
             </div>
 
           </div>
         </aside>
 
         {/* Main Content */}
-        <main id="main-content" className="main-content flex-1 min-w-0 w-full lg:max-w-[820px] px-5 sm:px-8 lg:px-0 lg:ml-14 xl:ml-16">
+        <main id="main-content" className="main-content flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:px-0 lg:ml-20 xl:ml-24">
 
           {/* About Section */}
           <section
             id="about"
             data-reveal
             ref={(el) => (sectionsRef.current.about = el)}
-            className="relative pt-8 lg:pt-14 mb-16 lg:mb-24"
+            className="relative pt-14 lg:pt-20 mb-24 lg:mb-40"
           >
             <Head>Currently</Head>
             <Rule />
 
             {/* Roles */}
-            <ul className="list-none p-0 m-0 mb-7 lg:mb-9 space-y-1.5 text-[14.5px]">
-              <li className="leading-[1.5]">
+            <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px] max-w-[560px]">
+              <li className="leading-[1.65]">
                 Research Intern at{' '}
                 <a
                   href="https://www.gatech.edu/"
@@ -979,7 +946,7 @@ export default function Home() {
                   Georgia Institute of Technology
                 </a>
               </li>
-              <li className="leading-[1.5]">
+              <li className="leading-[1.65]">
                 Research Software Engineer at{' '}
                 <a
                   href="https://www.usm.edu/advanced-analytics-security/index.php"
@@ -990,7 +957,7 @@ export default function Home() {
                   Institute of Advanced Analytics &amp; Security
                 </a>
               </li>
-              <li className="leading-[1.5]">
+              <li className="leading-[1.65]">
                 Research Assistant,{' '}
                 <a
                   href="https://cil.usm.edu/people"
@@ -1001,7 +968,7 @@ export default function Home() {
                   Cyber Innovations Lab
                 </a>
               </li>
-              <li className="leading-[1.5]">
+              <li className="leading-[1.65]">
                 Secretary,{' '}
                 <a
                   href="https://www.instagram.com/oscusm/"
@@ -1015,8 +982,8 @@ export default function Home() {
             </ul>
 
             {/* Opener */}
-            <div className="text-[16px] leading-[1.75] max-w-[62ch]">
-              <p className="mb-3">
+            <div className="text-[17px] lg:text-[18px] leading-[1.78] max-w-[560px]">
+              <p className="m-0">
                 I split my time between computer-science research and philosophy. The research
                 is mostly machine learning for chip design and interpretability; the reading is
                 mostly early Buddhism and Stoicism (I love Marcus Aurelius). I like
@@ -1030,7 +997,7 @@ export default function Home() {
             id="research"
             data-reveal
             ref={(el) => (sectionsRef.current.research = el)}
-            className="relative mb-16 lg:mb-24"
+            className="relative mb-24 lg:mb-40"
           >
             <Head kicker="Papers & preprints">Research</Head>
             <Rule />
@@ -1041,21 +1008,21 @@ export default function Home() {
                 return (
                   <li
                     key={index}
-                    className="paper group relative py-6 lg:py-7"
+                    className="paper group relative py-6 lg:py-8"
                     style={{ borderTop: index === 0 ? 'none' : '1px solid var(--hairline)' }}
                   >
                     {/* margin folio numeral */}
                     <span
-                      className="nums absolute -left-14 w-10 text-right top-[28px] lg:top-[32px] hidden lg:block select-none"
+                      className="nums absolute -left-20 w-14 text-right top-[24px] lg:top-[36px] hidden lg:block select-none"
                       style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 16, color: 'var(--faint)', lineHeight: 1 }}
                     >
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
-                    <div className="max-w-[70ch]">
+                    <div className="max-w-[672px]">
                       {/* title + status stamp */}
                       <div>
-                        <h3 className="paper-title leading-[1.25] max-w-[62ch]" style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }}>
+                        <h3 className="paper-title leading-[1.3] max-w-[560px]" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
                           {item.link ? (
                             <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)' }}>
                               {item.title}
@@ -1068,7 +1035,7 @@ export default function Home() {
 
                       {/* authors */}
                       {item.authors && (
-                        <p className="max-w-[62ch] text-[14px] leading-5 mt-2" style={{ color: 'var(--muted)' }}>
+                        <p className="max-w-[560px] text-[15px] leading-6 mt-4" style={{ color: 'var(--muted)' }}>
                           {item.authors.split('Barsat Khadka').map((part, i) => (
                             <React.Fragment key={i}>
                               {i > 0 && (
@@ -1084,7 +1051,7 @@ export default function Home() {
 
                       {/* venue + links */}
                       {(item.venue || (item.links && item.links.length)) && (
-                        <div className="nums max-w-[62ch] mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px]" style={{ color: 'var(--muted)' }}>
+                        <div className="nums max-w-[560px] mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 text-[14px] leading-6" style={{ color: 'var(--muted)' }}>
                           {item.venue && (
                             <span style={{ color: 'var(--text)' }}>{item.venue}</span>
                           )}
@@ -1117,7 +1084,7 @@ export default function Home() {
                       )}
 
                       {item.figure && (
-                        <figure className="m-0 mt-5">
+                        <figure className="m-0 mt-10">
                           <img
                             src={item.figure}
                             alt={item.figureCaption ? `Figure ${index + 1}. ${item.figureCaption}` : `Figure ${index + 1} from ${item.title}`}
@@ -1128,8 +1095,8 @@ export default function Home() {
                             className="figure-plate w-full h-auto block"
                             style={{ border: '1px solid var(--hairline)', background: '#FFFFFF' }}
                           />
-                          <figcaption className="mt-2.5 text-[12.5px] leading-[1.6]" style={{ color: 'var(--muted)' }}>
-                            <span style={{ fontFamily: SERIF, fontSize: 11.5, letterSpacing: '0.02em', color: VERMILLION, marginRight: 8 }}>
+                          <figcaption className="mt-4 text-[14px] leading-[1.7] max-w-[480px]" style={{ color: 'var(--muted)' }}>
+                            <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: VERMILLION, marginRight: 10 }}>
                               {`Fig. ${index + 1}`}
                             </span>
                             {item.figureCaption}
@@ -1148,13 +1115,13 @@ export default function Home() {
             id="projects"
             data-reveal
             ref={(el) => (sectionsRef.current.projects = el)}
-            className="relative mb-16 lg:mb-24"
+            className="relative mb-24 lg:mb-40"
           >
             <Head kicker="Built & building">Projects</Head>
             <Rule />
 
             {/* Filter */}
-            <p className="mb-7 text-[14px] tracking-[0.02em]" style={{ color: 'var(--muted)' }}>
+            <p className="mb-12 text-[15px] tracking-[0.02em]" style={{ color: 'var(--muted)' }}>
               <span className="tracking-[0.04em] text-[12.5px] mr-3">Showing</span>
               {['ongoing', 'previous'].map((t, i) => (
                 <React.Fragment key={t}>
@@ -1178,19 +1145,19 @@ export default function Home() {
               ))}
             </p>
 
-            <ol className="list-none p-0 m-0 space-y-8 lg:space-y-10">
+            <ol className="list-none p-0 m-0 space-y-12 lg:space-y-16">
               {activeProjectType === 'ongoing' && ongoingProjects.map((project, index) => (
                 <li key={index} className="relative">
                   {/* Floating year marginalia */}
                   <span
-                    className="nums hidden lg:block absolute -left-14 w-10 top-[9px] text-right text-[11px]"
+                    className="nums hidden lg:block absolute -left-20 w-14 top-[10px] text-right text-[12px]"
                     style={{ color: 'var(--muted)' }}
                   >
                     {project.year ? `${project.year} —` : project.status}
                   </span>
 
-                  <div className="flex items-baseline gap-3 mb-3">
-                    <h3 style={{ fontSize: 26, fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
+                  <div className="flex items-baseline gap-3 mb-4">
+                    <h3 style={{ fontSize: 26, fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.3 }}>
                       {project.link ? (
                         <a href={project.link} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
                           {project.title}
@@ -1208,9 +1175,9 @@ export default function Home() {
                     )}
                   </div>
 
-                  <p className="mb-4 max-w-[62ch] text-[16px] leading-[1.85]">{project.description}</p>
+                  <p className="mb-5 max-w-[480px] text-[17px] leading-[1.65]">{project.description}</p>
 
-                  <div className="text-[13px] tracking-wide flex flex-wrap gap-x-5 gap-y-1" style={{ color: 'var(--muted)' }}>
+                  <div className="text-[14px] leading-6 tracking-wide flex flex-wrap gap-x-6 gap-y-2" style={{ color: 'var(--muted)' }}>
                     {project.github && (
                       <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'inherit' }}>
                         ↗ {project.github.replace('https://', '')}
@@ -1224,7 +1191,7 @@ export default function Home() {
                   </div>
 
                   {project.title === 'Vinaya Journal' && (
-                    <figure className="mt-8 max-w-[600px] m-0 overflow-hidden" style={{ border: '1px solid var(--border)', background: 'var(--bg)', boxShadow: 'var(--plate-shadow-lg)' }}>
+                    <figure className="mt-12 max-w-[672px] m-0 overflow-hidden" style={{ border: '1px solid var(--border)', background: 'var(--bg)', boxShadow: 'var(--plate-shadow-lg)' }}>
                       <div className="flex items-center gap-1.5 px-3.5 py-2.5" style={{ borderBottom: '1px solid var(--border)' }}>
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: VERMILLION, display: 'inline-block' }} />
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--faint)', display: 'inline-block' }} />
@@ -1251,22 +1218,22 @@ export default function Home() {
               {activeProjectType === 'previous' && previousProjects.map((project, index) => (
                 <li key={index} className="relative">
                   <span
-                    className="nums hidden lg:block absolute -left-14 w-10 top-[9px] text-right text-[11px]"
+                    className="nums hidden lg:block absolute -left-20 w-14 top-[10px] text-right text-[12px]"
                     style={{ color: 'var(--muted)' }}
                   >
                     {project.year || project.status}
                   </span>
 
-                  <h3 className="mb-2" style={{ fontSize: 23, fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
+                  <h3 className="mb-4" style={{ fontSize: 24, fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.3 }}>
                     {project.github ? (
                       <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
                         {project.title}
                       </a>
                     ) : project.title}
                   </h3>
-                  <p className="mb-2 max-w-[62ch] text-[15px] leading-[1.8]">{project.description}</p>
+                  <p className="mb-3 max-w-[480px] text-[16px] leading-[1.75]">{project.description}</p>
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide text-[13px]" style={{ color: 'var(--muted)' }}>
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide text-[14px]" style={{ color: 'var(--muted)' }}>
                       ↗ {project.github.replace('https://', '')}
                     </a>
                   )}
@@ -1280,12 +1247,12 @@ export default function Home() {
             id="publications"
             data-reveal
             ref={(el) => (sectionsRef.current.publications = el)}
-            className="relative mb-16 lg:mb-24"
+            className="relative mb-24 lg:mb-40"
           >
             <Head kicker="From the notebook">Writing</Head>
             <Rule />
 
-            <p className="mb-9 text-[16px] max-w-[62ch] leading-[1.75]" style={{ color: 'var(--muted)' }}>
+            <p className="mb-12 text-[17px] lg:text-[18px] max-w-[560px] leading-[1.78]" style={{ color: 'var(--muted)' }}>
               Essays and technical notes — thinking out loud, in public.
             </p>
 
@@ -1299,7 +1266,7 @@ export default function Home() {
               ))}
             </ol>
 
-            <p className="mt-10 mb-4 text-[11px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
+            <p className="mt-16 lg:mt-[72px] mb-6 text-[12px] tracking-[0.08em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
               Technical Reports
             </p>
             <ol className="list-none p-0 m-0 space-y-4">
@@ -1323,22 +1290,22 @@ export default function Home() {
             id="philosophy"
             data-reveal
             ref={(el) => (sectionsRef.current.philosophy = el)}
-            className="relative mb-16 lg:mb-24"
+            className="relative mb-24 lg:mb-40"
           >
             <Head kicker="The other half of the day">Philosophy</Head>
             <Rule />
 
-            <p className="max-w-[62ch] text-[16px] leading-[1.75] mb-9" style={{ color: 'var(--text)' }}>
+            <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-12" style={{ color: 'var(--text)' }}>
               When I&apos;m not doing research, I read philosophy — mostly early Buddhism and
               Stoicism (I love Marcus Aurelius). I&apos;m not looking for a
               system that explains everything. I&apos;m more interested in keeping the oldest
               questions open and being honest about how little we actually see.
             </p>
 
-            <ul className="list-none p-0 m-0 space-y-5 max-w-[62ch]">
+            <ul className="list-none p-0 m-0 space-y-8 max-w-[560px]">
               {philosophyNotes.map((note, i) => (
                 <li key={i} className="relative pl-5" style={{ borderLeft: `2px solid ${VERMILLION}` }}>
-                  <p className="text-[15px] leading-[1.75]" style={{ color: 'var(--text)' }}>
+                  <p className="text-[17px] leading-[1.65]" style={{ color: 'var(--text)' }}>
                     {note}
                   </p>
                 </li>
@@ -1349,18 +1316,19 @@ export default function Home() {
           {/* Footer */}
 
             {/* Away from the desk — closing the page, not hanging beside it */}
-            <div className="mb-16 lg:mb-20 pt-10" style={{ borderTop: '1px solid var(--hairline)' }}>
+            <div className="mb-24 pt-14" style={{ borderTop: '1px solid var(--hairline)' }}>
               <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
                 Away from the desk
               </p>
-              <p className="max-w-[62ch] text-[16px] leading-[1.75] mb-8" style={{ color: 'var(--text)' }}>
+              <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-10" style={{ color: 'var(--text)' }}>
                 Music in the headphones, something on the stove, and long reads on the commute.
                 The rest of the day goes to sitting with the older questions.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[62ch]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[672px]">
                 {[
                   { src: plateImage, num: 'i', caption: '“do something”' },
                   { src: plateImage2, num: 'ii', caption: 'nature, in a box of our own equations' },
+                  { src: personal1, num: 'iii', caption: 'a platform, somewhere along the line' },
                 ].map((plate) => (
                   <figure key={plate.num} className="m-0">
                     <img
@@ -1371,7 +1339,7 @@ export default function Home() {
                       className="w-full h-auto block"
                       style={{ filter: 'grayscale(0.1) saturate(0.92) contrast(1.01)', boxShadow: 'var(--plate-shadow-md)' }}
                     />
-                    <figcaption className="mt-2.5 text-[12.5px] leading-[1.4]" style={{ color: 'var(--muted)' }}>
+                    <figcaption className="mt-4 text-[14px] leading-[1.7]" style={{ color: 'var(--muted)' }}>
                       <span style={{ fontStyle: 'italic', color: VERMILLION, marginRight: 6 }}>{plate.num}</span>
                       {plate.caption}
                     </figcaption>
@@ -1380,13 +1348,13 @@ export default function Home() {
               </div>
             </div>
 
-          <footer data-reveal className="relative pb-20 lg:pb-28">
-            <div className="max-w-[62ch] mx-auto pt-12 text-center" style={{ borderTop: '1px solid var(--hairline)' }}>
+          <footer data-reveal className="relative pb-24 lg:pb-32">
+            <div className="max-w-[560px] mx-auto pt-16 text-center" style={{ borderTop: '1px solid var(--hairline)' }}>
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: VERMILLION, marginLeft: 10, fontSize: 19 }} lang="ne">बर्सत खड्का</span>
               </p>
-              <nav aria-label="Elsewhere" className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12.5px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
+              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://github.com/BarsatKhadka" target="_blank" rel="noopener noreferrer" className="link-slide">GitHub</a>
@@ -1395,7 +1363,7 @@ export default function Home() {
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://www.linkedin.com/in/barsat-khadka" target="_blank" rel="noopener noreferrer" className="link-slide">LinkedIn</a>
               </nav>
-              <p className="mt-7 text-[11px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
+              <p className="mt-8 text-[12px] tracking-[0.08em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
                 Grew up in Nepal · based in Hattiesburg · open source, open science
               </p>
             </div>
