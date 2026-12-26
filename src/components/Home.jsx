@@ -301,6 +301,8 @@ function Head({ children, kicker }) {
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
 function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind }) {
+  // Only the title and its line of detail are the link; a figure whose caption
+  // carries its own link cannot sit inside another anchor.
   const Inner = (
     <>
       <h3
@@ -309,26 +311,44 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
       >
         <span className="entry-title">{title}</span>
       </h3>
+      {children && (
+        <p className="m-0 mt-2 text-[17px] leading-7 max-w-[448px]" style={{ color: 'var(--text)' }}>
+          {children}
+        </p>
+      )}
+    </>
+  );
+
+  return (
+    <li className="relative">
       <span
         className="nums hidden lg:block absolute -left-20 w-[68px] text-right text-[12.5px] whitespace-nowrap"
         style={{ top: 0, lineHeight: '28px', letterSpacing: '0.01em', color: 'var(--text)' }}
       >
         {year}
       </span>
-      <span className="nums lg:hidden block mt-1 text-[14px]" style={{ color: 'var(--text)' }}>{year}</span>
       {kind && (
         <span
-          className="block mt-2 text-[13.5px] italic min-[1160px]:absolute min-[1160px]:right-0 min-[1160px]:top-[2px] min-[1160px]:mt-0 min-[1160px]:w-[88px] min-[1160px]:text-right"
+          className="hidden min-[1160px]:block absolute right-0 top-[2px] w-[88px] text-right text-[13.5px] italic"
           style={{ color: 'var(--faint)' }}
         >
           {kind}
         </span>
       )}
-      {children && (
-        <p className="m-0 mt-2 text-[17px] leading-7 max-w-[448px]" style={{ color: 'var(--text)' }}>
-          {children}
-        </p>
+
+      {to ? (
+        <Link to={to} className="group block">{Inner}</Link>
+      ) : (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="group block">{Inner}</a>
       )}
+
+      <span className="nums lg:hidden block mt-1 text-[14px]" style={{ color: 'var(--text)' }}>{year}</span>
+      {kind && (
+        <span className="min-[1160px]:hidden block mt-1 text-[13.5px] italic" style={{ color: 'var(--faint)' }}>
+          {kind}
+        </span>
+      )}
+
       {Drawn && (
         <figure className="m-0 mt-8 max-w-[672px]">
           <Drawn title={title} />
@@ -342,26 +362,18 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
         </figure>
       )}
       {!Drawn && image && (
-        <img
-          src={image}
-          alt={imageAlt || ''}
-          width="1800"
-          height="897"
-          loading="lazy"
-          decoding="async"
-          className="figure-plate mt-6 w-full sm:w-[480px] h-auto block"
-          style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
-        />
-      )}
-    </>
-  );
-
-  return (
-    <li className="relative">
-      {to ? (
-        <Link to={to} className="group block">{Inner}</Link>
-      ) : (
-        <a href={href} target="_blank" rel="noopener noreferrer" className="group block">{Inner}</a>
+        <a href={href} target="_blank" rel="noopener noreferrer" className="block mt-6 max-w-[480px]">
+          <img
+            src={image}
+            alt={imageAlt || ''}
+            width="1800"
+            height="897"
+            loading="lazy"
+            decoding="async"
+            className="figure-plate w-full h-auto block"
+            style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
+          />
+        </a>
       )}
     </li>
   );
