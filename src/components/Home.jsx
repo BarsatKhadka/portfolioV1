@@ -129,7 +129,7 @@ const technicalReports = [
   {
     title: 'POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation',
     href: '/POLYRHYTHM-paper.pdf',
-    venue: 'Jane Street "Can you design a chip?" challenge · Tiny Tapeout IHP 130 nm CMOS5L',
+    venue: 'Jane Street “Can you design a chip?” challenge · Tiny Tapeout IHP 130 nm CMOS5L',
     year: 'Dec 2026',
     image: '/polyrhythm_architecture.webp'
   },
@@ -178,12 +178,12 @@ const news = [
     href: 'https://arxiv.org/abs/2605.26343'
   },
   {
-    date: 'Jun 23 – 26',
+    date: 'Jun 23–26',
     text: 'SDSC CIML Summer Institute, UC San Diego.',
     href: '/Barsat-Khadka-COA.pdf'
   },
   {
-    date: 'May – Jul',
+    date: 'May–Jul',
     text: 'Enrolled in the UR2PhD program (CRA).',
     href: 'https://cra.org/ur2phd/'
   },
@@ -204,7 +204,7 @@ const researchInterests = [
 const education = {
   school: 'The University of Southern Mississippi',
   degree: 'B.S., Computer Engineering',
-  year: '2024 – Present · GPA 3.92'
+  year: '2024–Present · GPA 3.92'
 };
 
 const formerRoles = [
@@ -224,7 +224,7 @@ const contacts = [
 const honors = [
   { title: 'Honors Scholar' },
   { title: 'Academic Excellence Scholarship', detail: 'full tuition' },
-  { title: "President's List", detail: 'Spring 2025' },
+  { title: "President’s List", detail: 'Spring 2025' },
 ];
 
 // A personal snapshot, kept small, off to the side.
@@ -414,7 +414,7 @@ function CollaborateForm() {
   if (status === 'sent') {
     return (
       <p className="text-[15px] leading-[1.7]" style={{ color: 'var(--text)' }}>
-        Thanks — that landed in my inbox. I&apos;ll get back to you.
+        Thanks — that landed in my inbox. I’ll get back to you.
       </p>
     );
   }
@@ -973,7 +973,7 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.research = el)}
             className="relative mb-24 lg:mb-40"
           >
-            <Head kicker="Papers & preprints">Research</Head>
+            <Head kicker="Papers and preprints">Research</Head>
 
             <ol className="list-none p-0 m-0">
               {research.map((item, index) => {
@@ -985,8 +985,8 @@ export default function Home() {
                   >
                     {/* margin folio numeral */}
                     <span
-                      className="nums absolute -left-20 w-14 text-right top-[24px] lg:top-[36px] hidden lg:block select-none"
-                      style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 16, color: 'var(--faint)', lineHeight: 1 }}
+                      className="nums absolute -left-20 w-14 text-right hidden lg:block select-none"
+                      style={{ top: 0, lineHeight: '32px', fontFamily: SERIF, fontSize: 14, color: 'var(--text)' }}
                     >
                       {String(index + 1).padStart(2, '0')}
                     </span>
@@ -1029,10 +1029,9 @@ export default function Home() {
                           )}
                           {item.links && item.links.length > 0 && (
                             <>
-                              <span className="opacity-40">·</span>
                               {item.links.map((l, i) => (
                                 <React.Fragment key={l.label}>
-                                  {i > 0 && <span className="opacity-30">/</span>}
+                                  {i > 0 && <span className="opacity-40">/</span>}
                                   <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
                                     {l.label}
                                   </a>
@@ -1042,7 +1041,6 @@ export default function Home() {
                           )}
                           {st && (
                             <>
-                              <span className="opacity-40">·</span>
                               <span
                                 className="inline-flex items-center gap-1.5 whitespace-nowrap"
                                 style={{ color: st.fg }}
@@ -1091,7 +1089,7 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.projects = el)}
             className="relative mb-24 lg:mb-40"
           >
-            <Head kicker="Built & building">Projects</Head>
+            <Head kicker="Built and building">Projects</Head>
 
             {/* Filter */}
             <p className="mb-12 text-[15px] tracking-[0.02em]" style={{ color: 'var(--muted)' }}>
@@ -1126,7 +1124,7 @@ export default function Home() {
                     className="nums hidden lg:block absolute -left-20 w-14 top-[10px] text-right text-[12px]"
                     style={{ color: 'var(--muted)' }}
                   >
-                    {project.year ? `${project.year} —` : project.status}
+                    {project.year ? `${project.year}–` : project.status}
                   </span>
 
                   <div className="flex items-baseline gap-3 mb-4">
@@ -1267,9 +1265,9 @@ export default function Home() {
             <Head kicker="The other half of the day">Philosophy</Head>
 
             <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-12" style={{ color: 'var(--text)' }}>
-              When I&apos;m not doing research, I read philosophy — mostly early Buddhism and
-              Stoicism (I love Marcus Aurelius). I&apos;m not looking for a
-              system that explains everything. I&apos;m more interested in keeping the oldest
+              When I’m not doing research, I read philosophy — mostly early Buddhism and
+              Stoicism (I love Marcus Aurelius). I’m not looking for a
+              system that explains everything. I’m more interested in keeping the oldest
               questions open and being honest about how little we actually see.
             </p>
 
