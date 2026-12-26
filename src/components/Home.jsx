@@ -271,9 +271,9 @@ function ThemeToggle({ className = '' }) {
 }
 
 // The sidebar's kicker — the same small serif label the page uses elsewhere
-function SideLabel({ children, tone = 'var(--muted)', mark = false }) {
+function SideLabel({ children, tone = 'var(--text)', mark = false }) {
   return (
-    <p className="m-0 mb-3 text-[11px] leading-[1.5] tracking-[0.06em]" style={{ color: tone, fontFamily: SERIF }}>
+    <p className="m-0 mb-4 text-[11.5px] leading-4 uppercase tracking-[0.1em]" style={{ color: tone, fontFamily: SERIF }}>
       {mark && <span aria-hidden="true" style={{ color: VERMILLION, fontStyle: 'italic', marginRight: 6 }}>✶</span>}
       {children}
     </p>
@@ -282,23 +282,19 @@ function SideLabel({ children, tone = 'var(--muted)', mark = false }) {
 
 function Head({ children, kicker }) {
   return (
-    <div className="mb-9 lg:mb-11">
+    <div className="mb-10 lg:mb-12">
       {kicker && (
-        <p className="relative mb-4 text-[12px] leading-5 tracking-[0.08em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
-          <span
-            aria-hidden="true"
-            className="hidden lg:block absolute -left-20 w-14 top-[9px]"
-            style={{ height: 1, background: VERMILLION }}
-          />
+        <p className="mb-4 text-[11.5px] leading-4 uppercase tracking-[0.1em]" style={{ color: 'var(--text)', fontFamily: SERIF }}>
           {kicker}
         </p>
       )}
       <h2
-        className="text-[40px] lg:text-[54px] leading-[0.98]"
+        className="text-[35px] lg:text-[50px] leading-[1.0]"
         style={{
           fontFamily: DISPLAY,
           fontWeight: 600,
-          letterSpacing: '-0.022em',
+          letterSpacing: '-0.02em',
+          marginLeft: '-0.015em',
           color: 'var(--text)',
         }}
       >
@@ -308,29 +304,26 @@ function Head({ children, kicker }) {
   );
 }
 
-// An index row: title, a dotted leader out to the year, then a line of detail.
+// An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
 function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }) {
   const Inner = (
     <>
-      <div className="flex flex-col sm:flex-row sm:items-baseline gap-2">
-        <h3
-          className="min-w-0"
-          style={{ fontSize: 18, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.45, color: 'var(--accent)' }}
-        >
-          <span className="link-slide">{title}</span>
-        </h3>
-        <span
-          aria-hidden="true"
-          className="flex-1 mx-1 mb-1 hidden md:block"
-          style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
-        />
-        <span className="nums shrink-0 text-[14px] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
-          {year}
-        </span>
-      </div>
+      <h3
+        className="m-0"
+        style={{ fontSize: 20, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.4, color: 'var(--accent)' }}
+      >
+        <span className="link-slide">{title}</span>
+      </h3>
+      <span
+        className="nums hidden lg:block absolute -left-20 w-14 text-right text-[14px]"
+        style={{ top: 0, lineHeight: '28px', color: 'var(--text)' }}
+      >
+        {year}
+      </span>
+      <span className="nums lg:hidden block mt-1 text-[14px]" style={{ color: 'var(--text)' }}>{year}</span>
       {children && (
-        <p className="m-0 mt-2.5 text-[15px] leading-[1.6] max-w-[480px]" style={{ color: 'var(--text)' }}>
+        <p className="m-0 mt-2 text-[17px] leading-7 max-w-[448px]" style={{ color: 'var(--text)' }}>
           {children}
         </p>
       )}
@@ -353,8 +346,8 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
     <li className="relative">
       {marker && (
         <span
-          className="absolute -left-20 w-14 text-right top-[3px] hidden lg:block select-none"
-          style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: 'var(--faint)' }}
+          className="absolute -left-20 w-14 text-right hidden lg:block select-none"
+          style={{ top: 0, lineHeight: '28px', fontFamily: SERIF, fontSize: 14, color: 'var(--text)' }}
         >
           {marker}
         </span>
@@ -706,7 +699,7 @@ export default function Home() {
                   </span>
                   <span className="text-[15px] leading-[1.55]" style={{ color: 'var(--text)', fontFamily: UI }}>
                     {item.href ? (
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-link" style={{ color: 'var(--accent)' }}>
                         {item.text}
                       </a>
                     ) : (
@@ -988,7 +981,7 @@ export default function Home() {
                 return (
                   <li
                     key={index}
-                    className="paper group relative pb-14 lg:pb-16 last:pb-0"
+                    className="paper group relative pb-16 lg:pb-[72px] last:pb-0"
                   >
                     {/* margin folio numeral */}
                     <span
@@ -1014,11 +1007,11 @@ export default function Home() {
 
                       {/* authors */}
                       {item.authors && (
-                        <p className="max-w-[560px] text-[15px] leading-6 mt-4" style={{ color: 'var(--text)' }}>
+                        <p className="max-w-[448px] text-[17px] leading-7 mt-4" style={{ color: 'var(--text)' }}>
                           {item.authors.split('Barsat Khadka').map((part, i) => (
                             <React.Fragment key={i}>
                               {i > 0 && (
-                                <span style={{ color: 'var(--text)', borderBottom: `1px solid ${VERMILLION}`, paddingBottom: 1 }}>
+                                <span style={{ color: 'var(--text)', fontStyle: 'italic' }}>
                                   Barsat Khadka
                                 </span>
                               )}
@@ -1030,7 +1023,7 @@ export default function Home() {
 
                       {/* venue + links */}
                       {(item.venue || (item.links && item.links.length)) && (
-                        <div className="nums max-w-[560px] mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5 text-[14px] leading-6" style={{ color: 'var(--muted)' }}>
+                        <div className="nums max-w-[448px] mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 text-[14px] leading-6" style={{ color: 'var(--text)' }}>
                           {item.venue && (
                             <span style={{ color: 'var(--text)' }}>{item.venue}</span>
                           )}
@@ -1125,7 +1118,7 @@ export default function Home() {
               ))}
             </p>
 
-            <ol className="list-none p-0 m-0 space-y-12 lg:space-y-16">
+            <ol className="list-none p-0 m-0 space-y-16 lg:space-y-[72px]">
               {activeProjectType === 'ongoing' && ongoingProjects.map((project, index) => (
                 <li key={index} className="relative">
                   {/* Floating year marginalia */}
@@ -1235,7 +1228,7 @@ export default function Home() {
               Essays and technical notes — thinking out loud, in public.
             </p>
 
-            <ol className="list-none p-0 m-0 space-y-4">
+            <ol className="list-none p-0 m-0 space-y-10">
               {publications.map((pub, index) => (
                 <IndexEntry key={pub.slug} to={`/blogs/${pub.slug}`} title={pub.title} year={pub.year} marker={`§${index + 1}`}>
                   {pub.description}
@@ -1248,7 +1241,7 @@ export default function Home() {
             <p className="mt-16 lg:mt-[72px] mb-6 text-[12px] tracking-[0.08em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
               Technical Reports
             </p>
-            <ol className="list-none p-0 m-0 space-y-4">
+            <ol className="list-none p-0 m-0 space-y-10">
               {technicalReports.map((report) => (
                 <IndexEntry
                   key={report.title}

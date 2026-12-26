@@ -44,13 +44,13 @@
     font-optical-sizing: auto;
     margin: 0;
     padding: 0;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 400;
-    line-height: 1.78;
+    line-height: 32px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    font-feature-settings: "kern", "liga", "onum";
+    font-feature-settings: "kern", "liga";
     /* Punctuation hangs into the margin so the text block reads as a clean edge */
     hanging-punctuation: first last;
 
@@ -173,21 +173,21 @@
   }
 
   h1 {
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.02em;
   }
 
   h2 {
-    font-size: 40px;
+    font-size: 35px;
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.018em;
   }
 
   h3 {
-    font-size: 21px;
+    font-size: 24px;
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: -0.005em;
@@ -197,6 +197,11 @@
   p {
     margin-bottom: 32px;
     /* Avoids short last lines without the ragging of full justification */
+    text-wrap: pretty;
+  }
+
+  figcaption,
+  .news-entry span {
     text-wrap: pretty;
   }
 
@@ -226,8 +231,9 @@
   a.link-slide {
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in srgb, currentColor 26%, transparent);
-    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 0.3em;
     transition: text-decoration-color 180ms ease, color 180ms ease;
   }
 
@@ -236,9 +242,10 @@
   }
 
   /* Dates, years and counters: lining figures on a fixed width so they align */
+  /* Only Archivo ships a real tabular set; the serif has none, so this is
+     kept for the faces that can honour it. */
   .nums {
-    font-feature-settings: "kern", "liga", "lnum", "tnum";
-    font-variant-numeric: lining-nums tabular-nums;
+    font-variant-numeric: tabular-nums;
   }
 
 }
@@ -580,6 +587,11 @@ button:focus-visible {
     margin: 0 !important;
   }
 
+  p, li {
+    orphans: 2;
+    widows: 2;
+  }
+
   section {
     page-break-inside: avoid;
     margin-bottom: 18pt !important;
@@ -603,4 +615,32 @@ button:focus-visible {
   a {
     text-decoration: none !important;
   }
+}
+
+/* Code in an essay sits on its own slightly darker paper, which inverts with
+   the theme rather than staying a fixed grey. */
+.code-block {
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  color: var(--text);
+}
+
+:root[data-theme="dark"] .code-block {
+  background: color-mix(in srgb, var(--text) 7%, var(--bg));
+}
+
+/* A news item is a sentence, not a hyperlink: the accent marks it, and the
+   underline waits for the pointer. Three-line underlined blocks are the
+   loudest "web page" signal a reading column can carry. */
+.news-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 180ms ease;
+}
+
+.news-link:hover,
+.news-link:focus-visible {
+  text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
 }

@@ -64,7 +64,7 @@ export default function Blog() {
             &mdash; the pre-made logic bricks the chip is assembled from:
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`sky130_fd_sc_hd__nand2_2   at (177.10, 92.48)
 sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
 ... 726 more`}
@@ -113,7 +113,7 @@ sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
 
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Did it work?</h3>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`cut li1 ->met1 : 19764/19764 bridged
 cut met1->met2 :  6869/6869  bridged
 cut met2->met3 :  3423/3423  bridged
@@ -145,7 +145,7 @@ cut met4->met5 :   108/108   bridged`}
             reliable.</strong>
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`nor3:   Y = !(A | B | C | !D)      <- nor3 has no D input
 nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
           </pre>
@@ -174,7 +174,7 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             against the known answer. I tested all 65,536 input pairs.
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`ERRORS=0   S_high_count=15 (expected 15)`}
           </pre>
 
@@ -192,7 +192,7 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             about the chip:
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`0x54 0x52 0x59 0x20 0x41 0x47 0x41 0x49 0x4E
   T    R    Y   ' '   A    G    A    I    N`}
           </pre>
@@ -212,7 +212,7 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             the official SkyWater cell models, with none of my own code in the loop:
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`== warm-up netlist vs known answer, all 65536 pairs ==
 ERRORS=0  S_high_count=15 (expected 15)
 
@@ -225,7 +225,7 @@ VCD wrong input: success=0  message="TRY AGAIN"`}
 
           <p>Reading clock edges out of the VCD makes the interface obvious:</p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`edges 0-2    rst_n = 0            reset
 edge  3      rst_n = 1
 edges 4-124  enable = 1           <- 121 bits shifted in on I
@@ -266,7 +266,7 @@ edge  125    enable = 0           <- message begins immediately`}
             and re-solving returned UNSAT &mdash; the key is unique.
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`cycle 121 | 0x28 '('  success=1
 cycle 122 | 0x2a '*'  success=1
 cycle 123 | 0x20 ' '  success=1
@@ -288,7 +288,7 @@ cycle 135 | 0x29 ')'  success=1`}
 
           <p>Then I looked at the key itself. <strong>121 = 11 &times; 11.</strong></p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`. . . . . . . * . * .
 * . . . . * . . . . .
 . . . . . . . * . * .
@@ -322,7 +322,7 @@ cycle 135 | 0x29 ')'  success=1`}
 
           <p>Eleven flops partition the 121 cells exactly, with nothing left over:</p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`A A A A A B B C D D E
 A A F A A B C C D D E
 A A F B B B B C C D E
@@ -349,7 +349,7 @@ B J J K E E E E E E E`}
             the standard rules, and made no reference to the circuit at all.
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`independent Star Battle solutions: 1
 matches chip solution: True`}
           </pre>
@@ -735,7 +735,7 @@ matches chip solution: True`}
           <h4 className="text-lg lg:text-xl font-semibold mt-4 mb-2">1. Compilation</h4>
           <p className="mb-2">We combine the testbench, the design netlist, and the standard cell behavioral models.</p>
           
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`iverilog -o sim_gate.out \\
     -DFUNCTIONAL -DUNIT_DELAY=#1 \\
     testbench.v \\
@@ -747,7 +747,7 @@ matches chip solution: True`}
           <h4 className="text-lg lg:text-xl font-semibold mt-4 mb-2">2. Execution</h4>
           <p className="mb-2">We run the compiled executable. The testbench must be set up to dump VCD data (usually using $dumpfile and $dumpvars system tasks in Verilog).</p>
           
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`vvp sim_gate.out`}
           </pre>
 
@@ -761,7 +761,7 @@ matches chip solution: True`}
             This is where wave2saif shines. It reads the massive time-domain VCD file and calculates the toggle statistics needed for SAIF.
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`/path/to/wave2saif -o design.saif output.vcd`}
           </pre>
 
@@ -783,7 +783,7 @@ matches chip solution: True`}
             Review the script below to see how it orchestrates the command-line tools we just discussed.
           </p>
 
-          <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
+          <pre className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
 {`import os
 import subprocess
 import sys
