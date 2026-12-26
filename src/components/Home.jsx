@@ -1,8 +1,8 @@
 /* eslint-disable react/prop-types */
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import projectImage from '../assets/image.png';
-import canvasImage from './canvas.png';
+import projectImage from '../assets/image.webp';
+import canvasImage from './canvas.webp';
 import portrait from './portrait.webp';
 import plateImage from './image.webp';
 import plateImage2 from './image2.webp';
@@ -308,7 +308,7 @@ function Head({ children, kicker }) {
 
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
-function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind }) {
+function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind, figureNumber = 3 }) {
   // Only the title and its line of detail are the link; a figure whose caption
   // carries its own link cannot sit inside another anchor.
   const Inner = (
@@ -375,9 +375,9 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
               />
             </a>
           )}
-          {Drawn && <Drawn title={title} />}
+          {Drawn && <Drawn title={`Figure ${figureNumber}. ${title}`} />}
           <figcaption className="m-0 mt-6 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
-            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>Fig. 3</span>
+            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>{`Fig. ${figureNumber}`}</span>
             Four hardware contexts share one issue stage and one time reference.
             {imageHref && (
               <>
@@ -748,9 +748,11 @@ export default function Home() {
               <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
               News
             </p>
+            {/* No tabIndex: the list scrolls with the page, so a tab stop here
+                is one that does nothing, and it lands wearing the browser's
+                default ring instead of the page's. */}
             <ol
               aria-label="Latest news"
-              tabIndex={0}
               className="news-list list-none p-0 m-0 space-y-6"
             >
               {(showAllNews ? news : news.slice(0, 4)).map((item, i) => (
