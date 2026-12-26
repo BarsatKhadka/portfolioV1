@@ -1,0 +1,62 @@
+# Barsat Khadka
+
+> Computer engineering researcher at the University of Southern Mississippi,
+> currently a research intern at Georgia Institute of Technology. Works on
+> machine learning for chip design and electronic design automation (EDA),
+> computer architecture and memory systems, world models, and mechanistic
+> interpretability. Also reads philosophy — early Buddhism and Stoicism.
+
+- Name: Barsat Khadka (बर्सत खड्का)
+- Based: Hattiesburg, Mississippi, USA
+- Email: khadkabarsat598@gmail.com
+- Site: https://barsatkhadka.com/
+- GitHub: https://github.com/BarsatKhadka
+- Google Scholar: https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en
+- LinkedIn: https://www.linkedin.com/in/barsat-khadka
+- CV: https://barsatkhadka.com/Barsat-Khadka-CV.pdf
+
+## Current positions
+
+- Research Intern, Georgia Institute of Technology
+- Research Software Engineer, Institute of Advanced Analytics & Security (USM)
+- Research Assistant, Cyber Innovations Lab (USM)
+- Secretary, Open Source Club, USM
+
+## Education
+
+- B.S. Computer Engineering, The University of Southern Mississippi, 2024–present. GPA 3.92.
+- Honors Scholar; Academic Excellence Scholarship (full tuition); President's List, Spring 2025.
+
+## Research interests
+
+- Machine learning for chip design / electronic design automation (EDA)
+- Computer architecture and memory systems
+- World models
+- Mechanistic interpretability
+
+## Papers
+
+- [CTS-Bench: Benchmarking Graph Coarsening Trade-offs for GNNs in Clock Tree Synthesis](https://arxiv.org/abs/2602.19330): Accepted, MLBench @ ASPLOS 2026. Barsat Khadka, Kawsher Roxy, Md Rubel Ahmed.
+- [MechRL: Reinforcement Learning Agents Perform Circuit Discovery for Mechanistic Interpretability](https://arxiv.org/abs/2605.26343): Accepted, Interp4Discovery Workshop @ NeurIPS 2026. Barsat Khadka. One pruning policy removes edges from a GPT-2 computation graph under a faithfulness reward, recovering a circuit for twelve behaviours and transferring to held-out ones.
+- [SwiftCTS: Fast Cross-Design Prediction and Pareto Optimization of Clock Tree Metrics via Few-Shot Calibration](https://arxiv.org/abs/2606.11348): Preprint, under review at ICCAD 2026. Barsat Khadka, Kawsher Roxy, Md Rubel Ahmed. Placement features feed a lightweight surrogate that predicts CTS metrics; K-shot calibration transfers it to a new design, and NSGA-II returns the Pareto front.
+- [Filter then Verify: Multiphase Social Engineering Attack Detection using GNN and BERT](https://arxiv.org/abs/2605.17201): Preprint, under submission to Springer. Barsat Khadka, Prasant Koirala, Kshitiz Neupane, Nick Rahimi.
+- [CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator](https://openreview.net/forum?id=iFzJJksIU2): Accepted short paper, A3 Workshop at MICRO 2026.
+
+## Technical reports
+
+- [POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation](https://barsatkhadka.com/POLYRHYTHM-paper.pdf): Jane Street "Can you design a chip?" challenge; Tiny Tapeout IHP 130 nm CMOS5L. Four hardware contexts share one issue stage and one time reference.
+
+## Writing
+
+- [Reverse-Engineering an ASIC From Its Layout](https://barsatkhadka.com/blogs/reverse-engineering-an-asic-from-its-layout): Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon. August 2026.
+- [Why Traditional Reinforcement Learning Will Not Yield AGI](https://barsatkhadka.com/blogs/why-traditional-rl-will-not-yield-agi): An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence. April 2026.
+- [Converting Netlist to VCD and VCD to SAIF: An Open Source Flow](https://barsatkhadka.com/blogs/converting-netlist-to-vcd-and-vcd-to-saif): An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows. January 2026.
+
+## Projects
+
+- [Vinaya Journal](https://github.com/BarsatKhadka/Vinaya-Journal): Offline-first AI journaling app with a private local LLM and mood analysis. Journals are written and analysed on the machine they are written on; the model never leaves it. https://vinaya-journal.vercel.app/
+
+## Optional
+
+- [Sitemap](https://barsatkhadka.com/sitemap.xml)
+- [CV (PDF)](https://barsatkhadka.com/Barsat-Khadka-CV.pdf)
