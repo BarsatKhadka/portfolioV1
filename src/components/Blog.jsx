@@ -945,7 +945,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
   if (!currentBlog) {
     return (
       <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
-        <div className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 680 }}>
+        <div className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 624 }}>
           <Link 
             to="/" 
             className="link-slide inline-flex items-center gap-2 mb-12 text-[14px]"
@@ -964,7 +964,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       <a href="#essay" className="skip-link">Skip to content</a>
-      <main className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 680 }}>
+      <main className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 624 }}>
         <div className="mb-12 flex items-baseline justify-between gap-6">
           <Link
             to="/"

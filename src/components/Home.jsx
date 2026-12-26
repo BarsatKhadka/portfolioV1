@@ -7,7 +7,6 @@ import portrait from './portrait.webp';
 import plateImage from './image.webp';
 import plateImage2 from './image2.webp';
 import heroSplash from './heroSplash.webp';
-import personal1 from './personal1.webp';
 import ThemeToggle from './ThemeToggle';
 import figMechRL from './fig-mechrl.webp';
 import figSwiftCTS from './fig-swiftcts.webp';
@@ -1304,11 +1303,10 @@ export default function Home() {
                 Music in the headphones, something on the stove, and long reads on the commute.
                 The rest of the day goes to sitting with the older questions.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[672px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[560px]">
                 {[
                   { src: plateImage, num: 'i', caption: '“do something”' },
                   { src: plateImage2, num: 'ii', caption: 'nature, in a box of our own equations' },
-                  { src: personal1, num: 'iii', caption: 'a platform, somewhere along the line' },
                 ].map((plate) => (
                   <figure key={plate.num} className="m-0">
                     <img
