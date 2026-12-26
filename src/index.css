@@ -647,15 +647,27 @@ button:focus-visible {
     widows: 2;
   }
 
+  /* A section here runs to several pages, and "do not break inside" on a block
+     taller than the sheet makes the engine push the whole thing to a fresh
+     page where it still does not fit — which is where the blank sheets came
+     from. Only things that genuinely fit on one page may refuse to break. */
   section {
-    page-break-inside: avoid;
     margin-bottom: 18pt !important;
   }
 
   figure,
-  img {
+  img,
+  .paper,
+  .entry {
+    break-inside: avoid;
     page-break-inside: avoid;
     max-width: 100% !important;
+  }
+
+  /* A heading stranded at the foot of a sheet is a widow with a bigger body. */
+  h1, h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   /* Paper trail: a printed citation is useless without its address */
@@ -683,9 +695,6 @@ button:focus-visible {
   background: color-mix(in srgb, var(--text) 7%, var(--bg));
 }
 
-/* A news item is a sentence, not a hyperlink: the accent marks it, and the
-   underline waits for the pointer. Three-line underlined blocks are the
-   loudest "web page" signal a reading column can carry. */
 /* The news items used to be the one coloured thing on the page, and colour was
    their whole affordance. Now that they are ink, the underline carries it —
    under the subject of the sentence only, which is short enough to take a
