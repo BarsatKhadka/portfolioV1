@@ -579,16 +579,20 @@ button:focus-visible {
    carry their destination since paper cannot be clicked. */
 @media print {
   :root,
-  body {
-    --bg: #FFFFFF;
-    --text: #000000;
-    --muted: #333333;
-    --faint: #555555;
-    --border: #BBBBBB;
-    --hairline: #DDDDDD;
-    --accent: #000000;
-    --accent-2: #000000;
+  :root[data-theme="dark"],
+  body,
+  :root[data-theme="dark"] body {
+    --bg: #FFFFFF !important;
+    --text: #000000 !important;
+    --muted: #333333 !important;
+    --faint: #555555 !important;
+    --border: #BBBBBB !important;
+    --hairline: #DDDDDD !important;
+    --plate-ground: #FFFFFF !important;
+    --accent: #000000 !important;
+    --accent-2: #000000 !important;
     background: #FFFFFF !important;
+    color: #000000 !important;
     background-image: none !important;
     font-size: 11pt;
   }
@@ -601,6 +605,10 @@ button:focus-visible {
     display: none !important;
   }
 
+  .sidebar {
+    order: -1 !important;
+  }
+
   .sidebar,
   .sidebar-pin {
     background: none !important;
@@ -609,6 +617,12 @@ button:focus-visible {
     height: auto !important;
     overflow: visible !important;
     width: 100% !important;
+  }
+
+  /* The wrapper paints the ground as an inline style, which beats a stylesheet */
+  #root > div {
+    background: #FFFFFF !important;
+    color: #000000 !important;
   }
 
   .hero {

@@ -865,7 +865,7 @@ export default function Home() {
         </aside>
 
         {/* Main Content */}
-        <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:px-0 lg:ml-20 xl:ml-24">
+        <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24">
 
           {/* About Section */}
           <section
@@ -1039,12 +1039,12 @@ export default function Home() {
                       )}
 
                       {item.figure && (
-                        <figure className="m-0 mt-6 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7">
+                        <figure className="m-0 mt-6 flex flex-col min-[1200px]:flex-row min-[1200px]:items-start gap-5 min-[1200px]:gap-7">
                           <a
                             href={item.figure}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block shrink-0 w-full sm:w-[352px]"
+                            className="block shrink-0 w-full min-[1200px]:w-[352px]"
                             style={{ cursor: 'zoom-in' }}
                             aria-label={`Open figure ${figureNumber} at full size`}
                           >
@@ -1059,7 +1059,7 @@ export default function Home() {
                               style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
                             />
                           </a>
-                          <figcaption className="m-0 text-[13px] leading-[1.6] sm:w-[292px]" style={{ color: 'var(--text)' }}>
+                          <figcaption className="m-0 text-[13px] leading-[1.6] min-[1200px]:w-[292px] min-[1200px]:shrink-0" style={{ color: 'var(--text)' }}>
                             <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: 'var(--faint)', marginRight: 10 }}>
                               {`Fig. ${figureNumber}`}
                             </span>
