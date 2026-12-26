@@ -282,10 +282,65 @@ const CONTACT_MARKS = {
   ),
 };
 
-function ContactMark({ name }) {
+// The four places to find him, drawn as a callout stack: a leader runs down
+// from each mark, turns left, and ends at its name. One coordinate system for
+// the marks, the leaders and the labels, so nothing can drift out of register.
+function ContactCallouts({ items }) {
+  const ICON = 22;
+  const COL_X = [186, 221, 256, 291];      // where each mark sits
+  const ROW_Y = [46, 68, 90, 112];          // where its leader runs
+  const LINE_START = 62;                    // leaders stop clear of the names
+
   return (
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style={{ display: 'block' }}>
-      {CONTACT_MARKS[name]}
+    <svg
+      viewBox="0 0 320 124"
+      width="100%"
+      role="group"
+      aria-label="Elsewhere"
+      /* Capped: below the two-column breakpoint the rail is the full width of
+         the screen, and an uncapped viewBox would scale the labels to 24px. */
+      style={{ height: 'auto', overflow: 'visible', marginTop: 14, maxWidth: 340 }}
+    >
+      {items.map((c, i) => {
+        const cx = COL_X[i] + ICON / 2;
+        const ry = ROW_Y[i];
+        return (
+          <a
+            key={c.label}
+            href={c.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={c.label}
+            className="callout"
+          >
+            {/* the leader: down from the mark, a turn, then left to the name */}
+            <path
+              d={`M${cx} ${ICON + 3} V${ry - 10} Q${cx} ${ry} ${cx - 10} ${ry} H${LINE_START}`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1"
+              strokeLinecap="round"
+              opacity="0.42"
+            />
+            <text
+              x="0"
+              y={ry + 3.6}
+              fontSize="11"
+              fontFamily="'Archivo', ui-sans-serif, system-ui, sans-serif"
+              letterSpacing="0.02em"
+              fill="currentColor"
+            >
+              {c.label}
+            </text>
+            <g transform={`translate(${COL_X[i]}, 0)`}>
+              <rect width={ICON} height={ICON} fill="transparent" />
+              <g transform={`scale(${ICON / 24})`} fill="currentColor">
+                {CONTACT_MARKS[c.label]}
+              </g>
+            </g>
+          </a>
+        );
+      })}
     </svg>
   );
 }
@@ -964,27 +1019,15 @@ export default function Home() {
                     >
                       khadkabarsat598@gmail.com
                     </a>
-                    {/* Marks rather than words: four of them in a row read at a
-                        glance and sit better under the portrait than a line of
-                        12px labels separated by middots. */}
-                    <span className="flex items-center gap-4 mt-3">
-                      {contacts.map((c) => (
-                        <a
-                          key={c.label}
-                          href={c.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={c.label}
-                          title={c.label}
-                          className="contact-mark"
-                          style={{ color: 'var(--text)' }}
-                        >
-                          <ContactMark name={c.label} />
-                        </a>
-                      ))}
-                    </span>
+
                   </address>
                 </div>
+              </div>
+
+              {/* Full card width, so the leaders have room to run back under
+                  the portrait to their names. */}
+              <div style={{ color: 'var(--text)' }}>
+                <ContactCallouts items={contacts} />
               </div>
 
             </div>

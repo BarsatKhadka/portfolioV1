@@ -52,11 +52,11 @@
     /* Sumi ink on washi paper */
     --bg: #F7F4F1;
     --rail: #E7E1E5;
-    --panel: rgba(26, 26, 27, 0.026);
-    --text: #1A1620;
-    --muted: rgba(34, 30, 24, 0.86);
-    --faint: rgba(34, 30, 24, 0.70);
-    --border: rgba(34, 30, 24, 0.10);
+    --panel: rgba(26, 22, 32, 0.026);
+    --text: #15101C;
+    --muted: rgba(21, 16, 28, 0.93);
+    --faint: rgba(21, 16, 28, 0.78);
+    --border: rgba(26, 22, 32, 0.10);
     /* Imperial aubergine. Royal in the literal sense, and rare enough on a
        technical page that it reads as a choice rather than a default — which
        the indigo and the claret before it did not. It carries the section
@@ -66,13 +66,13 @@
        fraction of the saturation, so the colour runs from the paper up. */
     --accent: #3A1B44;
     --accent-2: #3A1B44;
-    --hairline: rgba(34, 30, 24, 0.08);
+    --hairline: rgba(26, 22, 32, 0.08);
     --measure-prose: 560px;
     --measure-entry: 480px;
     --col-figure: 672px;
-    --plate-shadow: 0 1px 0 rgba(26, 26, 27, 0.10);
-    --plate-shadow-md: 0 14px 30px -16px rgba(22, 20, 15, 0.42), 1px 1px 0 rgba(26, 26, 27, 0.08);
-    --plate-shadow-lg: 0 26px 52px -30px rgba(22, 20, 15, 0.42);
+    --plate-shadow: 0 1px 0 rgba(26, 22, 32, 0.10);
+    --plate-shadow-md: 0 14px 30px -16px rgba(26, 22, 32, 0.42), 1px 1px 0 rgba(26, 22, 32, 0.08);
+    --plate-shadow-lg: 0 26px 52px -30px rgba(26, 22, 32, 0.42);
     /* Diagrams are drawn in black ink on white; the ground is a token so an
        undecoded plate never flashes as a slab of pure white at night. */
     --plate-ground: #FFFFFF;
@@ -106,7 +106,7 @@
 
     /* Quieter paper grain — barely there */
     background-image:
-      radial-gradient(rgba(26, 26, 27, 0.030) 0.5px, transparent 0.5px);
+      radial-gradient(rgba(26, 22, 32, 0.030) 0.5px, transparent 0.5px);
     background-size: 24px 24px;
     background-position: 0 0;
   }
@@ -123,34 +123,34 @@
 :root[data-theme="dark"] body {
   --bg: #131118;
   --rail: #1B1823;
-  --panel: rgba(240, 234, 222, 0.035);
-  --text: #EAE5EE;
-  --muted: rgba(237, 231, 218, 0.88);
-  --faint: rgba(237, 231, 218, 0.72);
-  --border: rgba(237, 231, 218, 0.15);
+  --panel: rgba(234, 229, 238, 0.035);
+  --text: #F1EDF6;
+  --muted: rgba(241, 237, 246, 0.94);
+  --faint: rgba(241, 237, 246, 0.80);
+  --border: rgba(234, 229, 238, 0.15);
   /* On night paper the aubergine has to come up to stay legible, so it lifts
      to a pale wisteria at the same hue. */
   --accent: #B795C6;
   --accent-2: #B795C6;
-  --hairline: rgba(237, 231, 218, 0.11);
+  --hairline: rgba(234, 229, 238, 0.11);
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
   --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
   --plate-ground: #CFC9BE;
 
   background-image:
-    radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
+    radial-gradient(rgba(234, 229, 238, 0.035) 0.5px, transparent 0.5px);
 }
 
 /* .hero paints an opaque ground over the body, so it carries its own grain */
 :root[data-theme="dark"] .hero {
-  background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px) !important;
+  background-image: radial-gradient(rgba(234, 229, 238, 0.035) 0.5px, transparent 0.5px) !important;
 }
 
 :root[data-theme="dark"] .hero-aura {
   background:
-    radial-gradient(52% 48% at 82% 12%, rgba(237, 231, 218, 0.055), transparent 70%),
-    radial-gradient(40% 40% at 8% 96%, rgba(237, 231, 218, 0.04), transparent 72%) !important;
+    radial-gradient(52% 48% at 82% 12%, rgba(234, 229, 238, 0.055), transparent 70%),
+    radial-gradient(40% 40% at 8% 96%, rgba(234, 229, 238, 0.04), transparent 72%) !important;
 }
 
 /* The splash is painted for white paper, where multiply would sink it into the
@@ -302,7 +302,8 @@
   }
 
   a.link-slide,
-  button.link-slide {
+  button.link-slide,
+  .theme-toggle .link-slide {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
@@ -312,7 +313,8 @@
   }
 
   a.link-slide:hover,
-  button.link-slide:hover {
+  button.link-slide:hover,
+  .theme-toggle:hover .link-slide {
     text-decoration-color: var(--accent-2);
   }
 
@@ -336,7 +338,7 @@
 
 .hero {
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(26, 26, 27, 0.030) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(26, 22, 32, 0.030) 0.5px, transparent 0.5px);
   background-size: 24px 24px;
 }
 
@@ -511,11 +513,35 @@ button:focus-visible {
 
 .page-shell {
   --rail-w: 0px;
-  background: linear-gradient(
-    90deg,
-    var(--rail) 0 var(--rail-w),
-    transparent var(--rail-w)
-  );
+  position: relative;
+}
+
+/* The rail is a shaded margin, not a panel pasted behind the page. A flat
+   fill with a hard right edge reads as a box; this dissolves on that edge and
+   eases in under the masthead, so it registers as the paper being darker on
+   one side rather than as an object sitting on top of it. */
+.page-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--rail-w);
+  background: var(--rail);
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0, #000 calc(100% - 104px), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 150px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 0, #000 calc(100% - 104px), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 150px);
+  mask-composite: intersect;
+}
+
+/* so the shaded margin stays behind everything the shell holds */
+.page-shell > * {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 1024px) { .page-shell { --rail-w: 400px; } }
@@ -830,4 +856,25 @@ button:focus-visible {
 .contact-mark:focus-visible {
   color: var(--accent);
   transform: translateY(-2px);
+}
+
+/* A callout answers as one object: the leader, the name and the mark all take
+   the accent together, and the whole row is the link. */
+.callout {
+  cursor: pointer;
+}
+
+.callout text,
+.callout path,
+.callout g {
+  transition: fill 180ms ease, stroke 180ms ease, opacity 180ms ease;
+}
+
+.callout:hover,
+.callout:focus-visible {
+  color: var(--accent);
+}
+
+.callout:hover path {
+  opacity: 0.85;
 }
