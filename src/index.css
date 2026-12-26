@@ -456,3 +456,83 @@ button:focus-visible {
     width: clamp(800px, 70vw, 1440px);
   }
 }
+
+/* ── Print ───────────────────────────────────────────────────────────────
+   A research page gets printed: by a reviewer, an advisor, a committee.
+   Drop the furniture, flatten the three columns into one, and let links
+   carry their destination since paper cannot be clicked. */
+@media print {
+  :root,
+  body {
+    --bg: #FFFFFF;
+    --text: #000000;
+    --muted: #333333;
+    --faint: #555555;
+    --border: #BBBBBB;
+    --hairline: #DDDDDD;
+    --accent: #000000;
+    --accent-2: #000000;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    font-size: 11pt;
+  }
+
+  .hero-splash,
+  .hero-aura,
+  .skip-link,
+  .hero-nav-link,
+  header nav,
+  aside[class*="pt-14"] {
+    display: none !important;
+  }
+
+  .sidebar {
+    background: none !important;
+    border: 0 !important;
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  .hero {
+    min-height: 0 !important;
+    page-break-after: avoid;
+  }
+
+  /* The news list scrolls on screen; on paper it prints in full */
+  .news-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  main,
+  .main-content {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    margin-bottom: 18pt !important;
+  }
+
+  figure,
+  img {
+    page-break-inside: avoid;
+    max-width: 100% !important;
+  }
+
+  /* Paper trail: a printed citation is useless without its address */
+  main a[href^="http"]::after,
+  header a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.82em;
+    color: #555555;
+    word-break: break-all;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
