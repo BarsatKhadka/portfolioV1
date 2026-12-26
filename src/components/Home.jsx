@@ -258,6 +258,38 @@ const STATUS_META = {
   'under review': { label: 'Under review', fg: 'var(--faint)', settled: false },
 };
 
+// The four marks under the portrait. Each is drawn as a path in the page's
+// ink rather than loaded as a brand asset, so they take the accent, the dark
+// theme and the print stylesheet like everything else does.
+const CONTACT_MARKS = {
+  GitHub: (
+    <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.1c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z" />
+  ),
+  Scholar: (
+    <>
+      <path d="M12 2 1.5 8.2 12 14.4l10.5-6.2L12 2Z" />
+      <path d="M5.1 11.1v4.2c0 2.3 3.1 4.1 6.9 4.1s6.9-1.8 6.9-4.1v-4.2L12 15.1l-6.9-4Z" />
+    </>
+  ),
+  LinkedIn: (
+    <path d="M21.6 0H2.4A2.4 2.4 0 0 0 0 2.4v19.2A2.4 2.4 0 0 0 2.4 24h19.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 21.6 0ZM7.4 20.5H3.8V9.1h3.6v11.4ZM5.6 7.5a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Zm14.9 13h-3.6v-5.6c0-1.33-.03-3.04-1.86-3.04-1.86 0-2.14 1.45-2.14 2.95v5.69H9.3V9.1h3.44v1.56h.05a3.77 3.77 0 0 1 3.4-1.86c3.63 0 4.3 2.39 4.3 5.5v6.2Z" />
+  ),
+  CV: (
+    <>
+      <path d="M5 1.5h9L19.5 7v15.5h-14a.5.5 0 0 1-.5-.5v-20a.5.5 0 0 1 .5-.5Z" opacity="0.92" />
+      <path d="M13.6 1.9v5.2h5.2" fill="none" stroke="var(--rail)" strokeWidth="1.3" />
+    </>
+  ),
+};
+
+function ContactMark({ name }) {
+  return (
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style={{ display: 'block' }}>
+      {CONTACT_MARKS[name]}
+    </svg>
+  );
+}
+
 // A star, drawn rather than borrowed, so it sits in the page's ink and lines
 // up on the figure baseline next to the count.
 function StarMark() {
@@ -803,6 +835,9 @@ export default function Home() {
             className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 pt-7 min-[1120px]:pt-1"
             style={{ animationDelay: '0.9s' }}
           >
+            <div className="mb-7">
+              <ThemeToggle />
+            </div>
             <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
               <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
               News
@@ -929,14 +964,23 @@ export default function Home() {
                     >
                       khadkabarsat598@gmail.com
                     </a>
-                    <span className="block mt-1" style={{ color: 'var(--faint)' }}>
-                      {contacts.map((c, i) => (
-                        <React.Fragment key={c.label}>
-                          {i > 0 && <span className="mx-[5px]" style={{ color: 'var(--faint)' }}>·</span>}
-                          <a href={c.href} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
-                            {c.label}
-                          </a>
-                        </React.Fragment>
+                    {/* Marks rather than words: four of them in a row read at a
+                        glance and sit better under the portrait than a line of
+                        12px labels separated by middots. */}
+                    <span className="flex items-center gap-4 mt-3">
+                      {contacts.map((c) => (
+                        <a
+                          key={c.label}
+                          href={c.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={c.label}
+                          title={c.label}
+                          className="contact-mark"
+                          style={{ color: 'var(--text)' }}
+                        >
+                          <ContactMark name={c.label} />
+                        </a>
                       ))}
                     </span>
                   </address>
@@ -988,10 +1032,6 @@ export default function Home() {
                   ))}
                 </ul>
               </div>
-            </div>
-
-            <div className="mt-12">
-              <ThemeToggle />
             </div>
 
           </div>
@@ -1483,7 +1523,7 @@ export default function Home() {
 
       </div>
 
-      <footer data-reveal className="relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
+      <footer data-reveal className="page-footer relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
             {/* Centred: it is the page signing off, not another left-hung
               column, so it sits on the page's own axis. */}
           <div className="max-w-[560px] mx-auto pt-14 text-center">

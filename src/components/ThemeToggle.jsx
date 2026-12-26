@@ -3,12 +3,26 @@ import { useEffect, useState } from 'react';
 
 const UI = "'Archivo', ui-sans-serif, system-ui, sans-serif";
 
+// The same button every visit gets dull. Each load picks one pairing, so the
+// invitation varies between visits while staying the same within one — a label
+// that changed under the pointer would just be a bug.
+const PHRASINGS = [
+  { toDark: 'Perhaps you prefer dark mode?', toLight: 'Perhaps you prefer light mode?' },
+  { toDark: 'Enjoy night mode?', toLight: 'Enjoy day mode?' },
+  { toDark: 'Read this by lamplight?', toLight: 'Read this by daylight?' },
+  { toDark: 'Turn the lights down?', toLight: 'Turn the lights up?' },
+  { toDark: 'Fancy it darker?', toLight: 'Fancy it lighter?' },
+  { toDark: 'Sit with it at night?', toLight: 'Sit with it by morning?' },
+];
+
 // Paper or night paper. The initial value is resolved in index.html before
 // first paint; this only flips it and remembers the choice.
 export default function ThemeToggle({ className = '' }) {
   const [dark, setDark] = useState(() =>
     typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
   );
+  const [phrasing] = useState(() => PHRASINGS[Math.floor(Math.random() * PHRASINGS.length)]);
+  const label = dark ? phrasing.toLight : phrasing.toDark;
 
   // The theme can change from outside this component — another toggle on the
   // page, or the snippet in index.html on a fresh load.
@@ -33,7 +47,7 @@ export default function ThemeToggle({ className = '' }) {
       type="button"
       onClick={flip}
       aria-pressed={dark}
-      aria-label={dark ? 'Perhaps you prefer light mode?' : 'Perhaps you prefer dark mode?'}
+      aria-label={label}
       className={`theme-toggle inline-flex items-center gap-2 text-[12px] ${className}`}
       style={{ fontFamily: UI, color: 'var(--muted)' }}
     >
@@ -49,7 +63,7 @@ export default function ThemeToggle({ className = '' }) {
           <path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5 5.8 5.8 0 1 0 13.5 9.6Z" fill="currentColor" />
         )}
       </svg>
-      <span className="link-slide">{dark ? 'Perhaps you prefer light mode?' : 'Perhaps you prefer dark mode?'}</span>
+      <span className="link-slide">{label}</span>
     </button>
   );
 }

@@ -50,19 +50,22 @@
 
   body {
     /* Sumi ink on washi paper */
-    --bg: #FAF8F3;
+    --bg: #F7F4F1;
+    --rail: #E7E1E5;
     --panel: rgba(26, 26, 27, 0.026);
-    --text: #16140F;
+    --text: #1A1620;
     --muted: rgba(34, 30, 24, 0.86);
     --faint: rgba(34, 30, 24, 0.70);
     --border: rgba(34, 30, 24, 0.10);
-    /* One accent, and it is warm, because the page is: cream ground, warm-black
-       ink. A deep claret belongs on that paper the way a cool indigo does not,
-       and it is the colour academic presses have bound books in for a century
-       — scholarly rather than decorative, and nowhere near orange. It carries
-       links, section kickers, figure numbers and the page's small marks. */
-    --accent: #7A2A2A;
-    --accent-2: #7A2A2A;
+    /* Imperial aubergine. Royal in the literal sense, and rare enough on a
+       technical page that it reads as a choice rather than a default — which
+       the indigo and the claret before it did not. It carries the section
+       kickers, the sidebar labels, the figure numbers, the news marks and the
+       nav's active rule; body prose and paper titles stay ink, so the reading
+       column stays quiet. The ground and the rail carry the same hue at a
+       fraction of the saturation, so the colour runs from the paper up. */
+    --accent: #3A1B44;
+    --accent-2: #3A1B44;
     --hairline: rgba(34, 30, 24, 0.08);
     --measure-prose: 560px;
     --measure-entry: 480px;
@@ -118,16 +121,17 @@
 }
 
 :root[data-theme="dark"] body {
-  --bg: #121110;
+  --bg: #131118;
+  --rail: #1B1823;
   --panel: rgba(240, 234, 222, 0.035);
-  --text: #EDE7DA;
+  --text: #EAE5EE;
   --muted: rgba(237, 231, 218, 0.88);
   --faint: rgba(237, 231, 218, 0.72);
   --border: rgba(237, 231, 218, 0.15);
-  /* On night paper the claret has to come up to stay legible, so it lifts to
-     a dusty rose at the same hue. */
-  --accent: #D9A39C;
-  --accent-2: #D9A39C;
+  /* On night paper the aubergine has to come up to stay legible, so it lifts
+     to a pale wisteria at the same hue. */
+  --accent: #B795C6;
+  --accent-2: #B795C6;
   --hairline: rgba(237, 231, 218, 0.11);
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
@@ -190,9 +194,18 @@
   }
 }
 
-/* The second pass warms the left side under the name — exactly the figure */
+/* The figure, brought back for the night rather than cropped out. Inverted at
+   full strength he came back a bright ghost, which is why he was hidden; held
+   far down in brightness and opacity he reads instead as someone lit by the
+   screen in front of him — present, but never competing with the orb. His own
+   mask is tight to him, so nothing of the desk or the paper edge returns. */
 :root[data-theme="dark"] .hero-splash img + img {
-  display: none !important;
+  display: block !important;
+  opacity: 0.52 !important;
+  filter: invert(0.92) hue-rotate(196deg) saturate(0.42) contrast(1.12) brightness(0.86) blur(0.5px) !important;
+  mix-blend-mode: screen !important;
+  mask-image: radial-gradient(ellipse 13% 19% at 28% 60%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.5) 54%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.04) 88%, transparent 100%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 13% 19% at 28% 60%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.5) 54%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.04) 88%, transparent 100%) !important;
 }
 
 :root[data-theme="dark"] .sidebar {
@@ -487,10 +500,33 @@ button:focus-visible {
 /* ── Sidebar ─────────────────────────────────────────────────────────────
    --sidebar-bg is an opaque twin of --panel over --bg, so the pinned masthead
    can cover the dossier passing behind it without hard-coding a colour. */
+/* The rail's ground is painted on the shell, not on the column. The column
+   stops where the two-column row stops, so its background used to end in a
+   hard edge partway down the last screen, with the footer below it on bare
+   paper — the rail appeared to vanish. As a gradient on the shell it runs the
+   whole document, behind the footer too. */
 .sidebar {
-  --sidebar-bg: color-mix(in srgb, #1A1A1B 2.6%, var(--bg));
-  background: var(--sidebar-bg);
   border-color: var(--border) !important;
+}
+
+.page-shell {
+  --rail-w: 0px;
+  background: linear-gradient(
+    90deg,
+    var(--rail) 0 var(--rail-w),
+    transparent var(--rail-w)
+  );
+}
+
+@media (min-width: 1024px) { .page-shell { --rail-w: 400px; } }
+@media (min-width: 1280px) { .page-shell { --rail-w: 432px; } }
+@media (min-width: 1536px) { .page-shell { --rail-w: 464px; } }
+
+/* Below the two-column breakpoint the rail is the full width, so the page
+   sign-off sits on the page axis; above it, it centres in the paper to the
+   right of the rail rather than straddling its edge. */
+.page-footer {
+  margin-left: var(--rail-w);
 }
 
 /* The column holds still while the page moves under it. It is sized to fit a
@@ -781,4 +817,17 @@ button:focus-visible {
 /* An inline chip should not push the punctuation that follows it away */
 .code-inline {
   margin: 0 -0.08em;
+}
+
+/* The contact marks under the portrait: ink at rest, accent and a small lift
+   under the pointer, so they answer like the rest of the page's links. */
+.contact-mark {
+  display: inline-flex;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.contact-mark:hover,
+.contact-mark:focus-visible {
+  color: var(--accent);
+  transform: translateY(-2px);
 }
