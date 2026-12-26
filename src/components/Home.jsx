@@ -11,6 +11,8 @@ import personal1 from './personal1.webp';
 import ThemeToggle from './ThemeToggle';
 import figMechRL from './fig-mechrl.webp';
 import figSwiftCTS from './fig-swiftcts.webp';
+import SwiftCTSFigure from './figures/SwiftCTSFigure';
+import MechRLFigure from './figures/MechRLFigure';
 
 // --- Data ---
 
@@ -65,6 +67,7 @@ const research = [
   {
     title: 'SwiftCTS: Fast Cross-Design Prediction and Pareto Optimization of Clock Tree Metrics via Few-Shot Calibration',
     figure: figSwiftCTS,
+    drawn: SwiftCTSFigure,
     figureCaption: 'Placement features feed a lightweight surrogate that predicts CTS metrics; K-shot calibration transfers it to a new design, and NSGA-II returns the Pareto front.',
     figureWidth: 1600,
     figureHeight: 738,
@@ -80,6 +83,7 @@ const research = [
   {
     title: 'MechRL: Reinforcement Learning Agents Perform Circuit Discovery for Mechanistic Interpretability',
     figure: figMechRL,
+    drawn: MechRLFigure,
     figureCaption: 'One pruning policy removes edges from a GPT-2 computation graph under a faithfulness reward, recovering a circuit for twelve behaviours and transferring to held-out ones.',
     figureWidth: 1600,
     figureHeight: 800,
@@ -1023,32 +1027,28 @@ export default function Home() {
                         </div>
                       )}
 
-                      {item.figure && (
-                        <figure className="m-0 mt-6 flex flex-col min-[1200px]:flex-row min-[1200px]:items-start gap-5 min-[1200px]:gap-7">
-                          <a
-                            href={item.figure}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block shrink-0 w-full min-[1200px]:w-[352px]"
-                            style={{ cursor: 'zoom-in' }}
-                            aria-label={`Open figure ${figureNumber} at full size`}
-                          >
-                            <img
-                              src={item.figure}
-                              alt={`Architecture diagram from ${item.title}`}
-                              width={item.figureWidth || 1600}
-                              height={item.figureHeight || 800}
-                              loading="lazy"
-                              decoding="async"
-                              className="figure-plate w-full h-auto block"
-                              style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
-                            />
-                          </a>
-                          <figcaption className="m-0 text-[13px] leading-[1.6] min-[1200px]:w-[292px] min-[1200px]:shrink-0" style={{ color: 'var(--text)' }}>
-                            <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: 'var(--faint)', marginRight: 10 }}>
+                      {item.drawn && (
+                        <figure className="m-0 mt-8 max-w-[672px]">
+                          <item.drawn title={`Figure ${figureNumber}. ${item.title}`} />
+                          <figcaption className="m-0 mt-8 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
+                            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>
                               {`Fig. ${figureNumber}`}
                             </span>
                             {item.figureCaption}
+                            {item.figure && (
+                              <>
+                                {' '}
+                                <a
+                                  href={item.figure}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="link-slide"
+                                  style={{ color: 'var(--accent)' }}
+                                >
+                                  Figure from the paper
+                                </a>
+                              </>
+                            )}
                           </figcaption>
                         </figure>
                       )}
