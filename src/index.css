@@ -20,12 +20,15 @@
     --card: rgba(26, 26, 27, 0.022);
     --text: #16140F;
     --muted: rgba(34, 30, 24, 0.65);
-    --faint: rgba(34, 30, 24, 0.44);
+    --faint: rgba(34, 30, 24, 0.62);
     --border: rgba(34, 30, 24, 0.10);
     --accent: #1F3A52;       /* deep indigo ink */
     --accent-2: #B5341F;     /* vermilion seal */
     --paper: #7C2D12;        /* confident burnt sienna for arXiv */
     --hairline: rgba(34, 30, 24, 0.08);
+    --plate-shadow: 0 1px 0 rgba(26, 26, 27, 0.10);
+    --plate-shadow-md: 0 14px 30px -16px rgba(22, 20, 15, 0.42), 1px 1px 0 rgba(26, 26, 27, 0.08);
+    --plate-shadow-lg: 0 26px 52px -30px rgba(22, 20, 15, 0.42);
 
     /* Two faces only: Source Serif for the name, the headings and the prose,
        Archivo for micro-labels and interface text. Mono is for code alone. */
@@ -74,15 +77,29 @@
       --card: rgba(240, 234, 222, 0.03);
       --text: #EDE7DA;
       --muted: rgba(237, 231, 218, 0.68);
-      --faint: rgba(237, 231, 218, 0.44);
+      --faint: rgba(237, 231, 218, 0.60);
       --border: rgba(237, 231, 218, 0.15);
       --accent: #9DBBD8;
       --accent-2: #E2714D;
       --paper: #E08B5E;
       --hairline: rgba(237, 231, 218, 0.11);
+      --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+      --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
+      --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
 
       background-image:
         radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
+    }
+
+    /* .hero paints an opaque ground over the body, so it carries its own grain */
+    .hero {
+      background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
+    }
+
+    .hero-aura {
+      background:
+        radial-gradient(52% 48% at 82% 12%, rgba(226, 113, 77, 0.10), transparent 70%),
+        radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%);
     }
 
     /* The splash is painted for white paper: multiply would sink it into the
@@ -424,7 +441,7 @@
   z-index: 100;
   padding: 10px 18px;
   background: var(--accent-2);
-  color: #FAF8F3;
+  color: var(--bg);
   font-family: var(--font-ui);
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -539,15 +556,27 @@ button:focus-visible {
    off the paper. The field extends past the text block so the hover reads
    as a row, not as a word. */
 .paper {
-  --paper-pad: 14px;
-  margin-inline: calc(var(--paper-pad) * -1);
-  padding-inline: var(--paper-pad);
-  border-radius: 3px;
-  transition: background-color 200ms ease;
+  position: relative;
 }
 
-.paper:hover {
+/* The hover field is painted, not laid out: a bleed of real margin would push
+   the row past its column on narrow screens. */
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: 0 -14px;
+  border-radius: 3px;
+  background-color: transparent;
+  transition: background-color 200ms ease;
+  pointer-events: none;
+}
+
+.paper:hover::before {
   background-color: color-mix(in srgb, var(--accent) 3.5%, transparent);
+}
+
+.paper > * {
+  position: relative;
 }
 
 .paper-title a {
