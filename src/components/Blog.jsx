@@ -453,15 +453,15 @@ matches chip solution: True`}
           </p>
 
           <p>
-            Let me start with something personal. I remember the first time I genuinely asked myself: <em>what would it take for a machine to be as smart as a person?</em> Not smart at chess. Not smart at recognizing cats in photos. Smart the way a curious ten-year-old is smart — able to pick up a new game in five minutes, laugh at a joke they’ve never heard before, and ask “but <em>why</em>?” about anything.
+            The first time I asked myself what it would take for a machine to be as smart as a person, I was not thinking about chess, or about recognizing cats in photographs. I was thinking about how a curious ten-year-old is smart — able to pick up a new game in five minutes, laugh at a joke they have never heard, and ask “but <em>why</em>?” about anything.
           </p>
 
           <p>
-            That question has orbited my thinking ever since. And lately, as I spend more time in ML research, I keep arriving at the same uncomfortable conclusion: the dominant paradigm we’ve used to chase machine intelligence — reinforcement learning — is not going to get us there. Not in its traditional form. Not even close.
+            The more time I spend in ML research, the more I think reinforcement learning, in the form this argument is about, does not get us there — and that the obstacle is structural rather than a matter of compute or reward shaping.
           </p>
 
           <p>
-            This isn’t a hot take against RL. It’s done extraordinary things. It’s also, I think, hitting a wall that no amount of bigger compute or cleverer reward shaping will break through. Here’s why.
+            By <em>traditional RL</em> I mean the setting the textbooks formalize: a stationary Markov decision process, a scalar reward fixed in advance, and a policy improved by sampling that environment. Model-free methods are the purest case, but the constraint I am arguing about is the objective and the environment model, not whether a learned dynamics model sits in the loop. Where that distinction matters below, I say so.
           </p>
 
 
@@ -607,7 +607,7 @@ matches chip solution: True`}
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>So what might actually work?</h2>
 
           <p>
-            I don’t have a clean answer here — if I did, I’d be writing a paper, not an essay. But I think the most promising threads combine elements that traditional RL explicitly does not have:
+            I don’t have a clean answer. The threads that look most promising to me combine things traditional RL, as defined above, does not have:
           </p>
 
           <p>
