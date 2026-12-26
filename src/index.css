@@ -17,14 +17,12 @@
     /* Sumi ink on washi paper */
     --bg: #FAF8F3;
     --panel: rgba(26, 26, 27, 0.026);
-    --card: rgba(26, 26, 27, 0.022);
     --text: #16140F;
     --muted: rgba(34, 30, 24, 0.65);
     --faint: rgba(34, 30, 24, 0.62);
     --border: rgba(34, 30, 24, 0.10);
     --accent: #1F3A52;       /* deep indigo ink */
     --accent-2: #B5341F;     /* vermilion seal */
-    --paper: #7C2D12;        /* confident burnt sienna for arXiv */
     --hairline: rgba(34, 30, 24, 0.08);
     --plate-shadow: 0 1px 0 rgba(26, 26, 27, 0.10);
     --plate-shadow-md: 0 14px 30px -16px rgba(22, 20, 15, 0.42), 1px 1px 0 rgba(26, 26, 27, 0.08);
@@ -35,8 +33,6 @@
     --font-display: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
     --font-text: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
     --font-ui: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-    --font-label: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
     background-color: var(--bg);
     color: var(--text);
@@ -74,14 +70,12 @@
     body {
       --bg: #121110;
       --panel: rgba(240, 234, 222, 0.035);
-      --card: rgba(240, 234, 222, 0.03);
       --text: #EDE7DA;
       --muted: rgba(237, 231, 218, 0.68);
       --faint: rgba(237, 231, 218, 0.60);
       --border: rgba(237, 231, 218, 0.15);
       --accent: #9DBBD8;
       --accent-2: #E2714D;
-      --paper: #E08B5E;
       --hairline: rgba(237, 231, 218, 0.11);
       --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
       --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
@@ -93,13 +87,13 @@
 
     /* .hero paints an opaque ground over the body, so it carries its own grain */
     .hero {
-      background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
+      background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px) !important;
     }
 
     .hero-aura {
       background:
         radial-gradient(52% 48% at 82% 12%, rgba(226, 113, 77, 0.10), transparent 70%),
-        radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%);
+        radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%) !important;
     }
 
     /* The splash is painted for white paper: multiply would sink it into the
@@ -148,12 +142,6 @@
     font-family: var(--font-text);
   }
 
-  /* Every tracked micro-label speaks Archivo, not a serif */
-  .uppercase {
-    font-family: var(--font-label);
-    font-feature-settings: "kern";
-  }
-
   p {
     margin-bottom: 1.5em;
     /* Avoids short last lines without the ragging of full justification */
@@ -183,11 +171,6 @@
     background-color: transparent;
   }
 
-  /* Link underline animation - slides in from left */
-  a.link-slide {
-    position: relative;
-  }
-
   a.link-slide {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -200,90 +183,15 @@
     text-decoration-color: var(--accent-2);
   }
 
-  /* External link icon */
-  a.external-link::after {
-    content: '↗';
-    font-size: 0.85em;
-    margin-left: 0.3em;
-    opacity: 0.5;
-    transition: opacity 0.2s ease;
-    display: inline-block;
-  }
-
-  a.external-link:hover::after {
-    opacity: 1;
-  }
-
-  /* Card hover effect */
-  .card {
-    transition: none;
-    border: 1px solid var(--border);
-    background: transparent;
-  }
-
-  .card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  /* Status badge */
-  .status-badge {
-    font-family: var(--font-ui);
-    font-size: 13px;
-    font-weight: normal;
-    text-transform: none;
-    letter-spacing: normal;
-    color: var(--muted);
-  }
-
-  .status-ongoing {
-    color: var(--muted);
-    font-weight: normal;
-  }
-
-  /* Meta text */
-  .meta-text {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-  }
-
-  /* Tag pill */
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    background-color: color-mix(in srgb, var(--panel) 85%, transparent);
-    color: var(--muted);
-    padding: 0.25em 0.75em;
-    border-radius: 9999px;
-    display: inline-block;
-  }
-
   /* Dates, years and counters: lining figures on a fixed width so they align */
   .nums {
     font-feature-settings: "kern", "liga", "lnum", "tnum";
     font-variant-numeric: lining-nums tabular-nums;
   }
 
-  /* Baseline grid helper */
-  .baseline-8 {
-    line-height: 1.5;
-  }
 }
 
-@layer utilities {
-  .indent-25 {
-    margin-left: 25%;
-  }
 
-  .indent-30 {
-    margin-left: 30%;
-  }
-}
-
-/* ░░ Cinematic hero ░░ */
 .hero {
   background-color: var(--bg);
   background-image: radial-gradient(rgba(26, 26, 27, 0.030) 0.5px, transparent 0.5px);
@@ -299,26 +207,8 @@
     radial-gradient(40% 40% at 8% 96%, rgba(31, 58, 82, 0.05), transparent 72%);
 }
 
-.hero-seal {
-  position: absolute;
-  right: -2vw;
-  bottom: -4vw;
-  font-size: clamp(220px, 40vw, 560px);
-  line-height: 1;
-  color: rgba(181, 52, 31, 0.05);
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
 .hero-name {
   margin: 0;
-}
-
-.news-panel {
-  border-color: var(--border);
-  background: rgba(250, 248, 243, 0.92);
-  box-shadow: 0 2px 6px rgba(34, 30, 24, 0.025), 0 16px 40px rgba(34, 30, 24, 0.035);
 }
 
 .news-entry::before {
@@ -353,7 +243,7 @@
   border-bottom-color: var(--accent-2);
 }
 
-:where(a, button, input, textarea):focus-visible {
+:where(input, textarea):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -361,48 +251,6 @@
 ::selection {
   color: var(--text);
   background: rgba(181, 52, 31, 0.16);
-}
-
-/* Gallery wall — a living altar of influences */
-.gallery-wall {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 90%, transparent 100%);
-}
-
-.gallery-col {
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-col {
-    animation: wallUp 42s linear infinite;
-  }
-  .gallery-col--down {
-    animation: wallDown 42s linear infinite;
-  }
-  .gallery-wall:hover .gallery-col {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes wallUp {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-
-@keyframes wallDown {
-  from { transform: translateY(-50%); }
-  to { transform: translateY(0); }
-}
-
-.hero-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-}
-
-.hero-line-inner {
-  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -425,12 +273,6 @@
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: none; }
-}
-
-/* Warm ink selection — a small, soothing detail */
-::selection {
-  background: rgba(181, 52, 31, 0.16);
-  color: var(--text);
 }
 
 /* Skip link — first stop for keyboard users, bypassing the hero + gallery */
@@ -499,29 +341,6 @@ button:focus-visible {
 }
 
 /* Research entries — a quiet vermilion margin-mark slides in on hover */
-.paper {
-  transition: background-color 0.4s ease;
-}
-.paper::before {
-  content: '';
-  position: absolute;
-  left: -1.25rem;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  width: 2px;
-  background: var(--accent-2);
-  transform: scaleY(0);
-  transform-origin: top;
-  opacity: 0;
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .paper:hover::before {
-    transform: scaleY(1);
-    opacity: 0.55;
-  }
-}
-
 /* Honour those who ask for stillness */
 @media (prefers-reduced-motion: reduce) {
   html {

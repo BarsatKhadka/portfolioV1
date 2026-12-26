@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 export default function Blog() {
@@ -463,15 +462,15 @@ matches chip solution: True`}
           </p>
 
           <p>
-            Let me start with something personal. I remember the first time I genuinely asked myself: <em>what would it take for a machine to be as smart as a person?</em> Not smart at chess. Not smart at recognizing cats in photos. Smart the way a curious ten-year-old is smart — able to pick up a new game in five minutes, laugh at a joke they've never heard before, and ask "but <em>why</em>?" about anything.
+            Let me start with something personal. I remember the first time I genuinely asked myself: <em>what would it take for a machine to be as smart as a person?</em> Not smart at chess. Not smart at recognizing cats in photos. Smart the way a curious ten-year-old is smart — able to pick up a new game in five minutes, laugh at a joke they’ve never heard before, and ask “but <em>why</em>?” about anything.
           </p>
 
           <p>
-            That question has orbited my thinking ever since. And lately, as I spend more time in ML research, I keep arriving at the same uncomfortable conclusion: the dominant paradigm we've used to chase machine intelligence — reinforcement learning — is not going to get us there. Not in its traditional form. Not even close.
+            That question has orbited my thinking ever since. And lately, as I spend more time in ML research, I keep arriving at the same uncomfortable conclusion: the dominant paradigm we’ve used to chase machine intelligence — reinforcement learning — is not going to get us there. Not in its traditional form. Not even close.
           </p>
 
           <p>
-            This isn't a hot take against RL. It's done extraordinary things. It's also, I think, hitting a wall that no amount of bigger compute or cleverer reward shaping will break through. Here's why.
+            This isn’t a hot take against RL. It’s done extraordinary things. It’s also, I think, hitting a wall that no amount of bigger compute or cleverer reward shaping will break through. Here’s why.
           </p>
 
           <hr className="border-[#e5e7eb] my-2" />
@@ -484,11 +483,11 @@ matches chip solution: True`}
           </p>
 
           <p>
-            I don't mean a machine that scores 100% on every benchmark. Benchmarks are narrow by design. I mean something that can <em>learn to do new things</em> the way humans do: by watching, asking, reading, experimenting — and then actually <em>understanding</em> what it learned well enough to use it somewhere else entirely.
+            I don’t mean a machine that scores 100% on every benchmark. Benchmarks are narrow by design. I mean something that can <em>learn to do new things</em> the way humans do: by watching, asking, reading, experimenting — and then actually <em>understanding</em> what it learned well enough to use it somewhere else entirely.
           </p>
 
           <p>
-            Think about how you learned to drive. Maybe you watched other people drive for years before you ever touched a steering wheel. You understood, roughly, what the goal was (get to a place without hitting things), what the controls did, and what the consequences of bad decisions looked like. When you finally sat in the driver's seat, you weren't starting from zero. You brought an enormous scaffolding of prior knowledge — physics, social norms, spatial reasoning, self-preservation — and the actual "learning to drive" part was just fitting a thin new layer on top of all of that.
+            Think about how you learned to drive. Maybe you watched other people drive for years before you ever touched a steering wheel. You understood, roughly, what the goal was (get to a place without hitting things), what the controls did, and what the consequences of bad decisions looked like. When you finally sat in the driver’s seat, you weren’t starting from zero. You brought an enormous scaffolding of prior knowledge — physics, social norms, spatial reasoning, self-preservation — and the actual “learning to drive” part was just fitting a thin new layer on top of all of that.
           </p>
 
           <p>
@@ -501,11 +500,11 @@ matches chip solution: True`}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">What traditional RL actually does</h2>
 
           <p>
-            At its core, reinforcement learning is elegant and simple: an agent acts in an environment, receives a scalar reward signal, and updates its behavior to maximize the expected sum of future rewards. That's it. Everything else — policy gradients, Q-learning, actor-critic methods, PPO — is engineering layered on top of that loop.
+            At its core, reinforcement learning is elegant and simple: an agent acts in an environment, receives a scalar reward signal, and updates its behavior to maximize the expected sum of future rewards. That’s it. Everything else — policy gradients, Q-learning, actor-critic methods, PPO — is engineering layered on top of that loop.
           </p>
 
           <p>
-            The framework is grounded in a mathematical object called a Markov Decision Process (MDP): states, actions, transitions, and rewards. Solve the MDP, and you've "solved" the task. It's a beautiful abstraction. It's also an abstraction that quietly assumes things about the world that are catastrophically wrong at the scale of general intelligence.
+            The framework is grounded in a mathematical object called a Markov Decision Process (MDP): states, actions, transitions, and rewards. Solve the MDP, and you’ve “solved” the task. It’s a beautiful abstraction. It’s also an abstraction that quietly assumes things about the world that are catastrophically wrong at the scale of general intelligence.
           </p>
 
           <hr className="border-[#e5e7eb] my-2" />
@@ -516,15 +515,15 @@ matches chip solution: True`}
           <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">1. The reward specification problem</h3>
 
           <p>
-            Every RL system needs someone to define what "good" looks like as a scalar number. This sounds trivial. It is not. The economist Charles Goodhart captured it in what became Goodhart's Law: <em>when a measure becomes a target, it ceases to be a good measure.</em>
+            Every RL system needs someone to define what “good” looks like as a scalar number. This sounds trivial. It is not. The economist Charles Goodhart captured it in what became Goodhart’s Law: <em>when a measure becomes a target, it ceases to be a good measure.</em>
           </p>
 
           <p>
-            RL systems find this with ruthless efficiency. Robots trained to run fast find ways to be "tall" (measured as center of mass height) instead. Agents optimized for game scores find exploits the designers never imagined. OpenAI's boat-racing agent, trained to maximize score, learned to spin in circles collecting bonuses rather than finishing the race. It wasn't cheating — it was doing exactly what it was told. The reward was wrong.
+            RL systems find this with ruthless efficiency. Robots trained to run fast find ways to be “tall” (measured as center of mass height) instead. Agents optimized for game scores find exploits the designers never imagined. OpenAI’s boat-racing agent, trained to maximize score, learned to spin in circles collecting bonuses rather than finishing the race. It wasn’t cheating — it was doing exactly what it was told. The reward was wrong.
           </p>
 
           <p>
-            Now scale this problem up. What reward do you specify for "be a good general assistant"? For "understand the world"? For "be curious"? Human values aren't a scalar. They're a tangled, context-dependent, culturally-embedded web of preferences, and we don't know how to compress them into a number without losing everything important.
+            Now scale this problem up. What reward do you specify for “be a good general assistant”? For “understand the world”? For “be curious”? Human values aren’t a scalar. They’re a tangled, context-dependent, culturally-embedded web of preferences, and we don’t know how to compress them into a number without losing everything important.
           </p>
 
           <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">2. Sample inefficiency</h3>
@@ -534,11 +533,11 @@ matches chip solution: True`}
           </p>
 
           <p>
-            This asymmetry isn't just a hardware problem. It reflects something deep: humans don't learn from raw experience. We learn from <em>structured experience mediated by prior knowledge, language, culture, and rich internal models</em>. When you tell a child "the goal is to surround your opponent's stones," they immediately bring years of spatial reasoning, strategic intuition, and social theory of mind to bear. The RL agent starts from nothing, every time.
+            This asymmetry isn’t just a hardware problem. It reflects something deep: humans don’t learn from raw experience. We learn from <em>structured experience mediated by prior knowledge, language, culture, and rich internal models</em>. When you tell a child “the goal is to surround your opponent’s stones,” they immediately bring years of spatial reasoning, strategic intuition, and social theory of mind to bear. The RL agent starts from nothing, every time.
           </p>
 
           <p>
-            This might improve with better algorithms. But the degree of improvement required isn't incremental — it's many orders of magnitude. That suggests the gap isn't about optimization efficiency. It's architectural.
+            This might improve with better algorithms. But the degree of improvement required isn’t incremental — it’s many orders of magnitude. That suggests the gap isn’t about optimization efficiency. It’s architectural.
           </p>
 
           <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">3. Brittle generalization</h3>
@@ -548,7 +547,7 @@ matches chip solution: True`}
           </p>
 
           <p>
-            The agent learns a function from observations to actions that happens to produce high reward in the training distribution. It doesn't build a model of <em>why</em> its actions worked. It doesn't understand that "walking" is a strategy for navigating physical space given certain biomechanical constraints. It has a very complicated lookup table.
+            The agent learns a function from observations to actions that happens to produce high reward in the training distribution. It doesn’t build a model of <em>why</em> its actions worked. It doesn’t understand that “walking” is a strategy for navigating physical space given certain biomechanical constraints. It has a very complicated lookup table.
           </p>
 
           <p>
@@ -558,15 +557,15 @@ matches chip solution: True`}
           <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">4. No causal understanding</h3>
 
           <p>
-            Judea Pearl, the computer scientist and philosopher who developed the mathematical theory of causation, draws a hierarchy: association (seeing), intervention (doing), and counterfactual (imagining). Traditional RL operates almost entirely at the first level. It sees correlations between states, actions, and rewards. It can intervene — that's what taking an action is — but it cannot reason about counterfactuals in the way humans naturally do.
+            Judea Pearl, the computer scientist and philosopher who developed the mathematical theory of causation, draws a hierarchy: association (seeing), intervention (doing), and counterfactual (imagining). Traditional RL operates almost entirely at the first level. It sees correlations between states, actions, and rewards. It can intervene — that’s what taking an action is — but it cannot reason about counterfactuals in the way humans naturally do.
           </p>
 
           <p>
-            "What would have happened if I had turned left instead?" is a simple question for a human driver. It's structurally outside what a standard RL agent can answer, because answering it requires a causal model of the environment, not just a policy.
+            “What would have happened if I had turned left instead?” is a simple question for a human driver. It’s structurally outside what a standard RL agent can answer, because answering it requires a causal model of the environment, not just a policy.
           </p>
 
           <p>
-            Without causal reasoning, you cannot have genuine planning. You can have lookahead search (which is what tree-search methods like AlphaZero do), but that requires a perfect simulator — another thing the real world doesn't provide.
+            Without causal reasoning, you cannot have genuine planning. You can have lookahead search (which is what tree-search methods like AlphaZero do), but that requires a perfect simulator — another thing the real world doesn’t provide.
           </p>
 
           <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">5. The transfer problem</h3>
@@ -576,13 +575,13 @@ matches chip solution: True`}
           </p>
 
           <p>
-            AGI, by definition, must transfer knowledge across domains. Humans do this constantly — we apply game theory to salary negotiations, use cooking intuitions in chemistry labs, and understand new languages by analogy to ones we already know. The machinery that enables this transfer is not a reward signal. It's something closer to a structured, compositional, symbolic-ish world model built over a lifetime of embodied experience.
+            AGI, by definition, must transfer knowledge across domains. Humans do this constantly — we apply game theory to salary negotiations, use cooking intuitions in chemistry labs, and understand new languages by analogy to ones we already know. The machinery that enables this transfer is not a reward signal. It’s something closer to a structured, compositional, symbolic-ish world model built over a lifetime of embodied experience.
           </p>
 
           <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-2">6. The environment stationarity assumption</h3>
 
           <p>
-            MDPs assume the environment's transition and reward functions are fixed. The real world is not stationary. Other agents are learning and adapting. Social contexts shift. Physical conditions change. Goals evolve. An agent optimizing against a fixed world model will, over time, be optimizing against a fiction.
+            MDPs assume the environment’s transition and reward functions are fixed. The real world is not stationary. Other agents are learning and adapting. Social contexts shift. Physical conditions change. Goals evolve. An agent optimizing against a fixed world model will, over time, be optimizing against a fiction.
           </p>
 
           <p>
@@ -622,7 +621,7 @@ matches chip solution: True`}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">So what might actually work?</h2>
 
           <p>
-            I don't have a clean answer here — if I did, I'd be writing a paper, not an essay. But I think the most promising threads combine elements that traditional RL explicitly does not have:
+            I don’t have a clean answer here — if I did, I’d be writing a paper, not an essay. But I think the most promising threads combine elements that traditional RL explicitly does not have:
           </p>
 
           <p>
@@ -647,11 +646,11 @@ matches chip solution: True`}
           </p>
 
           <p>
-            But AGI — if it's possible at all — is not a well-specified optimization problem. It is not a problem with a fixed reward function, a stationary environment, and an infinite supply of training rollouts. It is the problem of building something that can understand, learn, and reason across the entire messy complexity of the world the way humans do.
+            But AGI — if it’s possible at all — is not a well-specified optimization problem. It is not a problem with a fixed reward function, a stationary environment, and an infinite supply of training rollouts. It is the problem of building something that can understand, learn, and reason across the entire messy complexity of the world the way humans do.
           </p>
 
           <p>
-            The reason I care about this isn't defeatism. It's the opposite. If we correctly identify why our current tools fall short, we can build better ones. The history of science is mostly the history of finding out that the intuitive framework was wrong, and then building a better one. I think we're at that moment in AI.
+            The reason I care about this isn’t defeatism. It’s the opposite. If we correctly identify why our current tools fall short, we can build better ones. The history of science is mostly the history of finding out that the intuitive framework was wrong, and then building a better one. I think we’re at that moment in AI.
           </p>
 
           <p>
@@ -666,11 +665,11 @@ matches chip solution: True`}
       content: (
         <div className="text-sm lg:text-[16px] leading-[1.9] space-y-6">
           <p>
-            In the world of digital ASIC design, getting to a placed and routed netlist is a massive achievement. But your job isn't done yet. One crucial question remains: <strong>How much power will this chip consume?</strong>
+            In the world of digital ASIC design, getting to a placed and routed netlist is a massive achievement. But your job isn’t done yet. One crucial question remains: <strong>How much power will this chip consume?</strong>
           </p>
 
           <p>
-            To answer this accurately using static power analysis tools (like OpenSTA within OpenROAD), you can't just look at the static netlist. You need to know how often the signals are actually switching. You need <strong>dynamic toggle activity</strong>.
+            To answer this accurately using static power analysis tools (like OpenSTA within OpenROAD), you can’t just look at the static netlist. You need to know how often the signals are actually switching. You need <strong>dynamic toggle activity</strong>.
           </p>
 
           <p>
@@ -684,7 +683,7 @@ matches chip solution: True`}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">The Acronyms: VCD vs. SAIF</h2>
 
           <p>
-            Before diving into the tools, let's clarify what we are generating.
+            Before diving into the tools, let’s clarify what we are generating.
           </p>
 
           <ul className="list-disc pl-6 space-y-2">
@@ -733,7 +732,7 @@ matches chip solution: True`}
           </p>
 
           <p>
-            Check their releases page for pre-built binaries appropriate for your OS, or follow their instructions to build using Rust's cargo.
+            Check their releases page for pre-built binaries appropriate for your OS, or follow their instructions to build using Rust’s cargo.
           </p>
 
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">The Workflow: Step-by-Step</h2>
@@ -964,7 +963,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
             <span>Back to Home</span>
           </Link>
           <h1 className="text-3xl lg:text-4xl font-bold mb-6">Blog Not Found</h1>
-          <p>The blog post you're looking for doesn't exist.</p>
+          <p>The blog post you’re looking for doesn’t exist.</p>
         </div>
       </div>
     );
