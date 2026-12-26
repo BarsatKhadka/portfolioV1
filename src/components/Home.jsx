@@ -802,9 +802,7 @@ export default function Home() {
 
                   <span aria-hidden="true" className="block my-2.5" style={{ width: 28, height: 1, background: 'var(--hairline)' }} />
 
-                  <p className="m-0" style={{ fontFamily: SERIF, fontSize: 12, lineHeight: 1.5, color: 'var(--muted)' }}>
-                    Computer Engineer · Researcher
-                    <br />
+                  <p className="m-0" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
                     Hattiesburg, Mississippi
                   </p>
 
@@ -831,43 +829,6 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* The hero's nav scrolls away; this one is the reason the band pins */}
-              <nav aria-label="Contents" className="hidden lg:block mt-7">
-                <ul className="list-none p-0 m-0 space-y-2">
-                  {[
-                    { id: 'about', label: 'Currently' },
-                    { id: 'research', label: 'Research' },
-                    { id: 'projects', label: 'Projects' },
-                    { id: 'publications', label: 'Writing' },
-                    { id: 'philosophy', label: 'Philosophy' },
-                  ].map(({ id, label }) => {
-                    const active = activeSection === id;
-                    return (
-                      <li key={id}>
-                        <a
-                          href={`#${id}`}
-                          onClick={(e) => { e.preventDefault(); scrollToSection(id); }}
-                          aria-current={active ? 'true' : undefined}
-                          className="group flex items-baseline gap-3 transition-colors"
-                          style={{ color: active ? 'var(--text)' : 'var(--muted)' }}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="shrink-0"
-                            style={{ width: 14, height: 1, background: active ? VERMILLION : 'var(--hairline)', alignSelf: 'center' }}
-                          />
-                          <span
-                            className="transition-all"
-                            style={{ fontWeight: active ? 500 : 400, fontSize: 16, letterSpacing: '-0.01em', lineHeight: 1.25 }}
-                          >
-                            {label}
-                          </span>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
             </div>
 
             {/* ── Dossier ─────────────────────────────────────────────── */}
@@ -936,7 +897,7 @@ export default function Home() {
             <Rule />
 
             {/* Roles */}
-            <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px] max-w-[560px]">
+            <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px]">
               <li className="leading-[1.65]">
                 Research Intern at{' '}
                 <a
