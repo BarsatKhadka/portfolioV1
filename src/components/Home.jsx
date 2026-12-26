@@ -1085,7 +1085,7 @@ export default function Home() {
 
             {/* Filter */}
             <p className="mb-12 text-[15px] tracking-[0.02em]" style={{ color: 'var(--muted)' }}>
-              <span className="tracking-[0.04em] text-[12.5px] mr-3">Showing</span>
+              <span className="label text-[13px] mr-3" style={{ color: 'var(--faint)' }}>Showing</span>
               {['ongoing', 'previous'].map((t, i) => (
                 <React.Fragment key={t}>
                   {i > 0 && <span className="mx-3 opacity-40">·</span>}
@@ -1228,9 +1228,9 @@ export default function Home() {
               ))}
             </ol>
 
-            <p className="mt-16 lg:mt-[72px] mb-6 text-[12px] tracking-[0.08em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
-              Technical Reports
-            </p>
+            <div className="mt-16 lg:mt-[72px]">
+              <SideLabel>Technical reports</SideLabel>
+            </div>
             <ol className="list-none p-0 m-0 space-y-10">
               {technicalReports.map((report) => (
                 <IndexEntry
@@ -1278,9 +1278,7 @@ export default function Home() {
 
             {/* Away from the desk — closing the page, not hanging beside it */}
             <div className="mb-24 pt-10">
-              <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
-                Away from the desk
-              </p>
+              <SideLabel>Away from the desk</SideLabel>
               <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-10" style={{ color: 'var(--text)' }}>
                 Music in the headphones, something on the stove, and long reads on the commute.
                 The rest of the day goes to sitting with the older questions.
@@ -1329,7 +1327,7 @@ export default function Home() {
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://www.linkedin.com/in/barsat-khadka" target="_blank" rel="noopener noreferrer" className="link-slide">LinkedIn</a>
               </nav>
-              <p className="mt-8 text-[12px] tracking-[0.08em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
+              <p className="mt-8 text-[14px]" style={{ color: 'var(--faint)' }}>
                 Grew up in Nepal · based in Hattiesburg · open source, open science
               </p>
             </div>
