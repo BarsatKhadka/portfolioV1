@@ -250,8 +250,8 @@ const VERMILLION = 'var(--accent-2)';
 
 // Status stamps — quiet outlines; accepted gets a small mark.
 const STATUS_META = {
-  accepted: { label: 'Accepted', fg: VERMILLION },
-  'under review': { label: 'Under review', fg: 'var(--text)' },
+  accepted: { label: 'Accepted', fg: 'var(--text)', settled: true },
+  'under review': { label: 'Under review', fg: 'var(--faint)', settled: false },
 };
 
 // The arrow that marks an outbound link: drawn, because none of the four
@@ -1033,8 +1033,8 @@ export default function Home() {
                           field that differs between entries, on its own alignment. */}
                       {st && (
                         <span
-                          className="paper-status block mt-2 text-[13.5px] italic min-[1160px]:absolute min-[1160px]:right-0 min-[1160px]:top-[4px] min-[1160px]:mt-0 min-[1160px]:w-[88px] min-[1160px]:text-right min-[1160px]:text-[14px] min-[1160px]:leading-7"
-                          style={{ color: st.fg }}
+                          className={`paper-status block mt-2 text-[13.5px] ${st.settled ? '' : 'italic'} min-[1160px]:absolute min-[1160px]:right-0 min-[1160px]:top-[4px] min-[1160px]:mt-0 min-[1160px]:w-[88px] min-[1160px]:text-right min-[1160px]:text-[14px] min-[1160px]:leading-7`}
+                          style={{ color: st.fg, fontWeight: st.settled ? 500 : 400 }}
                         >
                           {st.label}
                         </span>

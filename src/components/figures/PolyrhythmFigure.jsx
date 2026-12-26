@@ -32,7 +32,7 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
           <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--faint)' }}>T0 and T2 both hold 120, so both fire on that edge; T1 and T3 wait</p>
         </li>
         <li>
-          <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--accent-2)' }}>
+          <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--faint)' }}>
             Disjoint pin masks, so concurrent contexts never contend.
           </p>
         </li>
@@ -58,7 +58,7 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
           <text x="158" y="36" fontSize="13" fill="var(--faint)">four slots each, head last</text>
 
           <text x="470" y="16" fontSize="15" fontWeight="500">At tick</text>
-          <text x="524" y="16" fontSize="15" fontWeight="500" fill="var(--accent-2)">120</text>
+          <text x="524" y="16" fontSize="15" fontWeight="500" fill="var(--faint)">120</text>
           <text x="470" y="36" fontSize="13" fill="var(--faint)">one 32-bit counter, 50 MHz</text>
 
           <rect x="0" y="50" width="672" height="1" fill="var(--text)" opacity="0.28" />
@@ -74,7 +74,7 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
                     x={158 + j * 56}
                     y={rowY(i)}
                     fontSize="14"
-                    fill={head && c.due ? 'var(--accent-2)' : 'var(--text)'}
+                    fill="var(--text)"
                     opacity={head ? 1 : 0.45}
                   >
                     {v}
@@ -86,12 +86,12 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
                 y={rowY(i)}
                 fontSize="14"
                 fontStyle={c.due ? 'normal' : 'italic'}
-                fill={c.due ? 'var(--accent-2)' : 'var(--faint)'}
+                fill={c.due ? 'var(--text)' : 'var(--faint)'}
               >
                 {c.due ? 'fires' : 'waits'}
               </text>
               {c.due && (
-                <g stroke="var(--accent-2)" strokeWidth="1" fill="none">
+                <g stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" fill="none">
                   <path d={`M530 ${rowY(i) - 4} h22`} />
                   <path d={`M547 ${rowY(i) - 8} l5 4 -5 4`} strokeLinecap="round" strokeLinejoin="round" />
                 </g>

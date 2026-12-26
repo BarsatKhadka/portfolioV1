@@ -26,7 +26,7 @@ export default function MechRLFigure({ title = 'The MechRL loop' }) {
           </li>
         ))}
         <li>
-          <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--accent-2)' }}>
+          <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--faint)' }}>
             Each cut edge earns a faithfulness reward, which trains the policy.
           </p>
         </li>
@@ -62,11 +62,11 @@ export default function MechRLFigure({ title = 'The MechRL loop' }) {
           ))}
 
           {/* The loop: the reward returns from the circuit to the policy */}
-          <g stroke="var(--accent-2)" strokeWidth="1" fill="none" strokeDasharray="3 3">
+          <g stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" fill="none" strokeDasharray="3 3">
             <path d="M412 104 v30 H222 v-28" />
           </g>
-          <path d="M218 110 l4 -6 4 6" fill="none" stroke="var(--accent-2)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="246" y="152" fontSize="13" fill="var(--accent-2)">faithfulness reward trains the policy</text>
+          <path d="M218 110 l4 -6 4 6" fill="none" stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="246" y="152" fontSize="13" fill="var(--faint)">faithfulness reward trains the policy</text>
         </g>
       </svg>
     </>

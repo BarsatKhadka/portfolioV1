@@ -29,7 +29,7 @@ export default function SwiftCTSFigure({ title = 'The SwiftCTS pipeline' }) {
         </li>
       ))}
       <li>
-        <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--accent-2)' }}>
+        <p className="m-0 text-[14px] leading-6" style={{ color: 'var(--faint)' }}>
           The search feeds knob-derived features back to the model.
         </p>
       </li>
@@ -69,11 +69,11 @@ export default function SwiftCTSFigure({ title = 'The SwiftCTS pipeline' }) {
 
         {/* The loop is the claim of the paper: the search feeds knob-derived
             features back into the model it is searching against. */}
-        <g stroke="var(--accent-2)" strokeWidth="1" fill="none" strokeDasharray="3 3">
+        <g stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" fill="none" strokeDasharray="3 3">
           <path d="M580 96 v36 H228 v-34" />
         </g>
-        <path d="M224 102 l4 -6 4 6" fill="none" stroke="var(--accent-2)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="330" y="152" fontSize="13" fill="var(--accent-2)">knob-derived features</text>
+        <path d="M224 102 l4 -6 4 6" fill="none" stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="330" y="152" fontSize="13" fill="var(--faint)">knob-derived features</text>
       </g>
     </svg>
     </>
