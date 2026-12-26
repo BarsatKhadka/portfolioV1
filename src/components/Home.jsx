@@ -1265,8 +1265,8 @@ export default function Home() {
 
             <ul className="list-none p-0 m-0 space-y-8 max-w-[560px]">
               {philosophyNotes.map((note, i) => (
-                <li key={i} className="relative pl-5" style={{ borderLeft: `2px solid ${VERMILLION}` }}>
-                  <p className="text-[17px] leading-[1.65]" style={{ color: 'var(--text)' }}>
+                <li key={i} className="relative pl-8">
+                  <p className="m-0 text-[20px] leading-8" style={{ color: 'var(--text)', fontStyle: 'italic' }}>
                     {note}
                   </p>
                 </li>
