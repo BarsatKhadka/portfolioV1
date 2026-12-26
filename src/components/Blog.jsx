@@ -9,6 +9,7 @@ export default function Blog() {
   const blogContent = {
     'reverse-engineering-an-asic-from-its-layout': {
       title: 'Reverse-Engineering an ASIC From Its Layout',
+      summary: 'Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
 
@@ -442,6 +443,7 @@ matches chip solution: True`}
     },
     'why-traditional-rl-will-not-yield-agi': {
       title: 'Why Traditional Reinforcement Learning Will Not Yield AGI',
+      summary: 'An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
 
@@ -665,6 +667,7 @@ matches chip solution: True`}
     },
     'converting-netlist-to-vcd-and-vcd-to-saif': {
       title: 'Converting Netlist to VCD and VCD to SAIF: An Open Source Flow',
+      summary: 'An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
           <p>
@@ -951,12 +954,50 @@ print(f"SAIF file generated at: {SAIF_FILE}")
   const currentBlog = blogContent[slug];
 
   // Each essay names its own tab; a reader arriving from arXiv should see the
-  // piece's title, not the site's.
+  // piece's title, not the site's. It also claims its own canonical URL —
+  // index.html hardcodes the site root, so without this every essay tells a
+  // crawler it is a duplicate of the home page and asks not to be indexed.
   useEffect(() => {
-    const previous = document.title;
-    if (currentBlog) document.title = `${currentBlog.title} · Barsat Khadka`;
-    return () => { document.title = previous; };
-  }, [currentBlog]);
+    if (!currentBlog) return undefined;
+
+    const origin = window.location.origin;
+    const url = `${origin}/blogs/${slug}`;
+    const title = `${currentBlog.title} · Barsat Khadka`;
+
+    const head = (sel, make) => {
+      const el = document.head.querySelector(sel);
+      if (el) return { el, created: false };
+      const made = make();
+      document.head.appendChild(made);
+      return { el: made, created: true };
+    };
+
+    const fields = [
+      ['link[rel="canonical"]', 'href', url, () => Object.assign(document.createElement('link'), { rel: 'canonical' })],
+      ['meta[name="description"]', 'content', currentBlog.summary, () => Object.assign(document.createElement('meta'), { name: 'description' })],
+      ['meta[property="og:url"]', 'content', url, () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:url'); return m; }],
+      ['meta[property="og:title"]', 'content', title, () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:title'); return m; }],
+      ['meta[property="og:description"]', 'content', currentBlog.summary, () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:description'); return m; }],
+      ['meta[property="og:type"]', 'content', 'article', () => { const m = document.createElement('meta'); m.setAttribute('property', 'og:type'); return m; }],
+      ['meta[name="twitter:title"]', 'content', title, () => Object.assign(document.createElement('meta'), { name: 'twitter:title' })],
+      ['meta[name="twitter:description"]', 'content', currentBlog.summary, () => Object.assign(document.createElement('meta'), { name: 'twitter:description' })],
+    ];
+
+    const previousTitle = document.title;
+    document.title = title;
+
+    const restore = fields.map(([sel, attr, value, make]) => {
+      const { el, created } = head(sel, make);
+      const was = el.getAttribute(attr);
+      if (value) el.setAttribute(attr, value);
+      return () => { if (created) el.remove(); else if (was !== null) el.setAttribute(attr, was); };
+    });
+
+    return () => {
+      document.title = previousTitle;
+      restore.forEach((undo) => undo());
+    };
+  }, [currentBlog, slug]);
 
   if (!currentBlog) {
     return (
