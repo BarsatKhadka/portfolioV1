@@ -1383,11 +1383,14 @@ export default function Home() {
                 The rest of the day goes to sitting with the older questions.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[560px]">
+                {/* No numerals here. The papers number their figures "Fig. 1";
+                    two pictures off the desk are not figures, and a second
+                    numbering system beside that one just reads as clutter. */}
                 {[
-                  { src: plateImage, num: 'i', caption: '“do something”' },
-                  { src: plateImage2, num: 'ii', caption: 'nature, in a box of our own equations' },
+                  { src: plateImage, caption: '“do something”' },
+                  { src: plateImage2, caption: 'nature, in a box of our own equations' },
                 ].map((plate) => (
-                  <figure key={plate.num} className="m-0">
+                  <figure key={plate.caption} className="m-0">
                     <img
                       src={plate.src}
                       alt={plate.caption}
@@ -1400,7 +1403,6 @@ export default function Home() {
                       }}
                     />
                     <figcaption className="mt-4 text-[14px] leading-[1.7]" style={{ color: 'var(--muted)' }}>
-                      <span style={{ fontStyle: 'italic', color: 'var(--faint)', marginRight: 6 }}>{plate.num}</span>
                       {plate.caption}
                     </figcaption>
                   </figure>
