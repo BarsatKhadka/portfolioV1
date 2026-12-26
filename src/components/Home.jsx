@@ -155,6 +155,11 @@ const news = [
     text: 'Currently working on world model for chip design.'
   },
   {
+    date: 'Dec 24',
+    text: 'POLYRHYTHM released — a timing-certified programmable I/O architecture, built for the Jane Street chip challenge.',
+    href: '/POLYRHYTHM-paper.pdf'
+  },
+  {
     date: 'Sep 29',
     text: 'MechRL accepted to the Interp4Discovery workshop at NeurIPS 2026.',
     href: 'https://arxiv.org/abs/2605.26343'
@@ -263,9 +268,9 @@ function Head({ children, kicker }) {
 function Rule() {
   return (
     <div className="flex items-center gap-3 mb-6 lg:mb-7" aria-hidden="true">
-      <span className="h-px flex-1" style={{ background: 'rgba(26,26,26,0.16)' }} />
+      <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
       <span style={{ width: 4, height: 4, background: VERMILLION, borderRadius: '50%' }} />
-      <span className="h-px flex-1" style={{ background: 'rgba(26,26,26,0.16)' }} />
+      <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
     </div>
   );
 }
@@ -487,7 +492,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#16140F]">
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       <a href="#main-content" className="skip-link">Skip to content</a>
 
       {/* ░░ Hero — a clean typographic masthead ░░ */}
@@ -500,7 +505,7 @@ export default function Home() {
         <div
           ref={heroSplashRef}
           aria-hidden="true"
-          className="hidden lg:block"
+          className="hero-splash hidden lg:block"
           style={{
             position: 'fixed',
             top: '0vh',
@@ -860,7 +865,7 @@ export default function Home() {
             </nav>
 
             {/* Research interests */}
-            <div className="pt-5" style={{ borderTop: '1px solid rgba(26,26,26,0.10)' }}>
+            <div className="pt-5" style={{ borderTop: '1px solid var(--hairline)' }}>
               <p className="text-[10px] tracking-[0.06em] mb-2" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
                 Research interests
               </p>
@@ -962,46 +967,34 @@ export default function Home() {
                 return (
                   <li
                     key={index}
-                    className="paper group relative py-5 lg:py-6"
+                    className="paper group relative py-6 lg:py-7"
                     style={{ borderTop: index === 0 ? 'none' : '1px solid var(--hairline)' }}
                   >
                     {/* margin folio numeral */}
                     <span
-                      className="absolute -left-9 lg:-left-14 top-[22px] lg:top-[27px] hidden sm:block select-none"
-                      style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 18, color: 'var(--faint)', lineHeight: 1 }}
+                      className="nums absolute -left-9 lg:-left-14 top-[26px] lg:top-[31px] hidden sm:block select-none"
+                      style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 17, color: 'var(--faint)', lineHeight: 1 }}
                     >
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
                     <div className="max-w-[70ch]">
                       {/* title + status stamp */}
-                      <div className="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4">
-                        <h3 className="leading-[1.32] tracking-tight" style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.018em' }}>
+                      <div>
+                        <h3 className="paper-title leading-[1.28] tracking-tight max-w-[54ch]" style={{ fontSize: 19.5, fontWeight: 600, letterSpacing: '-0.02em' }}>
                           {item.link ? (
-                            <a href={item.link} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                            <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)' }}>
                               {item.title}
                             </a>
                           ) : (
-                            <span style={{ color: 'var(--accent)' }}>{item.title}</span>
+                            <span style={{ color: 'var(--text)' }}>{item.title}</span>
                           )}
                         </h3>
-                        {st && (
-                          <span
-                            className="flex-shrink-0 mt-[3px] inline-flex items-center gap-1.5 whitespace-nowrap"
-                            style={{
-                              fontFamily: SERIF, fontSize: 11, letterSpacing: '0.02em',
-                              color: st.fg, background: st.bg, border: `1px solid ${st.bd}`, padding: '3px 9px', borderRadius: '2px',
-                            }}
-                          >
-                            {st.seal && <span aria-hidden="true" style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 10 }}>✶</span>}
-                            {st.label}
-                          </span>
-                        )}
                       </div>
 
                       {/* authors */}
                       {item.authors && (
-                        <p className="text-[13.5px] leading-[1.5] mt-1.5" style={{ color: 'var(--muted)' }}>
+                        <p className="text-[14px] leading-[1.5] mt-2" style={{ color: 'var(--muted)' }}>
                           {item.authors.split('Barsat Khadka').map((part, i) => (
                             <React.Fragment key={i}>
                               {i > 0 && (
@@ -1017,9 +1010,9 @@ export default function Home() {
 
                       {/* venue + links */}
                       {(item.venue || (item.links && item.links.length)) && (
-                        <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[12.5px]" style={{ color: 'var(--muted)' }}>
+                        <div className="nums mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px]" style={{ color: 'var(--muted)' }}>
                           {item.venue && (
-                            <span className="font-medium tracking-tight" style={{ color: 'var(--text)' }}>{item.venue}</span>
+                            <span className="tracking-tight" style={{ color: 'var(--muted)' }}>{item.venue}</span>
                           )}
                           {item.links && item.links.length > 0 && (
                             <>
@@ -1034,6 +1027,18 @@ export default function Home() {
                               ))}
                             </>
                           )}
+                          {st && (
+                            <>
+                              <span className="opacity-40">·</span>
+                              <span
+                                className="inline-flex items-center gap-1.5 whitespace-nowrap"
+                                style={{ color: st.fg }}
+                              >
+                                {st.seal && <span aria-hidden="true" style={{ fontStyle: 'italic', fontSize: 11 }}>✶</span>}
+                                {st.label}
+                              </span>
+                            </>
+                          )}
                         </div>
                       )}
 
@@ -1044,7 +1049,7 @@ export default function Home() {
                             alt={`Figure 1 from ${item.title}`}
                             loading="lazy"
                             decoding="async"
-                            className="w-full h-auto block"
+                            className="figure-plate w-full h-auto block"
                             style={{ border: '1px solid var(--hairline)', background: '#FFFFFF' }}
                           />
                           <figcaption className="mt-2.5 text-[12px] leading-[1.6]" style={{ color: 'var(--muted)' }}>
@@ -1147,8 +1152,8 @@ export default function Home() {
                     <figure className="mt-8 max-w-[600px] m-0 overflow-hidden" style={{ border: '1px solid var(--border)', background: 'var(--bg)', boxShadow: '0 26px 52px -30px rgba(22,20,15,0.42)' }}>
                       <div className="flex items-center gap-1.5 px-3.5 py-2.5" style={{ borderBottom: '1px solid var(--border)' }}>
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: VERMILLION, display: 'inline-block' }} />
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'rgba(22,20,15,0.18)', display: 'inline-block' }} />
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'rgba(22,20,15,0.18)', display: 'inline-block' }} />
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--faint)', display: 'inline-block' }} />
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--faint)', display: 'inline-block' }} />
                         <span className="ml-3 text-[10.5px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
                           vinaya-journal.vercel.app
                         </span>
@@ -1230,7 +1235,7 @@ export default function Home() {
                       <span
                         aria-hidden="true"
                         className="flex-1 mx-1 mb-[4px] hidden md:block"
-                        style={{ borderBottom: '1px dotted rgba(26,26,26,0.28)', minWidth: 16 }}
+                        style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
                       />
                       <span className="shrink-0 text-[12px] tracking-[0.03em] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
                         {pub.year}
@@ -1263,7 +1268,7 @@ export default function Home() {
                       <span
                         aria-hidden="true"
                         className="flex-1 mx-1 mb-[4px] hidden md:block"
-                        style={{ borderBottom: '1px dotted rgba(26,26,26,0.28)', minWidth: 16 }}
+                        style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
                       />
                       <span className="shrink-0 text-[12px] tracking-[0.03em] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
                         {report.year}
@@ -1280,7 +1285,7 @@ export default function Home() {
                         alt=""
                         loading="lazy"
                         className="mt-3 w-full rounded-md"
-                        style={{ border: '1px solid rgba(26,26,26,0.12)' }}
+                        style={{ border: '1px solid var(--border)' }}
                       />
                     )}
                   </a>
@@ -1345,7 +1350,7 @@ export default function Home() {
         {/* Right Sidebar — marginalia */}
         <aside
           className="hidden min-[1120px]:block w-[200px] xl:w-[240px] 2xl:w-[280px] flex-shrink-0 px-4 xl:px-5 2xl:px-6 pt-32 text-sm"
-          style={{ borderLeft: '1px solid rgba(26,26,26,0.10)' }}
+          style={{ borderLeft: '1px solid var(--hairline)' }}
         >
           <div className="mb-10">
             <p className="text-[11.5px] tracking-[0.05em] mb-4" style={{ color: 'var(--muted)' }}>
@@ -1370,7 +1375,7 @@ export default function Home() {
               ))}
             </ol>
 
-            <div className="mt-9 pt-6" style={{ borderTop: '1px solid rgba(26,26,26,0.10)' }}>
+            <div className="mt-9 pt-6" style={{ borderTop: '1px solid var(--hairline)' }}>
               <p className="text-[11.5px] tracking-[0.05em] mb-3" style={{ color: 'var(--muted)' }}>
                 Away from the desk
               </p>

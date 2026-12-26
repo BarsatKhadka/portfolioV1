@@ -49,6 +49,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     font-feature-settings: "kern", "liga", "onum";
+    /* Punctuation hangs into the margin so the text block reads as a clean edge */
+    hanging-punctuation: first last;
 
     /* Quieter paper grain — barely there */
     background-image:
@@ -57,12 +59,54 @@
     background-position: 0 0;
   }
 
+  /* ── Night paper ──────────────────────────────────────────────────────
+     Same ink-on-paper logic, inverted: a warm near-black ground, bone-white
+     text, and the vermilion seal pushed brighter so it still reads as a seal
+     rather than a smudge. Only the tokens change; no component knows. */
+  @media (prefers-color-scheme: dark) {
+    html {
+      background-color: #121110;
+    }
+
+    body {
+      --bg: #121110;
+      --panel: rgba(240, 234, 222, 0.035);
+      --card: rgba(240, 234, 222, 0.03);
+      --text: #EDE7DA;
+      --muted: rgba(237, 231, 218, 0.68);
+      --faint: rgba(237, 231, 218, 0.44);
+      --border: rgba(237, 231, 218, 0.15);
+      --accent: #9DBBD8;
+      --accent-2: #E2714D;
+      --paper: #E08B5E;
+      --hairline: rgba(237, 231, 218, 0.11);
+
+      background-image:
+        radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
+    }
+
+    /* The splash is painted for white paper: multiply would sink it into the
+       ground, so invert it and let it glow faintly instead. */
+    .hero-splash img {
+      filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.95) !important;
+      mix-blend-mode: screen !important;
+    }
+
+    /* Figures stay on their white plates — a diagram drawn in black ink needs
+       its own paper, whatever the page is doing. */
+    .figure-plate {
+      border-color: rgba(237, 231, 218, 0.18) !important;
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-optical-sizing: auto;
     font-weight: 600;
     color: var(--text);
     letter-spacing: -0.01em;
+    /* Headings break into even lines rather than leaving one word stranded */
+    text-wrap: balance;
   }
 
   h1 {
@@ -95,6 +139,13 @@
 
   p {
     margin-bottom: 1.5em;
+    /* Avoids short last lines without the ragging of full justification */
+    text-wrap: pretty;
+  }
+
+  /* List rows set their own rhythm — a paragraph margin only breaks the pairing */
+  li p {
+    margin-bottom: 0;
   }
 
   a {
@@ -120,20 +171,16 @@
     position: relative;
   }
 
-  a.link-slide::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 1px;
-    bottom: -2px;
-    left: 0;
-    background-color: var(--border);
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  a.link-slide {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 26%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 180ms ease, color 180ms ease;
   }
 
-  a.link-slide:hover::after {
-    background-color: var(--accent-2);
-    height: 2px;
+  a.link-slide:hover {
+    text-decoration-color: var(--accent-2);
   }
 
   /* External link icon */
@@ -195,6 +242,12 @@
     padding: 0.25em 0.75em;
     border-radius: 9999px;
     display: inline-block;
+  }
+
+  /* Dates, years and counters: lining figures on a fixed width so they align */
+  .nums {
+    font-feature-settings: "kern", "liga", "lnum", "tnum";
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   /* Baseline grid helper */
@@ -478,4 +531,38 @@ button:focus-visible {
 .sidebar {
   background: var(--panel);
   border-color: var(--border) !important;
+}
+
+/* ── Papers ──────────────────────────────────────────────────────────────
+   A paper is the unit of a research page, so the whole row answers to the
+   pointer: the title underlines on hover, and the row itself lifts a shade
+   off the paper. The field extends past the text block so the hover reads
+   as a row, not as a word. */
+.paper {
+  --paper-pad: 14px;
+  margin-inline: calc(var(--paper-pad) * -1);
+  padding-inline: var(--paper-pad);
+  border-radius: 3px;
+  transition: background-color 200ms ease;
+}
+
+.paper:hover {
+  background-color: color-mix(in srgb, var(--accent) 3.5%, transparent);
+}
+
+.paper-title a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.16em;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+.paper:hover .paper-title a,
+.paper-title a:hover {
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+}
+
+.paper-title a:hover {
+  color: var(--accent) !important;
 }
