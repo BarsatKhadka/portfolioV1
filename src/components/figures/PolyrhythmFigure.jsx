@@ -58,7 +58,7 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
           <text x="158" y="36" fontSize="13" fill="var(--faint)">four slots each, head last</text>
 
           <text x="470" y="16" fontSize="15" fontWeight="500">At tick</text>
-          <text x="524" y="16" fontSize="15" fontWeight="500" fill="var(--faint)">120</text>
+          <text x="524" y="16" fontSize="15" fontWeight="600">120</text>
           <text x="470" y="36" fontSize="13" fill="var(--faint)">one 32-bit counter, 50 MHz</text>
 
           <rect x="0" y="50" width="672" height="1" fill="var(--text)" opacity="0.28" />
@@ -75,7 +75,8 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
                     y={rowY(i)}
                     fontSize="14"
                     fill="var(--text)"
-                    opacity={head ? 1 : 0.45}
+                    fontWeight={head && c.due ? 600 : 400}
+                    opacity={head ? 1 : 0.4}
                   >
                     {v}
                   </text>
@@ -85,6 +86,7 @@ export default function PolyrhythmFigure({ title = 'The POLYRHYTHM architecture'
                 x="470"
                 y={rowY(i)}
                 fontSize="14"
+                fontWeight={c.due ? 600 : 400}
                 fontStyle={c.due ? 'normal' : 'italic'}
                 fill={c.due ? 'var(--text)' : 'var(--faint)'}
               >

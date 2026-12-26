@@ -365,6 +365,11 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
               />
             </a>
           )}
+          {image && Drawn && (
+            <p className="label m-0 mb-5 text-[13px]" style={{ color: 'var(--faint)', fontFamily: SERIF }}>
+              The same, in plain terms
+            </p>
+          )}
           {Drawn && <Drawn title={title} />}
           <figcaption className="m-0 mt-6 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
             <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>Fig. 3</span>
@@ -1100,6 +1105,11 @@ export default function Home() {
                                 style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
                               />
                             </a>
+                          )}
+                          {item.figure && item.drawn && (
+                            <p className="label m-0 mb-5 text-[13px]" style={{ color: 'var(--faint)', fontFamily: SERIF }}>
+                              The same, in plain terms
+                            </p>
                           )}
                           {item.drawn && <item.drawn title={`Figure ${figureNumber}. ${item.title}`} />}
                           <figcaption className="m-0 mt-8 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>

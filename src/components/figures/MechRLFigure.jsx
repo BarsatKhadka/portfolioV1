@@ -62,11 +62,11 @@ export default function MechRLFigure({ title = 'The MechRL loop' }) {
           ))}
 
           {/* The loop: the reward returns from the circuit to the policy */}
-          <g stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" fill="none" strokeDasharray="3 3">
+          <g stroke="var(--text)" strokeOpacity="0.32" strokeWidth="1" fill="none" strokeDasharray="2 4">
             <path d="M412 104 v30 H222 v-28" />
           </g>
-          <path d="M218 110 l4 -6 4 6" fill="none" stroke="var(--text)" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-          <text x="246" y="152" fontSize="13" fill="var(--faint)">faithfulness reward trains the policy</text>
+          <path d="M218 110 l4 -6 4 6" fill="none" stroke="var(--text)" strokeOpacity="0.32" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="246" y="152" fontSize="13" fontStyle="italic" fill="var(--faint)">faithfulness reward trains the policy</text>
         </g>
       </svg>
     </>
