@@ -470,6 +470,7 @@ export default function Home() {
   const [repoStats, setRepoStats] = useState({ stars: 0, forks: 0 });
   const [activeSection, setActiveSection] = useState('about');
   const [showCollab, setShowCollab] = useState(false);
+  const [showAllNews, setShowAllNews] = useState(false);
   const sectionsRef = useRef({});
   const heroSplashRef = useRef(null);
 
@@ -676,7 +677,7 @@ export default function Home() {
               tabIndex={0}
               className="news-list list-none p-0 m-0 space-y-6"
             >
-              {news.slice(0, 4).map((item, i) => (
+              {(showAllNews ? news : news.slice(0, 4)).map((item, i) => (
                 <li key={i} className="news-entry relative sm:flex sm:items-baseline sm:gap-5">
                   <span
                     className="nums block sm:w-[68px] sm:shrink-0 sm:text-right mb-1 sm:mb-0 text-[12px]"
@@ -696,6 +697,18 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+
+            {news.length > 4 && (
+              <button
+                type="button"
+                onClick={() => setShowAllNews((v) => !v)}
+                aria-expanded={showAllNews}
+                className="link-slide mt-6 text-[13px]"
+                style={{ fontFamily: UI, color: 'var(--muted)' }}
+              >
+                {showAllNews ? 'Fewer' : `Earlier (${news.length - 4})`}
+              </button>
+            )}
           </aside>
         </div>
 
