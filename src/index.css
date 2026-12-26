@@ -56,7 +56,10 @@
     --muted: rgba(34, 30, 24, 0.86);
     --faint: rgba(34, 30, 24, 0.70);
     --border: rgba(34, 30, 24, 0.10);
-    --accent: #1F3A52;       /* deep indigo ink */
+    /* One temperature. The page is warm — cream ground, warm-black ink — so a
+       cool indigo on it reads as a second palette, which is the same tell the
+       vermilion was. Links are ink; the underline does the signalling. */
+    --accent: #16140F;
     --accent-2: #16140F;     /* no decorative accent: marks are ink */
     --hairline: rgba(34, 30, 24, 0.08);
     --measure-prose: 560px;
@@ -118,7 +121,7 @@
   --muted: rgba(237, 231, 218, 0.88);
   --faint: rgba(237, 231, 218, 0.72);
   --border: rgba(237, 231, 218, 0.15);
-  --accent: #9DBBD8;
+  --accent: #EDE7DA;
   --accent-2: #EDE7DA;
   --hairline: rgba(237, 231, 218, 0.11);
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
@@ -683,10 +686,13 @@ button:focus-visible {
 /* A news item is a sentence, not a hyperlink: the accent marks it, and the
    underline waits for the pointer. Three-line underlined blocks are the
    loudest "web page" signal a reading column can carry. */
+/* The news items used to be the one coloured thing on the page, and colour was
+   their whole affordance. Now that they are ink, the underline has to be there
+   at rest or they read as plain prose. */
 .news-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: transparent;
+  text-decoration-color: color-mix(in srgb, currentColor 26%, transparent);
   text-decoration-skip-ink: auto;
   text-underline-offset: 0.3em;
   transition: text-decoration-color 180ms ease;
@@ -694,7 +700,7 @@ button:focus-visible {
 
 .news-link:hover,
 .news-link:focus-visible {
-  text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 62%, transparent);
 }
 
 /* An entry title is a heading that happens to link: it carries no underline

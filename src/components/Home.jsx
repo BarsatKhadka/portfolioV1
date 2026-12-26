@@ -351,7 +351,9 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
 
       {(image || Drawn) && (
         <figure className="m-0 mt-8 max-w-[672px]">
-          {image && (
+          {/* Same rule as the papers: the redraw is the figure, the original
+              plate is the link in the caption. */}
+          {image && !Drawn && (
             <a href={imageHref || image} target="_blank" rel="noopener noreferrer" className="block mb-8 max-w-[560px]" style={{ cursor: 'zoom-in' }}>
               <img
                 src={image}
@@ -364,11 +366,6 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
                 style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
               />
             </a>
-          )}
-          {image && Drawn && (
-            <p className="label m-0 mb-5 text-[13px]" style={{ color: 'var(--faint)', fontFamily: SERIF }}>
-              The same, in plain terms
-            </p>
           )}
           {Drawn && <Drawn title={title} />}
           <figcaption className="m-0 mt-6 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
@@ -1085,7 +1082,14 @@ export default function Home() {
 
                       {(item.figure || item.drawn) && (
                         <figure className="m-0 mt-8 max-w-[672px]">
-                          {item.figure && (
+                          {/* One figure, not two. The paper's own plate is a
+                              conference slide — six saturated colours, and
+                              labels that fall to 5px once it is set in a
+                              reading column — so the figure on the page is the
+                              redraw, in the page's own ink, and the plate is
+                              one click away in the caption. A paper with no
+                              redraw still shows its plate. */}
+                          {item.figure && !item.drawn && (
                             <a
                               href={item.figure}
                               target="_blank"
@@ -1105,11 +1109,6 @@ export default function Home() {
                                 style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
                               />
                             </a>
-                          )}
-                          {item.figure && item.drawn && (
-                            <p className="label m-0 mb-5 text-[13px]" style={{ color: 'var(--faint)', fontFamily: SERIF }}>
-                              The same, in plain terms
-                            </p>
                           )}
                           {item.drawn && <item.drawn title={`Figure ${figureNumber}. ${item.title}`} />}
                           <figcaption className="m-0 mt-8 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
