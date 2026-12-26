@@ -77,6 +77,7 @@
     --font-display: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
     --font-text: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
     --font-ui: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
     background-color: var(--bg);
     color: var(--text);
@@ -140,8 +141,8 @@
 
 :root[data-theme="dark"] .hero-aura {
   background:
-    radial-gradient(52% 48% at 82% 12%, rgba(226, 113, 77, 0.10), transparent 70%),
-    radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%) !important;
+    radial-gradient(52% 48% at 82% 12%, rgba(237, 231, 218, 0.055), transparent 70%),
+    radial-gradient(40% 40% at 8% 96%, rgba(237, 231, 218, 0.04), transparent 72%) !important;
 }
 
 /* The splash is painted for white paper, where multiply would sink it into the
@@ -179,7 +180,7 @@
 
 @media (min-width: 1024px) {
   :root[data-theme="dark"] .hero-splash {
-    left: 42.4% !important;
+    left: calc(var(--shell-x) + 0.424 * var(--shell-w)) !important;
     top: 3vh !important;
     width: clamp(800px, 70vw, 1440px) !important;
   }
@@ -327,8 +328,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(52% 48% at 82% 12%, rgba(181, 52, 31, 0.07), transparent 70%),
-    radial-gradient(40% 40% at 8% 96%, rgba(31, 58, 82, 0.05), transparent 72%);
+    radial-gradient(52% 48% at 82% 12%, color-mix(in srgb, var(--text) 5%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 8% 96%, color-mix(in srgb, var(--text) 4%, transparent), transparent 72%);
 }
 
 .hero-name {
@@ -356,7 +357,7 @@
 
 ::selection {
   color: var(--text);
-  background: rgba(181, 52, 31, 0.16);
+  background: color-mix(in srgb, var(--text) 14%, transparent);
 }
 
 /* The name breaks line by line, each line rising out of its own clipped band */
@@ -414,7 +415,7 @@
 /* Quiet, legible focus for keyboard travellers */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid rgba(181, 52, 31, 0.55);
+  outline: 2px solid var(--text);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -453,11 +454,11 @@ button:focus-visible {
 
   figure:hover img {
     transform: translateY(-3px);
-    box-shadow: 0 1px 0 rgba(26, 26, 26, 0.10), 14px 16px 0 -1px rgba(181, 52, 31, 0.10) !important;
+    box-shadow: 0 1px 0 rgba(26, 26, 26, 0.10), 14px 16px 0 -1px color-mix(in srgb, var(--text) 8%, transparent) !important;
   }
 }
 
-/* Research entries — a quiet vermilion margin-mark slides in on hover */
+/* Research entries — a quiet margin-mark slides in on hover */
 /* Honour those who ask for stillness */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -552,10 +553,24 @@ button:focus-visible {
    Pinned to the viewport and dissolved by scroll (opacity is driven in JS so
    it never lags a frame). On a phone it rides higher and wider so the name
    sits in the bright part of the wash rather than on its edge. */
+/* The page's field. Everything — masthead, both columns, footer — sits inside
+   it, so the slack above 1440px goes to both margins instead of piling up on
+   the right. Below 1440 nothing changes. */
+.page-shell {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
 .hero-splash {
   position: fixed;
-  top: -4vh;
+  /* Fixed, so it does not lag the scroll. Above 1440 the page is centred in
+     the shell, so the two rules below place the art against the shell rather
+     than the window — otherwise the art drifts away from the name on a wide
+     screen. Below 1440 the shell is the window and nothing changes. */
+  --shell-x: max(0px, (100vw - 1440px) / 2);
+  --shell-w: min(100vw, 1440px);
   left: 58%;
+  top: -4vh;
   transform: translateX(-50%);
   width: clamp(520px, 150vw, 900px);
   z-index: 1;
@@ -573,7 +588,7 @@ button:focus-visible {
 @media (min-width: 1024px) {
   .hero-splash {
     top: 0vh;
-    left: 49%;
+    left: calc(var(--shell-x) + 0.49 * var(--shell-w));
     width: clamp(800px, 70vw, 1440px);
   }
 }
@@ -731,13 +746,13 @@ button:focus-visible {
 }
 
 /* Inline code sits inside a line of serif prose, so it takes its size from
-   that line rather than a fixed pixel value. */
+   that line rather than a fixed pixel value. The mono face is what separates
+   it; a grey chip around it was a UI affordance standing in for a typographic
+   one, and its padding opened a visible gap before any following full stop. */
 .code-inline {
   font-family: var(--font-mono);
   font-size: 0.86em;
-  background: color-mix(in srgb, var(--text) 5%, var(--bg));
-  padding: 0.12em 0.34em;
-  border-radius: 2px;
+  font-variant-ligatures: none;
 }
 
 /* A code block that scrolls needs to say so. macOS hides overlay scrollbars,

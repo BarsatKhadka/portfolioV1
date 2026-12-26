@@ -141,7 +141,7 @@ const technicalReports = [
     venue: 'Jane Street “Can you design a chip?” challenge · Tiny Tapeout IHP 130 nm CMOS5L',
     year: 'Dec 2026',
     drawn: PolyrhythmFigure,
-    figureNumber: 3,
+    figureNumber: 4,
     figureCaption: 'Four hardware contexts share one issue stage and one time reference.',
     imageHref: '/polyrhythm_architecture.webp'
   },
@@ -560,6 +560,9 @@ export default function Home() {
     const fetchRepoStats = async () => {
       try {
         const response = await fetch('https://api.github.com/repos/BarsatKhadka/Vinaya-Journal');
+        // A rate-limited call answers 403 with a JSON body that has no counts
+        // in it; reading that body would set the counts from nothing.
+        if (!response.ok) return;
         const data = await response.json();
         setRepoStats({
           stars: data.stargazers_count || 0,
@@ -681,6 +684,15 @@ export default function Home() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       <a href="#main-content" className="skip-link">Skip to content</a>
+
+      {/* One shell for the whole page. The masthead used to be full-bleed while
+          everything under it was capped and flush left, so above about 1600px
+          the hero's right edge kept travelling and the body never followed —
+          at 1920 a third of the window was blank paper on one side, at 2560
+          half of it. Hero, columns and footer now share one field and one pair
+          of verticals, which is the only thing that makes a two-part page read
+          as one document. */}
+      <div className="page-shell">
 
       {/* ░░ Hero — a clean typographic masthead ░░ */}
       <header className="hero relative w-full min-h-[78svh] flex flex-col justify-between gap-10 overflow-hidden px-5 sm:px-8 lg:px-10 pt-9 lg:pt-12 pb-7 lg:pb-9">
@@ -985,7 +997,7 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.about = el)}
             className="relative pt-14 lg:pt-20 mb-[120px] lg:mb-40"
           >
-            <Head>Currently</Head>
+            <Head kicker="Where I am">Currently</Head>
 
             {/* Roles */}
             <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px]">
@@ -1303,7 +1315,7 @@ export default function Home() {
                         />
                       </a>
                       <figcaption className="m-0 mt-4 text-[14px] leading-[1.7] max-w-[480px]" style={{ color: 'var(--text)' }}>
-                        <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>App</span>
+                        <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>Fig. 3</span>
                         Journals are written and analysed on the machine they are written on; the model never leaves it.
                       </figcaption>
                     </figure>
@@ -1347,7 +1359,7 @@ export default function Home() {
           >
             <Head kicker="From the notebook">Writing</Head>
 
-            <p className="mb-12 text-[17px] lg:text-[18px] max-w-[560px] leading-[1.78]" style={{ color: 'var(--muted)' }}>
+            <p className="mb-12 text-[17px] max-w-[560px] leading-[1.78]" style={{ color: 'var(--text)' }}>
               Essays and technical notes — thinking out loud, in public.
             </p>
 
@@ -1359,9 +1371,15 @@ export default function Home() {
               ))}
             </ol>
 
-            <div className="mt-16 lg:mt-[72px]">
-              <SideLabel>Technical reports</SideLabel>
-            </div>
+            {/* A second index inside Writing, so it is set as a heading and
+                 given the air a boundary needs — not the same 13px small cap
+                 the page uses for section kickers and figure numbers alike. */}
+            <h3
+              className="mt-[112px] mb-12 m-0"
+              style={{ fontFamily: DISPLAY, fontSize: 24, fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--text)' }}
+            >
+              Technical reports
+            </h3>
             <ol className="list-none p-0 m-0 space-y-10">
               {technicalReports.map((report) => (
                 <IndexEntry
@@ -1400,12 +1418,12 @@ export default function Home() {
 
             <ul className="list-none p-0 m-0 space-y-8 max-w-[560px]">
               {philosophyNotes.map((note, i) => (
-                <li key={i} className="relative pl-8">
+                <li key={i} className="relative">
                   <p className="m-0 text-[20px] leading-8" style={{ color: 'var(--text)', fontStyle: 'italic' }}>
                     {note.text}
                   </p>
                   {note.source && (
-                    <p className="m-0 mt-2 text-[14px]" style={{ color: 'var(--faint)' }}>
+                    <p className="m-0 mt-2 text-[14px]" style={{ color: 'var(--text)' }}>
                       {note.source}
                     </p>
                   )}
@@ -1416,8 +1434,11 @@ export default function Home() {
 
           {/* Footer */}
 
-            {/* Away from the desk — closing the page, not hanging beside it */}
-            <div className="mb-24 pt-10">
+            {/* Away from the desk — a coda, not a sixth section. It carries a
+                13px label rather than a head, so it must not also carry the
+                160px of air the page gives a real section boundary, or the
+                spacing claims a rank the typography does not. */}
+            <div className="mb-24 -mt-16 lg:-mt-24 pt-10">
               <SideLabel>Away from the desk</SideLabel>
               <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-10" style={{ color: 'var(--text)' }}>
                 Music in the headphones, something on the stove, and long reads on the commute.
@@ -1458,7 +1479,7 @@ export default function Home() {
 
       <footer data-reveal className="relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
             <div className="max-w-[560px] pt-14">
-              <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
+              <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--text)' }}>
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: 'var(--faint)', marginLeft: 10, fontSize: 20, fontWeight: 400 }} lang="ne">बर्सत खड्का</span>
               </p>
@@ -1471,11 +1492,13 @@ export default function Home() {
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://www.linkedin.com/in/barsat-khadka" target="_blank" rel="noopener noreferrer" className="link-slide">LinkedIn</a>
               </nav>
-              <p className="mt-8 text-[14px]" style={{ color: 'var(--faint)' }}>
+              <p className="mt-8 text-[14px]" style={{ color: 'var(--text)' }}>
                 Grew up in Nepal · based in Hattiesburg · open source, open science
               </p>
             </div>
           </footer>
+
+      </div>
     </div>
   );
 }
