@@ -1314,8 +1314,13 @@ export default function Home() {
                       alt={plate.caption}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-auto block"
-                      style={{ filter: 'grayscale(0.1) saturate(0.92) contrast(1.01)', boxShadow: 'var(--plate-shadow-md)' }}
+                      className="w-full block"
+                      style={{
+                        aspectRatio: '3 / 2',
+                        objectFit: 'cover',
+                        filter: 'grayscale(0.1) saturate(0.92) contrast(1.01)',
+                        boxShadow: 'var(--plate-shadow-md)',
+                      }}
                     />
                     <figcaption className="mt-4 text-[14px] leading-[1.7]" style={{ color: 'var(--muted)' }}>
                       <span style={{ fontStyle: 'italic', color: VERMILLION, marginRight: 6 }}>{plate.num}</span>
@@ -1332,7 +1337,7 @@ export default function Home() {
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: VERMILLION, marginLeft: 10, fontSize: 19 }} lang="ne">बर्सत खड्का</span>
               </p>
-              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
+              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://github.com/BarsatKhadka" target="_blank" rel="noopener noreferrer" className="link-slide">GitHub</a>
