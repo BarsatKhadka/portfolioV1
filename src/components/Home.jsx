@@ -51,11 +51,11 @@ const previousProjects = [
   }
 ];
 
-// Research — accepted first, then preprints under review.
+// Research — newest first, regardless of status; each entry says its own.
 const research = [
   {
     title: 'CTS-Bench: Benchmarking Graph Coarsening Trade-offs for GNNs in Clock Tree Synthesis',
-    authors: 'Barsat Khadka, Dr. Kawsher Roxy, Dr. Md Rubel Ahmed',
+    authors: 'Barsat Khadka, Kawsher Roxy, Md Rubel Ahmed',
     venue: 'MLBench @ ASPLOS 2026',
     status: 'accepted',
     link: 'https://arxiv.org/abs/2602.19330',
@@ -71,8 +71,8 @@ const research = [
     figureCaption: 'Placement features feed a lightweight surrogate that predicts CTS metrics; K-shot calibration transfers it to a new design, and NSGA-II returns the Pareto front.',
     figureWidth: 1600,
     figureHeight: 738,
-    authors: 'Barsat Khadka, Dr. Kawsher Roxy, Dr. Md Rubel Ahmed',
-    venue: 'ICCAD 2026',
+    authors: 'Barsat Khadka, Kawsher Roxy, Md Rubel Ahmed',
+    venue: 'Under review at ICCAD 2026',
     status: 'under review',
     link: 'https://arxiv.org/abs/2606.11348',
     links: [
@@ -98,8 +98,8 @@ const research = [
   },
   {
     title: 'Filter then Verify: Multiphase Social Engineering Attack Detection using GNN and BERT',
-    authors: 'Barsat Khadka, Prasant Koirala, Kshitiz Neupane, Dr. Nick Rahimi',
-    venue: 'Springer',
+    authors: 'Barsat Khadka, Prasant Koirala, Kshitiz Neupane, Nick Rahimi',
+    venue: 'Under submission to Springer',
     status: 'under review',
     link: 'https://arxiv.org/abs/2605.17201',
     links: [
@@ -141,6 +141,8 @@ const technicalReports = [
     venue: 'Jane Street “Can you design a chip?” challenge · Tiny Tapeout IHP 130 nm CMOS5L',
     year: 'Dec 2026',
     drawn: PolyrhythmFigure,
+    figureNumber: 3,
+    figureCaption: 'Four hardware contexts share one issue stage and one time reference.',
     imageHref: '/polyrhythm_architecture.webp'
   },
   {
@@ -163,7 +165,7 @@ const philosophyNotes = [
 const news = [
   {
     date: 'Now',
-    text: 'Currently working on world model for chip design.'
+    text: 'Currently working on a world model for chip design.'
   },
   {
     date: 'Dec 24',
@@ -308,7 +310,7 @@ function Head({ children, kicker }) {
 
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
-function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind, figureNumber = 3 }) {
+function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind, figureNumber, figureCaption }) {
   // Only the title and its line of detail are the link; a figure whose caption
   // carries its own link cannot sit inside another anchor.
   const Inner = (
@@ -376,9 +378,13 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
             </a>
           )}
           {Drawn && <Drawn title={`Figure ${figureNumber}. ${title}`} />}
+          {/* Number and caption both come from the entry. They used to be a
+              default of 3 and a hardcoded sentence about POLYRHYTHM, which was
+              right only while POLYRHYTHM was the one illustrated entry — a
+              second one would have silently inherited both. */}
           <figcaption className="m-0 mt-6 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
             <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>{`Fig. ${figureNumber}`}</span>
-            Four hardware contexts share one issue stage and one time reference.
+            {figureCaption}
             {imageHref && (
               <>
                 {' '}
@@ -1364,6 +1370,8 @@ export default function Home() {
                   title={report.title}
                   year={report.year}
                   drawn={report.drawn}
+                  figureNumber={report.figureNumber}
+                  figureCaption={report.figureCaption}
                   image={report.imageHref}
                   imageHref={report.imageHref}
                   imageAlt={`Architecture figure from ${report.title}`}

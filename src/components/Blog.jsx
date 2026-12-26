@@ -139,8 +139,8 @@ cut met4->met5 :   108/108   bridged`}
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 2: What the gates do</h2>
 
           <p>
-            A netlist is useless without cell semantics, so I pulled the functional models for all
-            63 cell types from the open SkyWater PDK.
+            A netlist is useless without cell semantics, so I pulled the functional model for every
+            cell type in the design from the open SkyWater PDK.
           </p>
 
           <p>
@@ -503,11 +503,11 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>1. The reward specification problem</h3>
 
           <p>
-            Every RL system needs someone to define what “good” looks like as a scalar number. This sounds trivial. It is not. The economist Charles Goodhart captured it in what became Goodhart’s Law: <em>when a measure becomes a target, it ceases to be a good measure.</em>
+            Every RL system needs someone to define what “good” looks like as a scalar number. This sounds trivial. It is not. Charles Goodhart’s observation was about monetary policy — a statistical regularity breaks down once you start steering by it — and Marilyn Strathern later gave it the form everyone quotes: <em>when a measure becomes a target, it ceases to be a good measure.</em>
           </p>
 
           <p>
-            RL systems find this with ruthless efficiency. Robots trained to run fast find ways to be “tall” (measured as center of mass height) instead. Agents optimized for game scores find exploits the designers never imagined. OpenAI’s boat-racing agent, trained to maximize score, learned to spin in circles collecting bonuses rather than finishing the race. It wasn’t cheating — it was doing exactly what it was told. The reward was wrong.
+            RL systems find this with ruthless efficiency. The classic examples are not subtle: an evolved creature rewarded for locomotion that grows tall and falls over, because falling covers ground; an agent rewarded for game score that farms a respawning bonus forever. OpenAI’s boat-racing agent, trained to maximize score, learned to spin in circles collecting pickups rather than finishing the race. None of these was cheating — each was doing exactly what it was told. The reward was wrong.
           </p>
 
           <p>
@@ -531,11 +531,11 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>3. Brittle generalization</h3>
 
           <p>
-            Train an RL agent to walk on flat terrain. Change the floor texture slightly — it falls over. Move the goal one meter to the left — it fails. This is not a caricature: it is the consistent, documented result across years of robotics and game-playing RL research.
+            Train an RL agent to walk on flat terrain, then change the friction or move the goal, and a policy that was not trained to expect the change often falls apart. This is the problem domain randomization and sim-to-real transfer exist to attack, and the fact that an entire subfield exists to attack it is the point: robustness here is something you have to engineer in, not something the objective gives you.
           </p>
 
           <p>
-            The agent learns a function from observations to actions that happens to produce high reward in the training distribution. It doesn’t build a model of <em>why</em> its actions worked. It doesn’t understand that “walking” is a strategy for navigating physical space given certain biomechanical constraints. It has a very complicated lookup table.
+            The agent learns a function from observations to actions that produces high reward in the training distribution. A deep policy is not a lookup table — it generalizes across states it never saw, which is the whole reason function approximation is there. But what it generalizes over is the reward surface, not the mechanism: nothing in the objective asks it to represent <em>why</em> an action worked, or that “walking” is a strategy for moving a body through space under constraints.
           </p>
 
           <p>
@@ -553,13 +553,13 @@ matches chip solution: True`}
           </p>
 
           <p>
-            Without causal reasoning, you cannot have genuine planning. You can have lookahead search (which is what tree-search methods like AlphaZero do), but that requires a perfect simulator — another thing the real world doesn’t provide.
+            Tree search of the AlphaZero kind needs a simulator of the environment, which board games hand you for free and the world does not. MuZero is the obvious answer to that and a real advance: it learns a model good enough to plan against, without being given the rules. But what it learns is a model of value, policy and reward — the quantities search consumes — not of the mechanism underneath, which is exactly the level the counterfactual question lives at.
           </p>
 
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>5. The transfer problem</h3>
 
           <p>
-            A system that learns to play Go cannot play chess. A system that learns to manipulate blocks cannot fold laundry. Every new task requires starting from scratch, with millions of samples, and a new reward function.
+            The honest version of this is narrower than the slogan. AlphaZero plays Go, chess and shogi from one algorithm — but it trains a separate network per game, from scratch, against a given simulator. That is generality of <em>method</em>, not transfer of knowledge: nothing the Go network learned makes the chess network cheaper. And outside games it is harder still — a system that learns to manipulate blocks does not thereby fold laundry. Each new task starts over, with its own samples and its own reward function.
           </p>
 
           <p>
@@ -581,7 +581,7 @@ matches chip solution: True`}
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What AGI actually requires</h2>
 
           <p>
-            I want to be careful not to just list problems without gesturing at what a solution might look like. My read, after absorbing a lot of research across cognitive science, AI, and philosophy of mind, is something like this:
+            I want to be careful not to just list problems without gesturing at what a solution might look like. My read, after a lot of reading across cognitive science, AI and philosophy of mind, is something like this:
           </p>
 
           <ul className="list-disc pl-6 space-y-3">
@@ -670,16 +670,20 @@ matches chip solution: True`}
       summary: 'An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows.',
       content: (
         <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
+          <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
+            January 2026 · Technical
+          </p>
+
           <p>
             In the world of digital ASIC design, getting to a placed and routed netlist is a massive achievement. But your job isn’t done yet. One crucial question remains: <strong>How much power will this chip consume?</strong>
           </p>
 
           <p>
-            To answer this accurately using static power analysis tools (like OpenSTA within OpenROAD), you can’t just look at the static netlist. You need to know how often the signals are actually switching. You need <strong>dynamic toggle activity</strong>.
+            A gate-level netlist gets you leakage, because leakage is a property of the cells and their states, not of what the design is doing. Dynamic power is the other term, and it is the one that needs an answer to “how often does each net switch?” Vector-based power analysis — OpenSTA inside OpenROAD, or any commercial equivalent — will not give you that number without being told the switching activity. You need <strong>dynamic toggle activity</strong>.
           </p>
 
           <p>
-            In commercial flows, this is standard. In the open-source ecosystem, it used to be a significant hurdle. Today, thanks to tools like Icarus Verilog and a fantastic utility called <strong>wave2saif</strong>, we have a robust, fully open-source path to generate this data.
+            In commercial flows, this is standard. In the open-source ecosystem, it used to be a significant hurdle. Today, between Icarus Verilog and <strong>wave2saif</strong>, there is a fully open-source path to generate this data.
           </p>
 
           <p>
@@ -690,10 +694,10 @@ matches chip solution: True`}
 
           <ul className="list-disc pl-6 space-y-2">
             <li>
-              <strong>VCD (Value Change Dump)</strong>: An ASCII-based format that records every single signal change at specific timestamps during a simulation. It is extremely detailed and, consequently, can become massive (gigabytes or even terabytes) for long simulations.
+              <strong>VCD (Value Change Dump)</strong>: An ASCII-based format that records every single signal change at specific timestamps during a simulation. It is extremely detailed and, consequently, grows with the number of events rather than the size of the design — a long gate-level run can reach many gigabytes.
             </li>
             <li>
-              <strong>SAIF (Switching Activity Interchange Format)</strong>: An industry-standard format optimized for power analysis. Instead of recording when every event happens, it records probabilities: how much time a signal spent high (T1), how much time it spent low (T0), and how many times it toggled (TC). It is significantly smaller and faster for power tools to parse.
+              <strong>SAIF (Switching Activity Interchange Format)</strong>: An industry-standard format optimized for power analysis. Instead of recording when every event happens, it accumulates totals per net: how long the signal was high (T1), how long it was low (T0), and how many times it toggled (TC). T0 and T1 are durations, not probabilities — a tool divides them by the simulation window to get a duty cycle. It is significantly smaller and faster for power tools to parse.
             </li>
           </ul>
 
@@ -712,7 +716,7 @@ matches chip solution: True`}
               <strong>Icarus Verilog</strong> (iverilog/vvp) does the simulation.
             </li>
             <li>
-              <strong>wave2saif</strong> parses the VCD and computes the SAIF probabilities.
+              <strong>wave2saif</strong> parses the VCD and accumulates the T0, T1 and TC totals.
             </li>
             <li>
               <strong>The design</strong>: a gate-level netlist (OpenROAD’s output, say), the standard cell Verilog models that go with it — SkyWater 130 here — and a testbench.
@@ -722,7 +726,7 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Setting up wave2saif</h3>
 
           <p>
-            While Icarus Verilog is available in most package managers, wave2saif is a newer, specialized tool developed by the Surfer Project. It fills a critical gap in the open-source flow.
+            Icarus Verilog is in most package managers. wave2saif is newer, from the Surfer Project, and is the piece the open-source flow was missing.
           </p>
 
           <p>
@@ -779,7 +783,7 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Phase 2: The Conversion (VCD to SAIF)</h3>
 
           <p>
-            This is where wave2saif shines. It reads the massive time-domain VCD file and calculates the toggle statistics needed for SAIF.
+            This is the step wave2saif exists for. It reads the time-domain VCD and accumulates the per-net toggle statistics SAIF carries.
           </p>
 
           <pre tabIndex={0} role="region" aria-label="Code sample" className="code-block p-5 rounded-sm overflow-x-auto text-[13.5px] leading-[1.6] font-mono">
