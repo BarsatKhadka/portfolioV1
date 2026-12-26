@@ -10,9 +10,6 @@ import heroSplash from './heroSplash.webp';
 import ThemeToggle from './ThemeToggle';
 import figMechRL from './fig-mechrl.webp';
 import figSwiftCTS from './fig-swiftcts.webp';
-import SwiftCTSFigure from './figures/SwiftCTSFigure';
-import MechRLFigure from './figures/MechRLFigure';
-import PolyrhythmFigure from './figures/PolyrhythmFigure';
 
 // --- Data ---
 
@@ -67,7 +64,6 @@ const research = [
   {
     title: 'SwiftCTS: Fast Cross-Design Prediction and Pareto Optimization of Clock Tree Metrics via Few-Shot Calibration',
     figure: figSwiftCTS,
-    drawn: SwiftCTSFigure,
     figureCaption: 'Placement features feed a lightweight surrogate that predicts CTS metrics; K-shot calibration transfers it to a new design, and NSGA-II returns the Pareto front.',
     figureWidth: 1600,
     figureHeight: 738,
@@ -83,7 +79,6 @@ const research = [
   {
     title: 'MechRL: Reinforcement Learning Agents Perform Circuit Discovery for Mechanistic Interpretability',
     figure: figMechRL,
-    drawn: MechRLFigure,
     figureCaption: 'One pruning policy removes edges from a GPT-2 computation graph under a faithfulness reward, recovering a circuit for twelve behaviours and transferring to held-out ones.',
     figureWidth: 1600,
     figureHeight: 800,
@@ -140,7 +135,6 @@ const technicalReports = [
     href: '/POLYRHYTHM-paper.pdf',
     venue: 'Jane Street “Can you design a chip?” challenge · Tiny Tapeout IHP 130 nm CMOS5L',
     year: 'Dec 2026',
-    drawn: PolyrhythmFigure,
     figureNumber: 4,
     figureCaption: 'Four hardware contexts share one issue stage and one time reference.',
     imageHref: '/polyrhythm_architecture.webp'
@@ -256,13 +250,30 @@ const DISPLAY = SERIF;
 const NAME = SERIF;
 const UI = "'Archivo', ui-sans-serif, system-ui, sans-serif";
 const DEVANAGARI = "'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', 'Mukta', 'Kohinoor Devanagari', serif";
-const MARK = 'var(--accent-2)'; // the page's one mark colour — currently ink
+const MARK = 'var(--accent-2)'; // the page's one mark colour
 
 // Status stamps — quiet outlines; accepted gets a small mark.
 const STATUS_META = {
   accepted: { label: 'Accepted', fg: 'var(--text)', settled: true },
   'under review': { label: 'Under review', fg: 'var(--faint)', settled: false },
 };
+
+// A star, drawn rather than borrowed, so it sits in the page's ink and lines
+// up on the figure baseline next to the count.
+function StarMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="11"
+      height="11"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      style={{ flexShrink: 0, position: 'relative', top: '0.06em' }}
+    >
+      <path d="M8 1.1l2.02 4.33 4.6.6-3.4 3.2.88 4.67L8 11.65 3.9 13.9l.88-4.67-3.4-3.2 4.6-.6z" />
+    </svg>
+  );
+}
 
 // The arrow that marks an outbound link: drawn, because none of the four
 // faces this page ships carries one.
@@ -275,7 +286,7 @@ function ExternalMark() {
 }
 
 // The sidebar's kicker — the same small serif label the page uses elsewhere
-function SideLabel({ children, tone = 'var(--text)' }) {
+function SideLabel({ children, tone = 'var(--accent)' }) {
   return (
     <p className="label m-0 mb-4 text-[13px] leading-4" style={{ color: tone, fontFamily: SERIF }}>
 
@@ -288,7 +299,7 @@ function Head({ children, kicker }) {
   return (
     <div className="mb-10 lg:mb-12">
       {kicker && (
-        <p className="label mb-4 text-[13px] leading-4" style={{ color: 'var(--text)', fontFamily: SERIF }}>
+        <p className="label mb-4 text-[13px] leading-4" style={{ color: 'var(--accent)', fontFamily: SERIF }}>
           {kicker}
         </p>
       )}
@@ -310,7 +321,7 @@ function Head({ children, kicker }) {
 
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
-function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref, kind, figureNumber, figureCaption }) {
+function IndexEntry({ to, href, title, year, children, image, imageAlt, imageHref, kind, figureNumber, figureCaption }) {
   // Only the title and its line of detail are the link; a figure whose caption
   // carries its own link cannot sit inside another anchor.
   const Inner = (
@@ -359,11 +370,11 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
         </span>
       )}
 
-      {(image || Drawn) && (
+      {image && (
         <figure className="m-0 mt-8 max-w-[672px]">
-          {/* Same rule as the papers: the redraw is the figure, the original
-              plate is the link in the caption. */}
-          {image && !Drawn && (
+          {/* Same as the papers: the plate as published, the whole of it a
+              link to the full-size version. */}
+          {image && (
             <a href={imageHref || image} target="_blank" rel="noopener noreferrer" className="block mb-8 max-w-[560px]" style={{ cursor: 'zoom-in' }}>
               <img
                 src={image}
@@ -377,13 +388,12 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
               />
             </a>
           )}
-          {Drawn && <Drawn title={`Figure ${figureNumber}. ${title}`} />}
           {/* Number and caption both come from the entry. They used to be a
               default of 3 and a hardcoded sentence about POLYRHYTHM, which was
               right only while POLYRHYTHM was the one illustrated entry — a
               second one would have silently inherited both. */}
           <figcaption className="m-0 mt-6 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
-            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>{`Fig. ${figureNumber}`}</span>
+            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--accent)', marginRight: 10 }}>{`Fig. ${figureNumber}`}</span>
             {figureCaption}
             {imageHref && (
               <>
@@ -1161,16 +1171,13 @@ export default function Home() {
                         </div>
                       )}
 
-                      {(item.figure || item.drawn) && (
+                      {item.figure && (
                         <figure className="m-0 mt-8 max-w-[672px]">
-                          {/* One figure, not two. The paper's own plate is a
-                              conference slide — six saturated colours, and
-                              labels that fall to 5px once it is set in a
-                              reading column — so the figure on the page is the
-                              redraw, in the page's own ink, and the plate is
-                              one click away in the caption. A paper with no
-                              redraw still shows its plate. */}
-                          {item.figure && !item.drawn && (
+                          {/* The paper's own plate, as published. It is a
+                              conference slide and its labels are small at this
+                              column width, so the whole plate is a link: click
+                              or tap opens it at full size. */}
+                          {item.figure && (
                             <a
                               href={item.figure}
                               target="_blank"
@@ -1191,9 +1198,8 @@ export default function Home() {
                               />
                             </a>
                           )}
-                          {item.drawn && <item.drawn title={`Figure ${figureNumber}. ${item.title}`} />}
                           <figcaption className="m-0 mt-8 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
-                            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>
+                            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--accent)', marginRight: 10 }}>
                               {`Fig. ${figureNumber}`}
                             </span>
                             {item.figureCaption}
@@ -1279,9 +1285,10 @@ export default function Home() {
                     {/* Unauthenticated GitHub calls are rate-limited; a project
                         should not advertise itself as having nothing. */}
                     {project.title === 'Vinaya Journal' && repoStats.stars > 0 && (
-                      <span className="nums inline-flex items-baseline gap-2 text-[13px]" style={{ color: 'var(--faint)' }}>
+                      <span className="nums inline-flex items-baseline gap-1.5 text-[13px]" style={{ color: 'var(--faint)' }}>
+                        <StarMark />
                         {repoStats.stars} stars
-                        <span style={{ color: 'var(--faint)' }}>·</span>
+                        <span style={{ color: 'var(--faint)', marginInline: 2 }}>·</span>
                         {repoStats.forks} forks
                       </span>
                     )}
@@ -1387,7 +1394,6 @@ export default function Home() {
                   href={report.href}
                   title={report.title}
                   year={report.year}
-                  drawn={report.drawn}
                   figureNumber={report.figureNumber}
                   figureCaption={report.figureCaption}
                   image={report.imageHref}
@@ -1478,12 +1484,14 @@ export default function Home() {
       </div>
 
       <footer data-reveal className="relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
-            <div className="max-w-[560px] pt-14">
+            {/* Centred: it is the page signing off, not another left-hung
+              column, so it sits on the page's own axis. */}
+          <div className="max-w-[560px] mx-auto pt-14 text-center">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--text)' }}>
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: 'var(--faint)', marginLeft: 10, fontSize: 20, fontWeight: 400 }} lang="ne">बर्सत खड्का</span>
               </p>
-              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
+              <nav aria-label="Elsewhere" className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px]" style={{ fontFamily: UI, color: 'var(--text)' }}>
                 <a href="mailto:khadkabarsat598@gmail.com" className="link-slide">Email</a>
                 <span style={{ color: 'var(--faint)' }}>·</span>
                 <a href="https://github.com/BarsatKhadka" target="_blank" rel="noopener noreferrer" className="link-slide">GitHub</a>
@@ -1493,7 +1501,7 @@ export default function Home() {
                 <a href="https://www.linkedin.com/in/barsat-khadka" target="_blank" rel="noopener noreferrer" className="link-slide">LinkedIn</a>
               </nav>
               <p className="mt-8 text-[14px]" style={{ color: 'var(--text)' }}>
-                Grew up in Nepal · based in Hattiesburg · open source, open science
+                open source, open science
               </p>
             </div>
           </footer>
