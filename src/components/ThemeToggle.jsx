@@ -23,7 +23,7 @@ export default function ThemeToggle({ className = '' }) {
       onClick={flip}
       aria-pressed={dark}
       aria-label={dark ? 'Dark theme. Switch to light.' : 'Light theme. Switch to dark.'}
-      className={`inline-flex items-center gap-2 text-[12px] ${className}`}
+      className={`theme-toggle inline-flex items-center gap-2 text-[12px] ${className}`}
       style={{ fontFamily: UI, color: 'var(--muted)' }}
     >
       <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" style={{ flexShrink: 0 }}>

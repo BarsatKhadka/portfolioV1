@@ -600,6 +600,7 @@ button:focus-visible {
   .hero-splash,
   .hero-aura,
   .skip-link,
+  .theme-toggle,
   .hero-nav-link,
   header nav {
     display: none !important;
