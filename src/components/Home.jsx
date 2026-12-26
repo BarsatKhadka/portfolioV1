@@ -163,7 +163,7 @@ const news = [
   },
   {
     date: 'Dec 24',
-    text: 'POLYRHYTHM released — a timing-certified programmable I/O architecture, built for the Jane Street chip challenge.',
+    text: 'POLYRHYTHM released: a timing-certified programmable I/O architecture, built for the Jane Street chip challenge.',
     link: 'POLYRHYTHM',
     href: '/POLYRHYTHM-paper.pdf'
   },
