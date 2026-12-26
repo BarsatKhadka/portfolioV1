@@ -8,9 +8,9 @@ export default function Blog() {
     'reverse-engineering-an-asic-from-its-layout': {
       title: 'Reverse-Engineering an ASIC From Its Layout',
       content: (
-        <div className="text-sm lg:text-[16px] leading-[1.9] space-y-6">
+        <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
 
-          <p className="text-[#6b7280] text-sm italic border-l-4 border-[#e5e7eb] pl-4">
+          <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
             August 2026 &bull; Technical
           </p>
 
@@ -28,9 +28,8 @@ export default function Blog() {
             inside.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">What you actually get</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What you actually get</h2>
 
           <p>
             One file matters: <code className="font-mono text-[13px]">puzzle.gds</code>. It is
@@ -55,11 +54,10 @@ export default function Blog() {
             which turns out to be the most valuable file in the repository.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 1: A netlist out of geometry</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 1: A netlist out of geometry</h2>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">The lucky break</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>The lucky break</h3>
 
           <p>
             A GDS is hierarchical, and this one kept the names of the <strong>standard cells</strong>{' '}
@@ -85,7 +83,7 @@ sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
             <strong>which pins are wired together?</strong> That, the flow really did erase.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">The geometry problem</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>The geometry problem</h3>
 
           <p>
             Routing lives on six conductor layers: li1 (local interconnect) and met1 through met5.
@@ -113,7 +111,7 @@ sky130_fd_sc_hd__dfrtp_2   at ( 26.22, 38.08)
             have connectivity.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Did it work?</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Did it work?</h3>
 
           <pre className="bg-[#f5f5f5] p-4 rounded-lg overflow-x-auto text-sm font-mono">
 {`cut li1 ->met1 : 19764/19764 bridged
@@ -134,9 +132,8 @@ cut met4->met5 :   108/108   bridged`}
             (more on that at the end).
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 2: What the gates do</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 2: What the gates do</h2>
 
           <p>
             A netlist is useless without cell semantics, so I pulled the functional models for all
@@ -159,16 +156,15 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             prose entirely.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 3: Proving the reconstruction is faithful</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 3: Proving the reconstruction is faithful</h2>
 
           <p>
             This is the step that matters most, and it is exactly why the warm-up directory exists.
             Anyone can produce <em>an</em> answer. The real question is why you should believe it.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Test 1 &mdash; the warm-up, where the answer is known</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Test 1 &mdash; the warm-up, where the answer is known</h3>
 
           <p>
             The warm-up ships a small design run through the same flow, including its original
@@ -188,7 +184,7 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             solutions.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Test 2 &mdash; their own recording</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Test 2 &mdash; their own recording</h3>
 
           <p>
             The provided VCD records a wrong attempt. Decoding the{' '}
@@ -209,7 +205,7 @@ nor3b:  Y = (!(A | B)) & !C)       <- unbalanced parentheses`}
             ticks.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Test 3 &mdash; a real simulator, none of my code</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Test 3 &mdash; a real simulator, none of my code</h3>
 
           <p>
             Finally I emitted a gate-level Verilog netlist and ran it under Icarus Verilog against
@@ -224,9 +220,8 @@ ERRORS=0  S_high_count=15 (expected 15)
 VCD wrong input: success=0  message="TRY AGAIN"`}
           </pre>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 4: The protocol</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 4: The protocol</h2>
 
           <p>Reading clock edges out of the VCD makes the interface obvious:</p>
 
@@ -246,9 +241,8 @@ edge  125    enable = 0           <- message begins immediately`}
             that correctly until later.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 5: Solving</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 5: Solving</h2>
 
           <p>
             121 bits is 2<sup>121</sup> possibilities. Brute force is not on the table.
@@ -289,9 +283,8 @@ cycle 135 | 0x29 ')'  success=1`}
             An OCaml comment, which for Jane Street is about as on-brand as it gets.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 6: The puzzle inside the puzzle</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 6: The puzzle inside the puzzle</h2>
 
           <p>Then I looked at the key itself. <strong>121 = 11 &times; 11.</strong></p>
 
@@ -317,9 +310,8 @@ cycle 135 | 0x29 ')'  success=1`}
             region counters.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 7: Recovering the regions</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 7: Recovering the regions</h2>
 
           <p>
             Star Battle also needs irregular regions, two stars each. Those are baked into the
@@ -349,9 +341,8 @@ B J J K E E E E E E E`}
             orthogonally contiguous, as a well-formed Star Battle requires.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Step 8: Closing the loop</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Step 8: Closing the loop</h2>
 
           <p>
             The last check. I took the recovered region map, wrote a plain Star Battle solver using
@@ -368,9 +359,8 @@ matches chip solution: True`}
             puzzle in the silicon and the puzzle on paper agree.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">What else is hiding in there</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What else is hiding in there</h2>
 
           <p>
             The chip has more to say than pass or fail. Feeding it degenerate grids produces
@@ -399,9 +389,8 @@ matches chip solution: True`}
             And the warm-up&apos;s magic constant, 496, is the third perfect number.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Loose ends</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Loose ends</h2>
 
           <p>
             One net has no driver in my extraction. Two input pins in the output-generator block are
@@ -416,9 +405,8 @@ matches chip solution: True`}
             in the emitted netlist with a comment rather than papering over it.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Tools</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Tools</h2>
 
           <p>
             Everything is free and open source, which is clearly deliberate on Jane Street&apos;s
@@ -430,9 +418,8 @@ matches chip solution: True`}
             pipeline runtime from GDS to answer: under five seconds.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">What I would tell someone starting this</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>What I would tell someone starting this</h2>
 
           <p>
             Do the warm-up first, properly. It is not busywork &mdash; it is the only thing that
@@ -454,10 +441,10 @@ matches chip solution: True`}
     'why-traditional-rl-will-not-yield-agi': {
       title: 'Why Traditional Reinforcement Learning Will Not Yield AGI',
       content: (
-        <div className="text-sm lg:text-[16px] leading-[1.9] space-y-6">
+        <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
 
           {/* ── Human intro ── */}
-          <p className="text-[#6b7280] text-sm italic border-l-4 border-[#e5e7eb] pl-4">
+          <p className="text-[14px] italic" style={{ color: 'var(--muted)' }}>
             April 2026 &bull; Essay
           </p>
 
@@ -473,7 +460,6 @@ matches chip solution: True`}
             This isn’t a hot take against RL. It’s done extraordinary things. It’s also, I think, hitting a wall that no amount of bigger compute or cleverer reward shaping will break through. Here’s why.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
           {/* ── What is AGI ── */}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">First, what are we even talking about?</h2>
@@ -494,7 +480,6 @@ matches chip solution: True`}
             No RL agent does anything remotely like this. That gap is what I want to examine.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
           {/* ── What RL actually is ── */}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">What traditional RL actually does</h2>
@@ -507,7 +492,6 @@ matches chip solution: True`}
             The framework is grounded in a mathematical object called a Markov Decision Process (MDP): states, actions, transitions, and rewards. Solve the MDP, and you’ve “solved” the task. It’s a beautiful abstraction. It’s also an abstraction that quietly assumes things about the world that are catastrophically wrong at the scale of general intelligence.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
           {/* ── The problems ── */}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">The problems — one by one</h2>
@@ -588,7 +572,6 @@ matches chip solution: True`}
             Multi-agent RL addresses some of this, but introduces its own problems — emergent coordination failures, Nash equilibria that are locally stable but globally catastrophic, and combinatorial explosions in joint state spaces.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
           {/* ── What AGI requires ── */}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">What AGI actually requires</h2>
@@ -615,7 +598,6 @@ matches chip solution: True`}
             </li>
           </ul>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
           {/* ── What might work ── */}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">So what might actually work?</h2>
@@ -636,7 +618,6 @@ matches chip solution: True`}
             <strong>Meta-learning.</strong> Learning to learn — rather than learning a fixed policy — is a structural shift that directly targets the sample efficiency and transfer problems. Systems like MAML frame the goal as finding parameter initializations that can adapt rapidly to new tasks from a small number of examples. This is closer in spirit to how biological learning seems to work.
           </p>
 
-          <hr className="border-[#e5e7eb] my-2" />
 
           {/* ── Conclusion ── */}
           <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-2">The uncomfortable conclusion</h2>
@@ -663,7 +644,7 @@ matches chip solution: True`}
     'converting-netlist-to-vcd-and-vcd-to-saif': {
       title: 'Converting Netlist to VCD and VCD to SAIF: An Open Source Flow',
       content: (
-        <div className="text-sm lg:text-[16px] leading-[1.9] space-y-6">
+        <div className="text-[17px] lg:text-[18px] leading-[1.78] space-y-7">
           <p>
             In the world of digital ASIC design, getting to a placed and routed netlist is a massive achievement. But your job isn’t done yet. One crucial question remains: <strong>How much power will this chip consume?</strong>
           </p>
@@ -680,7 +661,7 @@ matches chip solution: True`}
             This post will guide you through the flow of simulating a gate-level netlist to generate a VCD file, and converting that VCD into the SAIF format required by power analysis tools.
           </p>
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">The Acronyms: VCD vs. SAIF</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The Acronyms: VCD vs. SAIF</h2>
 
           <p>
             Before diving into the tools, let’s clarify what we are generating.
@@ -699,7 +680,7 @@ matches chip solution: True`}
             Our goal is to use simulation to get the detailed VCD, and then condense it into SAIF.
           </p>
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">The Open Source Toolchain</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The Open Source Toolchain</h2>
 
           <p>
             To achieve this flow, we need three main components:
@@ -717,7 +698,7 @@ matches chip solution: True`}
             </li>
           </ol>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Setting up wave2saif</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Setting up wave2saif</h3>
 
           <p>
             While Icarus Verilog is available in most package managers, wave2saif is a newer, specialized tool developed by the Surfer Project. It fills a critical gap in the open-source flow.
@@ -728,20 +709,20 @@ matches chip solution: True`}
           </p>
 
           <p>
-            👉 <a href="https://gitlab.com/surfer-project/wave2saif" target="_blank" rel="noopener noreferrer" className="text-[#1e40af] hover:underline">Download wave2saif here</a>
+            👉 <a href="https://gitlab.com/surfer-project/wave2saif" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>Download wave2saif here</a>
           </p>
 
           <p>
             Check their releases page for pre-built binaries appropriate for your OS, or follow their instructions to build using Rust’s cargo.
           </p>
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">The Workflow: Step-by-Step</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The Workflow: Step-by-Step</h2>
 
           <p>
             The process involves two distinct phases: running the simulation and performing the conversion.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Phase 1: Gate-Level Simulation (Netlist to VCD)</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Phase 1: Gate-Level Simulation (Netlist to VCD)</h3>
 
           <p>
             To get accurate switching activity, we must simulate the post-implementation netlist, not the RTL. This means the simulator needs to know about the actual standard cells used (AND gates, Flip-Flops, etc.).
@@ -774,7 +755,7 @@ matches chip solution: True`}
             This leads to the generation of a potentially very large .vcd file.
           </p>
 
-          <h3 className="text-xl lg:text-2xl font-semibold mt-6 mb-4">Phase 2: The Conversion (VCD to SAIF)</h3>
+          <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>Phase 2: The Conversion (VCD to SAIF)</h3>
 
           <p>
             This is where wave2saif shines. It reads the massive time-domain VCD file and calculates the toggle statistics needed for SAIF.
@@ -788,7 +769,7 @@ matches chip solution: True`}
             The resulting .saif file is compact and ready to be fed into a power analysis engine.
           </p>
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Automating the Flow with Python</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Automating the Flow with Python</h2>
 
           <p>
             Doing these steps manually for every design iteration is tedious and error-prone, especially when dealing with complex file paths or designs that require firmware loading (like a RISC-V CPU).
@@ -939,7 +920,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
 # os.remove(VCD_FILE)`}
           </pre>
 
-          <h2 className="text-2xl lg:text-3xl font-semibold mt-8 mb-4">Conclusion</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Conclusion</h2>
 
           <p>
             Thanks to the maturation of open-source tools and utility players like wave2saif, gathering accurate power data for your ASIC designs is no longer blocked by expensive license fees. By combining Icarus Verilog for simulation and wave2saif for data condensation, you can generate the inputs necessary for advanced power analysis in OpenROAD.
@@ -953,14 +934,15 @@ print(f"SAIF file generated at: {SAIF_FILE}")
 
   if (!currentBlog) {
     return (
-      <div className="min-h-screen bg-white text-[#0a0a0a]">
-        <div className="max-w-4xl mx-auto px-4 lg:px-8 py-12 lg:py-16">
+      <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+        <div className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 680 }}>
           <Link 
             to="/" 
-            className="inline-flex items-center gap-2 text-[#1e40af] hover:text-[#1e3a8a] mb-8 transition-colors"
+            className="link-slide inline-flex items-center gap-2 mb-12 text-[14px]"
+            style={{ color: 'var(--muted)' }}
           >
-            <span>←</span>
-            <span>Back to Home</span>
+            <span aria-hidden="true">←</span>
+            <span>Back</span>
           </Link>
           <h1 className="text-3xl lg:text-4xl font-bold mb-6">Blog Not Found</h1>
           <p>The blog post you’re looking for doesn’t exist.</p>
@@ -970,20 +952,24 @@ print(f"SAIF file generated at: {SAIF_FILE}")
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#0a0a0a]">
-      <div className="max-w-4xl mx-auto px-4 lg:px-8 py-12 lg:py-16">
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
+      <div className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 680 }}>
         {/* Back to Home Link */}
         <Link 
           to="/" 
-          className="inline-flex items-center gap-2 text-[#1e40af] hover:text-[#1e3a8a] mb-8 transition-colors"
+          className="link-slide inline-flex items-center gap-2 mb-12 text-[14px]"
+          style={{ color: 'var(--muted)' }}
         >
-          <span>←</span>
-          <span>Back to Home</span>
+          <span aria-hidden="true">←</span>
+          <span>Back</span>
         </Link>
 
         {/* Blog Content */}
         <article className="prose prose-lg max-w-none">
-          <h1 className="text-3xl lg:text-4xl font-bold mb-6">
+          <h1
+            className="mb-8 text-[32px] lg:text-[40px] leading-[1.12]"
+            style={{ fontWeight: 600, letterSpacing: '-0.022em' }}
+          >
             {currentBlog.title}
           </h1>
 
