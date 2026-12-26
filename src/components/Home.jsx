@@ -246,7 +246,7 @@ const DISPLAY = SERIF;
 const NAME = SERIF;
 const UI = "'Archivo', ui-sans-serif, system-ui, sans-serif";
 const DEVANAGARI = "'Noto Serif Devanagari', 'Tiro Devanagari Sanskrit', 'Mukta', 'Kohinoor Devanagari', serif";
-const VERMILLION = 'var(--accent-2)';
+const MARK = 'var(--accent-2)'; // the page's one mark colour — currently ink
 
 // Status stamps — quiet outlines; accepted gets a small mark.
 const STATUS_META = {
@@ -481,7 +481,7 @@ function CollaborateForm() {
           className="px-5 py-2.5 text-[12.5px] tracking-[0.06em] transition-opacity"
           style={{
             fontFamily: SERIF,
-            background: VERMILLION,
+            background: MARK,
             color: 'var(--bg)',
             opacity: status === 'sending' ? 0.6 : 1,
           }}
@@ -489,7 +489,7 @@ function CollaborateForm() {
           {status === 'sending' ? 'Sending…' : 'Send'}
         </button>
         {status === 'error' && (
-          <span className="text-[12.5px]" style={{ color: VERMILLION }}>
+          <span className="text-[12.5px]" style={{ color: MARK }}>
             Something went wrong — try emailing me directly instead.
           </span>
         )}
@@ -701,8 +701,8 @@ export default function Home() {
             className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 pt-7 min-[1120px]:pt-1"
             style={{ animationDelay: '0.9s' }}
           >
-            <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
-              <span aria-hidden="true" style={{ width: 28, height: 1, background: VERMILLION, display: 'inline-block' }} />
+            <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
+              <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
               News
             </p>
             <ol
@@ -714,7 +714,7 @@ export default function Home() {
                 <li key={i} className="news-entry relative sm:flex sm:items-baseline sm:gap-5">
                   <span
                     className="nums block sm:w-[68px] sm:shrink-0 sm:text-right mb-1 sm:mb-0 text-[12px]"
-                    style={{ color: i === 0 ? VERMILLION : 'var(--faint)', fontFamily: UI }}
+                    style={{ color: i === 0 ? MARK : 'var(--faint)', fontFamily: UI }}
                   >
                     {item.date}
                   </span>
@@ -811,7 +811,7 @@ export default function Home() {
                   <p
                     className="m-0 mt-[3px]"
                     lang="ne"
-                    style={{ fontFamily: DEVANAGARI, fontSize: 14, lineHeight: 1.5, color: VERMILLION }}
+                    style={{ fontFamily: DEVANAGARI, fontSize: 14, lineHeight: 1.5, color: MARK }}
                   >
                     बर्सत खड्का
                   </p>
@@ -1148,7 +1148,7 @@ export default function Home() {
                     style={{
                       fontWeight: activeProjectType === t ? 500 : 400,
                       color: activeProjectType === t ? 'var(--text)' : 'var(--muted)',
-                      borderBottom: activeProjectType === t ? `1px solid ${VERMILLION}` : '1px solid transparent',
+                      borderBottom: activeProjectType === t ? `1px solid ${MARK}` : '1px solid transparent',
                       paddingBottom: 2,
                       fontSize: 15,
                       letterSpacing: '-0.005em',
