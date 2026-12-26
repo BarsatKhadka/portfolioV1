@@ -30,6 +30,9 @@
     --plate-shadow: 0 1px 0 rgba(26, 26, 27, 0.10);
     --plate-shadow-md: 0 14px 30px -16px rgba(22, 20, 15, 0.42), 1px 1px 0 rgba(26, 26, 27, 0.08);
     --plate-shadow-lg: 0 26px 52px -30px rgba(22, 20, 15, 0.42);
+    /* Diagrams are drawn in black ink on white; the ground is a token so an
+       undecoded plate never flashes as a slab of pure white at night. */
+    --plate-ground: #FFFFFF;
 
     /* Two faces only: Source Serif for the name, the headings and the prose,
        Archivo for micro-labels and interface text. Mono is for code alone. */
@@ -83,6 +86,7 @@
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
   --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
+  --plate-ground: #CFC9BE;
 
   background-image:
     radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
@@ -158,7 +162,17 @@
 /* A diagram drawn in black ink keeps its own paper, but a full-white plate
    glares on a dark page — dim it to the brightness of lit paper. */
 :root[data-theme="dark"] .figure-plate {
-  filter: brightness(0.88) contrast(1.04);
+  filter: brightness(0.78) contrast(0.96) sepia(0.06) saturate(0.92);
+}
+
+/* Light-on-dark semibold blooms, which weakens the authorship signal */
+:root[data-theme="dark"] .paper-author-self {
+  letter-spacing: 0.006em;
+}
+
+/* The accent is pale at night, so the hover field needs more of it to read */
+:root[data-theme="dark"] .paper:hover::before {
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 
 
@@ -469,7 +483,7 @@ button:focus-visible {
 .paper::before {
   content: '';
   position: absolute;
-  inset: 0 -14px;
+  inset: -18px -16px;
   border-radius: 3px;
   background-color: transparent;
   transition: background-color 200ms ease;

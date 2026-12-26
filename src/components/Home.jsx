@@ -64,7 +64,9 @@ const research = [
   {
     title: 'SwiftCTS: Fast Cross-Design Prediction and Pareto Optimization of Clock Tree Metrics via Few-Shot Calibration',
     figure: figSwiftCTS,
-    figureCaption: 'High-level overview of the SwiftCTS framework. The pipeline begins with feature extraction from placement data, followed by a lightweight surrogate model for rapid CTS metric prediction. A K-shot calibration module aligns predictions to new designs, and an NSGA-II optimizer explores the configuration space to generate Pareto-optimal solutions.',
+    figureCaption: 'Placement features feed a lightweight surrogate that predicts CTS metrics; K-shot calibration transfers it to a new design, and NSGA-II returns the Pareto front.',
+    figureWidth: 1600,
+    figureHeight: 738,
     authors: 'Barsat Khadka, Dr. Kawsher Roxy, Dr. Md Rubel Ahmed',
     venue: 'ICCAD 2026',
     status: 'under review',
@@ -77,7 +79,9 @@ const research = [
   {
     title: 'MechRL: Reinforcement Learning Agents Perform Circuit Discovery for Mechanistic Interpretability',
     figure: figMechRL,
-    figureCaption: 'Overview of MechRL. A single pruning policy \u03c0\u03b8 repeatedly removes edges from a prefiltered GPT-2 small computation graph, guided by a faithfulness reward computed through causal patching. Trained jointly across twelve behaviours spanning three families, the same frozen policy recovers a faithful circuit for each and transfers to held-out behaviours never seen during training.',
+    figureCaption: 'One pruning policy removes edges from a GPT-2 computation graph under a faithfulness reward, recovering a circuit for twelve behaviours and transferring to held-out ones.',
+    figureWidth: 1600,
+    figureHeight: 800,
     authors: 'Barsat Khadka',
     venue: 'Interp4Discovery Workshop @ NeurIPS 2026',
     status: 'accepted',
@@ -237,8 +241,8 @@ const VERMILLION = 'var(--accent-2)';
 
 // Status stamps — quiet outlines; accepted gets a small mark.
 const STATUS_META = {
-  accepted: { label: 'Accepted', seal: true, fg: VERMILLION },
-  'under review': { label: 'Under review', seal: false, fg: 'var(--faint)', bg: 'transparent', bd: 'var(--hairline)' },
+  accepted: { label: 'Accepted', fg: VERMILLION },
+  'under review': { label: 'Under review', fg: 'var(--text)' },
 };
 
 // Paper or night paper. The initial value is resolved in index.html before
@@ -978,40 +982,41 @@ export default function Home() {
             <ol className="list-none p-0 m-0">
               {research.map((item, index) => {
                 const st = STATUS_META[item.status];
+                // Figures are numbered among the entries that have one, not by list position
+                const figureNumber = research.slice(0, index).filter((r) => r.figure).length + 1;
                 return (
                   <li
                     key={index}
-                    className="paper group relative pb-16 lg:pb-[72px] last:pb-0"
+                    className="paper group relative mb-14 lg:mb-[72px] last:mb-0"
                   >
-                    {/* margin folio numeral */}
-                    <span
-                      className="nums absolute -left-20 w-14 text-right hidden lg:block select-none"
-                      style={{ top: 0, lineHeight: '32px', fontFamily: SERIF, fontSize: 14, color: 'var(--text)' }}
-                    >
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-
                     <div className="max-w-[672px]">
-                      {/* title + status stamp */}
-                      <div>
-                        <h3 className="paper-title leading-[1.3] max-w-[672px]" style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
-                          {item.link ? (
-                            <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)' }}>
-                              {item.title}
-                            </a>
-                          ) : (
-                            <span style={{ color: 'var(--text)' }}>{item.title}</span>
-                          )}
-                        </h3>
-                      </div>
+                      <h3 className="paper-title leading-7 max-w-[560px]" style={{ fontSize: 21, fontWeight: 600, letterSpacing: '-0.016em' }}>
+                        {item.link ? (
+                          <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)' }}>
+                            {item.title}
+                          </a>
+                        ) : (
+                          <span style={{ color: 'var(--text)' }}>{item.title}</span>
+                        )}
+                      </h3>
 
-                      {/* authors */}
+                      {/* Status is a margin note on the title's own baseline — the one
+                          field that differs between entries, on its own alignment. */}
+                      {st && (
+                        <span
+                          className="paper-status block mt-2 text-[13.5px] italic min-[1200px]:absolute min-[1200px]:right-0 min-[1200px]:top-[4px] min-[1200px]:mt-0 min-[1200px]:w-[88px] min-[1200px]:text-right min-[1200px]:text-[14px] min-[1200px]:leading-7"
+                          style={{ color: st.fg }}
+                        >
+                          {st.label}
+                        </span>
+                      )}
+
                       {item.authors && (
-                        <p className="max-w-[448px] text-[17px] leading-7 mt-4" style={{ color: 'var(--text)' }}>
+                        <p className="max-w-[560px] text-[15px] leading-6 mt-4" style={{ color: 'var(--text)' }}>
                           {item.authors.split('Barsat Khadka').map((part, i) => (
                             <React.Fragment key={i}>
                               {i > 0 && (
-                                <span style={{ color: 'var(--text)', fontStyle: 'italic' }}>
+                                <span className="paper-author-self" style={{ fontWeight: 600 }}>
                                   Barsat Khadka
                                 </span>
                               )}
@@ -1021,55 +1026,48 @@ export default function Home() {
                         </p>
                       )}
 
-                      {/* venue + links */}
                       {(item.venue || (item.links && item.links.length)) && (
-                        <div className="nums max-w-[448px] mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1.5 text-[14px] leading-6" style={{ color: 'var(--text)' }}>
-                          {item.venue && (
-                            <span style={{ color: 'var(--text)' }}>{item.venue}</span>
-                          )}
-                          {item.links && item.links.length > 0 && (
-                            <>
-                              {item.links.map((l, i) => (
-                                <React.Fragment key={l.label}>
-                                  {i > 0 && <span className="opacity-40">/</span>}
-                                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
-                                    {l.label}
-                                  </a>
-                                </React.Fragment>
-                              ))}
-                            </>
-                          )}
-                          {st && (
-                            <>
-                              <span
-                                className="inline-flex items-center gap-1.5 whitespace-nowrap"
-                                style={{ color: st.fg }}
-                              >
-                                {st.seal && <span aria-hidden="true" style={{ fontStyle: 'italic', fontSize: 11 }}>✶</span>}
-                                {st.label}
-                              </span>
-                            </>
-                          )}
+                        <div className="nums max-w-[560px] mt-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[15px] leading-6" style={{ color: 'var(--text)' }}>
+                          {item.venue && <span style={{ fontWeight: 500 }}>{item.venue}</span>}
+                          {item.links && item.links.map((l) => (
+                            <a
+                              key={l.label}
+                              href={l.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="link-slide text-[14px]"
+                              style={{ color: 'var(--accent)' }}
+                            >
+                              {l.label}
+                            </a>
+                          ))}
                         </div>
                       )}
 
                       {item.figure && (
-                        <figure className="m-0 mt-10">
-                          <a href={item.figure} target="_blank" rel="noopener noreferrer" className="block" aria-label={`Open figure ${index + 1} at full size`}>
-                          <img
-                            src={item.figure}
-                            alt={item.figureCaption ? `Figure ${index + 1}. ${item.figureCaption}` : `Figure ${index + 1} from ${item.title}`}
-                            width="1600"
-                            height="800"
-                            loading="lazy"
-                            decoding="async"
-                            className="figure-plate w-full h-auto block"
-                            style={{ background: '#FFFFFF' }}
-                          />
+                        <figure className="m-0 mt-6 flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-7">
+                          <a
+                            href={item.figure}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block shrink-0 w-full sm:w-[352px]"
+                            style={{ cursor: 'zoom-in' }}
+                            aria-label={`Open figure ${figureNumber} at full size`}
+                          >
+                            <img
+                              src={item.figure}
+                              alt={item.figureCaption ? `Figure ${figureNumber}. ${item.figureCaption}` : `Figure ${figureNumber} from ${item.title}`}
+                              width={item.figureWidth || 1600}
+                              height={item.figureHeight || 800}
+                              loading="lazy"
+                              decoding="async"
+                              className="figure-plate w-full h-auto block"
+                              style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
+                            />
                           </a>
-                          <figcaption className="mt-4 text-[14px] leading-[1.7] max-w-[480px]" style={{ color: 'var(--muted)' }}>
+                          <figcaption className="m-0 text-[13px] leading-[1.6] sm:w-[292px]" style={{ color: 'var(--text)' }}>
                             <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: VERMILLION, marginRight: 10 }}>
-                              {`Fig. ${index + 1}`}
+                              {`Fig. ${figureNumber}`}
                             </span>
                             {item.figureCaption}
                           </figcaption>
