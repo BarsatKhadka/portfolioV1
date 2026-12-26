@@ -50,13 +50,17 @@
 
   body {
     /* Sumi ink on washi paper */
-    --bg: #F7F4F1;
-    --rail: #E7E1E5;
-    --panel: rgba(26, 22, 32, 0.026);
-    --text: #15101C;
-    --muted: rgba(21, 16, 28, 0.93);
-    --faint: rgba(21, 16, 28, 0.78);
-    --border: rgba(26, 22, 32, 0.10);
+    --bg: #F6F3F8;
+    /* The pane is the page's own ground with a little of the page's own
+       accent folded in — same hue, same paper, one step darker. Derived from
+       the ink it went grey and the colour drained out; picked by hand it was a
+       lilac at a different temperature from the paper. This cannot be either. */
+    --rail: color-mix(in srgb, var(--accent) 9%, var(--bg));
+    --panel: rgba(26, 17, 36, 0.026);
+    --text: #1A1124;
+    --muted: rgba(26, 17, 36, 0.93);
+    --faint: rgba(26, 17, 36, 0.78);
+    --border: rgba(26, 17, 36, 0.10);
     /* Imperial aubergine. Royal in the literal sense, and rare enough on a
        technical page that it reads as a choice rather than a default — which
        the indigo and the claret before it did not. It carries the section
@@ -64,15 +68,19 @@
        nav's active rule; body prose and paper titles stay ink, so the reading
        column stays quiet. The ground and the rail carry the same hue at a
        fraction of the saturation, so the colour runs from the paper up. */
-    --accent: #3A1B44;
-    --accent-2: #3A1B44;
-    --hairline: rgba(26, 22, 32, 0.08);
+    --accent: #4A2458;
+    --accent-2: #4A2458;
+    /* The second half of the pairing. Purple and gold is the royal one, and it
+       only stays royal if the gold is rationed — it marks what is live and
+       nothing else, so it reads as a seal rather than decoration. */
+    --gilt: #85672A;
+    --hairline: rgba(26, 17, 36, 0.08);
     --measure-prose: 560px;
     --measure-entry: 480px;
     --col-figure: 672px;
-    --plate-shadow: 0 1px 0 rgba(26, 22, 32, 0.10);
-    --plate-shadow-md: 0 14px 30px -16px rgba(26, 22, 32, 0.42), 1px 1px 0 rgba(26, 22, 32, 0.08);
-    --plate-shadow-lg: 0 26px 52px -30px rgba(26, 22, 32, 0.42);
+    --plate-shadow: 0 1px 0 rgba(26, 17, 36, 0.10);
+    --plate-shadow-md: 0 14px 30px -16px rgba(26, 17, 36, 0.42), 1px 1px 0 rgba(26, 17, 36, 0.08);
+    --plate-shadow-lg: 0 26px 52px -30px rgba(26, 17, 36, 0.42);
     /* Diagrams are drawn in black ink on white; the ground is a token so an
        undecoded plate never flashes as a slab of pure white at night. */
     --plate-ground: #FFFFFF;
@@ -106,7 +114,7 @@
 
     /* Quieter paper grain — barely there */
     background-image:
-      radial-gradient(rgba(26, 22, 32, 0.030) 0.5px, transparent 0.5px);
+      radial-gradient(rgba(26, 17, 36, 0.030) 0.5px, transparent 0.5px);
     background-size: 24px 24px;
     background-position: 0 0;
   }
@@ -121,8 +129,8 @@
 }
 
 :root[data-theme="dark"] body {
-  --bg: #131118;
-  --rail: #1B1823;
+  --bg: #14111A;
+  --rail: color-mix(in srgb, var(--accent) 11%, var(--bg));
   --panel: rgba(234, 229, 238, 0.035);
   --text: #F1EDF6;
   --muted: rgba(241, 237, 246, 0.94);
@@ -130,8 +138,9 @@
   --border: rgba(234, 229, 238, 0.15);
   /* On night paper the aubergine has to come up to stay legible, so it lifts
      to a pale wisteria at the same hue. */
-  --accent: #B795C6;
-  --accent-2: #B795C6;
+  --accent: #C3A3D2;
+  --accent-2: #C3A3D2;
+  --gilt: #CBA85F;
   --hairline: rgba(234, 229, 238, 0.11);
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
@@ -201,9 +210,13 @@
    mask is tight to him, so nothing of the desk or the paper edge returns. */
 :root[data-theme="dark"] .hero-splash img + img {
   display: block !important;
-  opacity: 0.52 !important;
-  filter: invert(0.92) hue-rotate(196deg) saturate(0.42) contrast(1.12) brightness(0.86) blur(0.5px) !important;
-  mix-blend-mode: screen !important;
+  opacity: 0.88 !important;
+  /* Not inverted. Inversion is what lights the orb, and it is also what turned
+     the figure into a glowing ghost — a dark silhouette flipped is a pale one.
+     Left alone he stays the silhouette he is by day, sitting in his own pool of
+     warm light, which on a dark page is exactly the right reading. */
+  filter: saturate(0.88) contrast(1.04) brightness(0.9) !important;
+  mix-blend-mode: normal !important;
   mask-image: radial-gradient(ellipse 13% 19% at 28% 60%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.5) 54%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.04) 88%, transparent 100%) !important;
   -webkit-mask-image: radial-gradient(ellipse 13% 19% at 28% 60%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.5) 54%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.04) 88%, transparent 100%) !important;
 }
@@ -338,7 +351,7 @@
 
 .hero {
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(26, 22, 32, 0.030) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(26, 17, 36, 0.030) 0.5px, transparent 0.5px);
   background-size: 24px 24px;
 }
 
@@ -520,7 +533,11 @@ button:focus-visible {
    fill with a hard right edge reads as a box; this dissolves on that edge and
    eases in under the masthead, so it registers as the paper being darker on
    one side rather than as an object sitting on top of it. */
-.page-shell::before {
+.page-body {
+  position: relative;
+}
+
+.page-body::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
@@ -528,18 +545,20 @@ button:focus-visible {
   background: var(--rail);
   pointer-events: none;
   z-index: 0;
+  /* Dissolves on its right edge and eases in from the masthead, so it reads as
+     the paper being shaded on one side rather than a panel with four corners. */
   -webkit-mask-image:
-    linear-gradient(90deg, #000 0, #000 calc(100% - 104px), transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 150px);
+    linear-gradient(90deg, #000 0, #000 calc(100% - 112px), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 190px);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(90deg, #000 0, #000 calc(100% - 104px), transparent 100%),
-    linear-gradient(180deg, transparent 0, #000 150px);
+    linear-gradient(90deg, #000 0, #000 calc(100% - 112px), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 190px);
   mask-composite: intersect;
 }
 
-/* so the shaded margin stays behind everything the shell holds */
-.page-shell > * {
+/* so the shaded margin stays behind everything the body holds */
+.page-body > * {
   position: relative;
   z-index: 1;
 }

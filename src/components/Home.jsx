@@ -355,7 +355,7 @@ function StarMark() {
       height="11"
       viewBox="0 0 16 16"
       fill="currentColor"
-      style={{ flexShrink: 0, position: 'relative', top: '0.06em' }}
+      style={{ flexShrink: 0, position: 'relative', top: '0.06em', color: 'var(--gilt)' }}
     >
       <path d="M8 1.1l2.02 4.33 4.6.6-3.4 3.2.88 4.67L8 11.65 3.9 13.9l.88-4.67-3.4-3.2 4.6-.6z" />
     </svg>
@@ -908,7 +908,7 @@ export default function Home() {
                 <li key={i} className="news-entry relative sm:flex sm:items-baseline sm:gap-5">
                   <span
                     className="nums block sm:w-[68px] sm:shrink-0 sm:text-right mb-1 sm:mb-0 text-[12px]"
-                    style={{ color: i === 0 ? MARK : 'var(--faint)', fontFamily: UI }}
+                    style={{ color: i === 0 ? 'var(--gilt)' : 'var(--faint)', fontFamily: UI }}
                   >
                     {item.date}
                   </span>
@@ -961,6 +961,11 @@ export default function Home() {
         </div>
       </header>
 
+      {/* The rail belongs to the body of the page, not to the masthead: the
+          hero paints its own opaque ground, so a rail measured from the top of
+          the shell was invisible behind it and then appeared all at once at
+          the hero's bottom edge, as a hard horizontal line. */}
+      <div className="page-body">
       <div className="flex flex-col lg:flex-row">
 
         {/* Left Sidebar */}
@@ -1588,6 +1593,7 @@ export default function Home() {
               </p>
             </div>
           </footer>
+      </div>
 
       </div>
     </div>
