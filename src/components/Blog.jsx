@@ -515,7 +515,7 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>2. Sample inefficiency</h3>
 
           <p>
-            AlphaGo needed roughly 30 million games of self-play before it surpassed world-champion human players. A child can learn the rules of Go in an afternoon and be playing reasonably within a few days. The human brain runs on about 20 watts. A data center runs on megawatts.
+            AlphaGo’s policy network was bootstrapped on some 30 million board positions drawn from human games, and AlphaGo Zero played millions of games against itself over three days on a bank of TPUs before it played at that level. A child can learn the rules of Go in an afternoon and be playing reasonably within a few days, on a brain that runs on roughly twenty watts.
           </p>
 
           <p>
@@ -639,6 +639,26 @@ matches chip solution: True`}
           <p>
             Traditional RL got us here. Getting further will require something different.
           </p>
+
+          {/* ── Sources ── */}
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The work this argues with</h2>
+
+          <p>
+            Everything above is an argument about other people’s results, so here is what it is arguing with. The disagreement is with the framing, not the science — each of these is worth reading on its own terms.
+          </p>
+
+          {/* A bibliography, so it sets like one: hanging indent, no markers. */}
+          <ul className="list-none p-0 m-0 space-y-3 text-[16px] lg:text-[17px] leading-[1.7]" style={{ paddingLeft: '1.6em', textIndent: '-1.6em' }}>
+            <li>Sutton and Barto, <em>Reinforcement Learning: An Introduction</em> — the MDP formalism as the field states it.</li>
+            <li>Mnih et al., “Human-level control through deep reinforcement learning,” <em>Nature</em>, 2015 — Atari from pixels, and the sample counts that come with it.</li>
+            <li>Silver et al., “Mastering the game of Go with deep neural networks and tree search,” <em>Nature</em>, 2016, and “Mastering the game of Go without human knowledge,” <em>Nature</em>, 2017 — the two training regimes I describe above.</li>
+            <li>Clark and Amodei, “Faulty reward functions in the wild,” OpenAI, 2016 — the boat that spins in circles.</li>
+            <li>Amodei et al., “Concrete problems in AI safety,” 2016 — reward hacking stated as a research agenda rather than an anecdote.</li>
+            <li>Pearl and Mackenzie, <em>The Book of Why</em> — the three-level hierarchy I lean on in §4.</li>
+            <li>Hafner et al., “Dream to control: learning behaviors by latent imagination,” 2020 — the world-model line I think is the promising one.</li>
+            <li>Finn et al., “Model-agnostic meta-learning for fast adaptation of deep networks,” 2017.</li>
+            <li>Ouyang et al., “Training language models to follow instructions with human feedback,” 2022 — RL on top of a learned substrate instead of underneath one.</li>
+          </ul>
 
         </div>
       )
