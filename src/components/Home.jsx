@@ -1064,6 +1064,7 @@ export default function Home() {
 
                       {item.figure && (
                         <figure className="m-0 mt-10">
+                          <a href={item.figure} target="_blank" rel="noopener noreferrer" className="block" aria-label={`Open figure ${index + 1} at full size`}>
                           <img
                             src={item.figure}
                             alt={item.figureCaption ? `Figure ${index + 1}. ${item.figureCaption}` : `Figure ${index + 1} from ${item.title}`}
@@ -1072,8 +1073,9 @@ export default function Home() {
                             loading="lazy"
                             decoding="async"
                             className="figure-plate w-full h-auto block"
-                            style={{ border: '1px solid var(--hairline)', background: '#FFFFFF' }}
+                            style={{ background: '#FFFFFF' }}
                           />
+                          </a>
                           <figcaption className="mt-4 text-[14px] leading-[1.7] max-w-[480px]" style={{ color: 'var(--muted)' }}>
                             <span style={{ fontFamily: SERIF, fontSize: 12.5, letterSpacing: '0.02em', color: VERMILLION, marginRight: 10 }}>
                               {`Fig. ${index + 1}`}

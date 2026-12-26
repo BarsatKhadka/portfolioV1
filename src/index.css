@@ -61,81 +61,68 @@
     background-position: 0 0;
   }
 
-  /* ── Night paper ──────────────────────────────────────────────────────
-     Same ink-on-paper logic, inverted: a warm near-black ground, bone-white
-     text, and the vermilion seal pushed brighter so it still reads as a seal
-     rather than a smudge. Only the tokens change; no component knows. */
 /* ── Night paper ────────────────────────────────────────────────────────
-   Driven by [data-theme] on the root, set before first paint by a snippet
-   in index.html, so the choice can be the system's or the reader's. */
+   Same ink-on-paper logic, inverted: a warm near-black ground, bone-white
+   text, the vermilion seal pushed brighter. Driven by [data-theme] on the
+   root, which index.html resolves before first paint from the reader's
+   stored choice or the system preference. */
 :root[data-theme="dark"] {
-      background-color: #121110;
-    }
+  background-color: #121110;
+}
 
 :root[data-theme="dark"] body {
-      --bg: #121110;
-      --panel: rgba(240, 234, 222, 0.035);
-      --text: #EDE7DA;
-      --muted: rgba(237, 231, 218, 0.88);
-      --faint: rgba(237, 231, 218, 0.72);
-      --border: rgba(237, 231, 218, 0.15);
-      --accent: #9DBBD8;
-      --accent-2: #E2714D;
-      --hairline: rgba(237, 231, 218, 0.11);
-      --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
-      --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
-      --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
+  --bg: #121110;
+  --panel: rgba(240, 234, 222, 0.035);
+  --text: #EDE7DA;
+  --muted: rgba(237, 231, 218, 0.88);
+  --faint: rgba(237, 231, 218, 0.72);
+  --border: rgba(237, 231, 218, 0.15);
+  --accent: #9DBBD8;
+  --accent-2: #E2714D;
+  --hairline: rgba(237, 231, 218, 0.11);
+  --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
+  --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
 
-      background-image:
-        radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
-    }
+  background-image:
+    radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px);
+}
 
-:root[data-theme="dark"] /* .hero paints an opaque ground over the body, :root[data-theme="dark"] so it carries its own grain */
-    .hero {
-      background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px) !important;
-    }
+/* .hero paints an opaque ground over the body, so it carries its own grain */
+:root[data-theme="dark"] .hero {
+  background-image: radial-gradient(rgba(240, 234, 222, 0.035) 0.5px, transparent 0.5px) !important;
+}
 
 :root[data-theme="dark"] .hero-aura {
-      background:
-        radial-gradient(52% 48% at 82% 12%, rgba(226, 113, 77, 0.10), transparent 70%),
-        radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%) !important;
-    }
+  background:
+    radial-gradient(52% 48% at 82% 12%, rgba(226, 113, 77, 0.10), transparent 70%),
+    radial-gradient(40% 40% at 8% 96%, rgba(157, 187, 216, 0.07), transparent 72%) !important;
+}
 
-:root[data-theme="dark"] /* The splash is painted for white paper: multiply would sink it into the
-       ground, :root[data-theme="dark"] so invert it and let it glow faintly instead.
+/* The splash is painted for white paper, where multiply would sink it into the
+   ground. Inverting flips the subject: the seated figure is a near-black
+   silhouette on paper and comes back a pale ghost, while the orb — pale on
+   paper, ringed with deep blue — is what lights up. Night keeps the orb. */
+:root[data-theme="dark"] .hero-splash img {
+  filter: invert(0.92) hue-rotate(190deg) saturate(0.62) contrast(1.42) brightness(1.08) !important;
+  mix-blend-mode: screen !important;
+}
 
-       But inverting flips the subject: the seated figure is a near-black
-       silhouette on paper, :root[data-theme="dark"] so it comes back as a pale grey ghost, :root[data-theme="dark"] while the
-       orb — pale on paper, :root[data-theme="dark"] ringed with deep blue wash — is what actually
-       lights up. Dark mode keeps the orb and lets the figure go. */
-    .hero-splash img {
-      filter: invert(0.92) hue-rotate(190deg) saturate(0.62) contrast(1.42) brightness(1.08) !important;
-      mix-blend-mode: screen !important;
-    }
+/* Mask recentred on the orb (0.62, 0.36 of the artwork) and tightened, so it
+   reaches zero by the figure's shoulder and above the desk line. */
+:root[data-theme="dark"] .hero-splash img:first-of-type {
+  opacity: 0.82 !important;
+  mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
+}
 
-:root[data-theme="dark"] /* Mask recentred on the orb (0.62, :root[data-theme="dark"] 0.36 of the artwork) and tightened, :root[data-theme="dark"] so
-       it is already at zero by the figure's shoulder (x ≈ 0.40), :root[data-theme="dark"] nowhere near
-       its head (x ≈ 0.26), :root[data-theme="dark"] and above the desk line (y ≈ 0.65). */
-    .hero-splash img:first-of-type {
-      /* One subject instead of a full-width wash, so it can afford to be
-         brighter than the paper version without flooding the page */
-      opacity: 0.82 !important;
-      mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
-      -webkit-mask-image: radial-gradient(ellipse 28% 42% at 62% 36%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 26%, rgba(0,0,0,0.62) 46%, rgba(0,0,0,0.28) 62%, rgba(0,0,0,0.08) 78%, rgba(0,0,0,0.015) 90%, transparent 100%) !important;
-    }
-
-:root[data-theme="dark"] /* Only the orb is left, :root[data-theme="dark"] so the art is no longer a full-bleed wash and the
-       frame must follow it: slide the plate ~6.5vw left of its light-mode
-       position so the orb lands in the empty middle of the hero, :root[data-theme="dark"] clear of the
-       name on one side and the news column on the other, :root[data-theme="dark"] instead of hugging
-       the right rail (desktop) or falling off the edge (phone). */
-    .hero-splash {
-      left: 50% !important;
-      top: -1vh !important;
-      /* A single orb cannot bleed off the edge the way a wash could — on a
-         phone it has to fit, rim and all */
-      width: clamp(420px, 120vw, 760px) !important;
-    }
+/* With only the orb left, the art is an object rather than a wash, so the
+   frame follows it into the hero's empty middle. */
+:root[data-theme="dark"] .hero-splash {
+  left: 50% !important;
+  top: -1vh !important;
+  width: clamp(420px, 120vw, 760px) !important;
+}
 
 @media (min-width: 640px) {
   :root[data-theme="dark"] .hero-splash {
@@ -153,25 +140,26 @@
   }
 }
 
-:root[data-theme="dark"] /* The second pass exists only to warm the left side under the name — i.e.
-       exactly the figure. In dark mode that is the smear, :root[data-theme="dark"] so it is dropped. */
-    .hero-splash img + img {
-      display: none !important;
-    }
+/* The second pass warms the left side under the name — exactly the figure */
+:root[data-theme="dark"] .hero-splash img + img {
+  display: none !important;
+}
 
 :root[data-theme="dark"] .sidebar {
-      --sidebar-bg: color-mix(in srgb, #F0EADE 3.5%, var(--bg));
-    }
+  --sidebar-bg: color-mix(in srgb, #F0EADE 3.5%, var(--bg));
+}
 
+/* The USM dome is black line art on transparency; flip it for night paper */
 :root[data-theme="dark"] .usm-seal {
-      filter: invert(1) brightness(1.05);
-    }
+  filter: invert(1) brightness(1.05);
+}
 
-:root[data-theme="dark"] /* Figures stay on their white plates — a diagram drawn in black ink needs
-       its own paper, :root[data-theme="dark"] whatever the page is doing. */
-    .figure-plate {
-      border-color: rgba(237, 231, 218, 0.18) !important;
-    }
+
+/* A diagram drawn in black ink keeps its own paper, but a full-white plate
+   glares on a dark page — dim it to the brightness of lit paper. */
+:root[data-theme="dark"] .figure-plate {
+  filter: brightness(0.88) contrast(1.04);
+}
 
 
   h1, h2, h3, h4, h5, h6 {
