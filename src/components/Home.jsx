@@ -231,22 +231,16 @@ const STATUS_META = {
   'under review': { label: 'Under review', seal: false, fg: 'var(--faint)', bg: 'transparent', bd: 'var(--hairline)' },
 };
 
-function Folio({ numeral }) {
-  return (
-    <div className="hidden lg:block absolute -left-14 w-10 top-[7px] select-none text-right">
-      <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: '15px', color: 'var(--muted)', lineHeight: 1 }}>
-        {numeral}
-      </div>
-    </div>
-  );
-}
-
 function Head({ children, kicker }) {
   return (
     <div className="mb-1">
       {kicker && (
-        <p className="mb-2.5 flex items-center gap-2.5 text-[11px] tracking-[0.06em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
-          <span aria-hidden="true" style={{ width: 22, height: 1, background: VERMILLION, display: 'inline-block' }} />
+        <p className="relative mb-2.5 text-[11px] leading-5 tracking-[0.06em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
+          <span
+            aria-hidden="true"
+            className="hidden lg:block absolute -left-14 w-10 top-[9px]"
+            style={{ height: 1, background: VERMILLION }}
+          />
           {kicker}
         </p>
       )}
@@ -272,6 +266,64 @@ function Rule() {
       <span style={{ width: 4, height: 4, background: VERMILLION, borderRadius: '50%' }} />
       <span className="h-px flex-1" style={{ background: 'var(--border)' }} />
     </div>
+  );
+}
+
+// An index row: title, a dotted leader out to the year, then a line of detail.
+// Writing and Technical Reports are the same object with different sources.
+function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }) {
+  const Inner = (
+    <>
+      <div className="flex flex-col sm:flex-row sm:items-baseline gap-2">
+        <h3
+          className="min-w-0"
+          style={{ fontSize: 16, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.3, color: 'var(--accent)' }}
+        >
+          <span className="link-slide">{title}</span>
+        </h3>
+        <span
+          aria-hidden="true"
+          className="flex-1 mx-1 mb-1 hidden md:block"
+          style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
+        />
+        <span className="nums shrink-0 text-[12.5px] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
+          {year}
+        </span>
+      </div>
+      {children && (
+        <p className="m-0 mt-1 text-[12.5px] leading-[1.5] max-w-[62ch]" style={{ color: 'var(--muted)' }}>
+          {children}
+        </p>
+      )}
+      {image && (
+        <img
+          src={image}
+          alt={imageAlt || ''}
+          loading="lazy"
+          decoding="async"
+          className="mt-3.5 w-full rounded-sm"
+          style={{ border: '1px solid var(--border)' }}
+        />
+      )}
+    </>
+  );
+
+  return (
+    <li className="relative">
+      {marker && (
+        <span
+          className="absolute -left-14 w-10 text-right top-[3px] hidden lg:block select-none"
+          style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: 'var(--faint)' }}
+        >
+          {marker}
+        </span>
+      )}
+      {to ? (
+        <Link to={to} className="group block">{Inner}</Link>
+      ) : (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="group block">{Inner}</a>
+      )}
+    </li>
   );
 }
 
@@ -887,7 +939,6 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.about = el)}
             className="relative pt-8 lg:pt-14 mb-16 lg:mb-24"
           >
-            <Folio numeral="i" />
             <Head>Currently</Head>
             <Rule />
 
@@ -957,11 +1008,10 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.research = el)}
             className="relative mb-16 lg:mb-24"
           >
-            <Folio numeral="ii" />
             <Head kicker="Papers & preprints">Research</Head>
             <Rule />
 
-            <ol className="list-none p-0 m-0 mt-1">
+            <ol className="list-none p-0 m-0">
               {research.map((item, index) => {
                 const st = STATUS_META[item.status];
                 return (
@@ -994,7 +1044,7 @@ export default function Home() {
 
                       {/* authors */}
                       {item.authors && (
-                        <p className="text-[14px] leading-[1.5] mt-2" style={{ color: 'var(--muted)' }}>
+                        <p className="max-w-[62ch] text-[14px] leading-5 mt-2" style={{ color: 'var(--muted)' }}>
                           {item.authors.split('Barsat Khadka').map((part, i) => (
                             <React.Fragment key={i}>
                               {i > 0 && (
@@ -1010,7 +1060,7 @@ export default function Home() {
 
                       {/* venue + links */}
                       {(item.venue || (item.links && item.links.length)) && (
-                        <div className="nums mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px]" style={{ color: 'var(--muted)' }}>
+                        <div className="nums max-w-[62ch] mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px]" style={{ color: 'var(--muted)' }}>
                           {item.venue && (
                             <span className="tracking-tight" style={{ color: 'var(--muted)' }}>{item.venue}</span>
                           )}
@@ -1074,7 +1124,6 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.projects = el)}
             className="relative mb-16 lg:mb-24"
           >
-            <Folio numeral="iii" />
             <Head kicker="Built & building">Projects</Head>
             <Rule />
 
@@ -1108,7 +1157,7 @@ export default function Home() {
                 <li key={index} className="relative">
                   {/* Floating year marginalia */}
                   <span
-                    className="hidden lg:block absolute -left-24 top-[10px] text-right pr-3 tracking-[0.04em] text-[11px]"
+                    className="nums hidden lg:block absolute -left-14 w-10 top-[9px] text-right text-[11px]"
                     style={{ color: 'var(--muted)' }}
                   >
                     {project.year ? `${project.year} —` : project.status}
@@ -1176,7 +1225,7 @@ export default function Home() {
               {activeProjectType === 'previous' && previousProjects.map((project, index) => (
                 <li key={index} className="relative">
                   <span
-                    className="hidden lg:block absolute -left-24 top-[10px] text-right pr-3 tracking-[0.04em] text-[11px]"
+                    className="nums hidden lg:block absolute -left-14 w-10 top-[9px] text-right text-[11px]"
                     style={{ color: 'var(--muted)' }}
                   >
                     {project.year || project.status}
@@ -1207,7 +1256,6 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.publications = el)}
             className="relative mb-16 lg:mb-24"
           >
-            <Folio numeral="iv" />
             <Head kicker="From the notebook">Writing</Head>
             <Rule />
 
@@ -1215,81 +1263,31 @@ export default function Home() {
               Essays and technical notes — thinking out loud, in public.
             </p>
 
-            <ol className="list-none p-0 m-0 space-y-3.5">
+            <ol className="list-none p-0 m-0 space-y-4">
               {publications.map((pub, index) => (
-                <li key={index} className="relative">
-                  <span
-                    className="absolute -left-7 lg:-left-9 top-[2px] hidden sm:block"
-                    style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 13, color: 'var(--muted)' }}
-                  >
-                    §{index + 1}
-                  </span>
-                  <Link to={`/blogs/${pub.slug}`} className="group block">
-                    <div className="flex flex-col sm:flex-row sm:items-baseline gap-2">
-                      <h3
-                        className="min-w-0 tracking-tight"
-                        style={{ fontSize: 16, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.3, color: 'var(--accent)' }}
-                      >
-                        <span className="link-slide">{pub.title}</span>
-                      </h3>
-                      <span
-                        aria-hidden="true"
-                        className="flex-1 mx-1 mb-1 hidden md:block"
-                        style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
-                      />
-                      <span className="shrink-0 text-[12.5px] tracking-[0.03em] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
-                        {pub.year}
-                      </span>
-                    </div>
-                    <p className="text-[12.5px] leading-[1.5] mt-0.5 max-w-[62ch]" style={{ color: 'var(--muted)' }}>
-                      {pub.description}
-                      <span className="mx-1.5 opacity-50">·</span>
-                      <span className="tracking-[0.03em] text-[11px]">{pub.type}</span>
-                    </p>
-                  </Link>
-                </li>
+                <IndexEntry key={pub.slug} to={`/blogs/${pub.slug}`} title={pub.title} year={pub.year} marker={`§${index + 1}`}>
+                  {pub.description}
+                  <span className="mx-1.5 opacity-50">·</span>
+                  <span>{pub.type}</span>
+                </IndexEntry>
               ))}
             </ol>
 
             <p className="mt-10 mb-4 text-[11px] tracking-[0.06em]" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
               Technical Reports
             </p>
-            <ol className="list-none p-0 m-0 space-y-3.5">
-              {technicalReports.map((report, index) => (
-                <li key={index} className="relative">
-                  <a href={report.href} target="_blank" rel="noopener noreferrer" className="group block">
-                    <div className="flex flex-col sm:flex-row sm:items-baseline gap-2">
-                      <h3
-                        className="tracking-tight"
-                        style={{ fontSize: 16, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.3, color: 'var(--accent)' }}
-                      >
-                        <span className="link-slide">{report.title}</span>
-                      </h3>
-                      <span
-                        aria-hidden="true"
-                        className="flex-1 mx-1 mb-1 hidden md:block"
-                        style={{ borderBottom: '1px dotted var(--border)', minWidth: 16 }}
-                      />
-                      <span className="shrink-0 text-[12.5px] tracking-[0.03em] whitespace-nowrap" style={{ color: 'var(--muted)' }}>
-                        {report.year}
-                      </span>
-                    </div>
-                    {report.venue && (
-                      <p className="mb-0 mt-1.5 text-[12.5px] leading-[1.5]" style={{ color: 'var(--muted)' }}>
-                        {report.venue}
-                      </p>
-                    )}
-                    {report.image && (
-                      <img
-                        src={report.image}
-                        alt=""
-                        loading="lazy"
-                        className="mt-3 w-full rounded-md"
-                        style={{ border: '1px solid var(--border)' }}
-                      />
-                    )}
-                  </a>
-                </li>
+            <ol className="list-none p-0 m-0 space-y-4">
+              {technicalReports.map((report) => (
+                <IndexEntry
+                  key={report.title}
+                  href={report.href}
+                  title={report.title}
+                  year={report.year}
+                  image={report.image}
+                  imageAlt={report.image ? `Architecture figure from ${report.title}` : ''}
+                >
+                  {report.venue}
+                </IndexEntry>
               ))}
             </ol>
           </section>
@@ -1301,7 +1299,6 @@ export default function Home() {
             ref={(el) => (sectionsRef.current.philosophy = el)}
             className="relative mb-16 lg:mb-24"
           >
-            <Folio numeral="v" />
             <Head kicker="The other half of the day">Philosophy</Head>
             <Rule />
 
