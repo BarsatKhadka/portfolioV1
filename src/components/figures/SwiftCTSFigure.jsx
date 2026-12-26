@@ -38,10 +38,9 @@ export default function SwiftCTSFigure({ title = 'The SwiftCTS pipeline' }) {
       className="hidden sm:block"
       viewBox="0 0 672 174"
       width="100%"
-      height="auto"
       role="img"
       aria-label={title}
-      style={{ overflow: 'visible' }}
+      style={{ display: 'block', height: 'auto', overflow: 'visible' }}
     >
       <g
         fill="var(--text)"

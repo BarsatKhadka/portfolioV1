@@ -13,6 +13,7 @@ import figMechRL from './fig-mechrl.webp';
 import figSwiftCTS from './fig-swiftcts.webp';
 import SwiftCTSFigure from './figures/SwiftCTSFigure';
 import MechRLFigure from './figures/MechRLFigure';
+import PolyrhythmFigure from './figures/PolyrhythmFigure';
 
 // --- Data ---
 
@@ -140,7 +141,8 @@ const technicalReports = [
     href: '/POLYRHYTHM-paper.pdf',
     venue: 'Jane Street “Can you design a chip?” challenge · Tiny Tapeout IHP 130 nm CMOS5L',
     year: 'Dec 2026',
-    image: '/polyrhythm_architecture.webp'
+    drawn: PolyrhythmFigure,
+    imageHref: '/polyrhythm_architecture.webp'
   },
   {
     title: 'CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator',
@@ -299,7 +301,7 @@ function Head({ children, kicker }) {
 
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
-function IndexEntry({ to, href, title, year, children, image, imageAlt }) {
+function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: Drawn, imageHref }) {
   const Inner = (
     <>
       <h3
@@ -320,7 +322,19 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt }) {
           {children}
         </p>
       )}
-      {image && (
+      {Drawn && (
+        <figure className="m-0 mt-8 max-w-[672px]">
+          <Drawn title={title} />
+          {imageHref && (
+            <figcaption className="m-0 mt-6 text-[14px]" style={{ color: 'var(--faint)' }}>
+              <a href={imageHref} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                Figure from the report
+              </a>
+            </figcaption>
+          )}
+        </figure>
+      )}
+      {!Drawn && image && (
         <img
           src={image}
           alt={imageAlt || ''}
@@ -755,7 +769,7 @@ export default function Home() {
                   alt="Barsat Khadka"
                   width="120"
                   height="160"
-                  fetchPriority="high"
+                  {...{ fetchpriority: 'high' }}
                   decoding="async"
                   className="shrink-0 object-cover"
                   style={{
@@ -1238,8 +1252,8 @@ export default function Home() {
                   href={report.href}
                   title={report.title}
                   year={report.year}
-                  image={report.image}
-                  imageAlt={report.image ? `Architecture figure from ${report.title}` : ''}
+                  drawn={report.drawn}
+                  imageHref={report.imageHref}
                 >
                   {report.venue}
                 </IndexEntry>
