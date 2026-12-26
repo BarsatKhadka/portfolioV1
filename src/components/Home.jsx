@@ -339,8 +339,8 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt }) {
           height="897"
           loading="lazy"
           decoding="async"
-          className="mt-6 w-full rounded-sm"
-          style={{ border: '1px solid var(--border)' }}
+          className="figure-plate mt-6 w-full sm:w-[480px] h-auto block"
+          style={{ background: 'var(--plate-ground)', boxShadow: 'var(--plate-shadow-md)' }}
         />
       )}
     </>
