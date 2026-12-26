@@ -23,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Throwaway Playwright/measurement scripts run from the repo root
+/_*.mjs
