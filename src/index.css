@@ -687,20 +687,21 @@ button:focus-visible {
    underline waits for the pointer. Three-line underlined blocks are the
    loudest "web page" signal a reading column can carry. */
 /* The news items used to be the one coloured thing on the page, and colour was
-   their whole affordance. Now that they are ink, the underline has to be there
-   at rest or they read as plain prose. */
+   their whole affordance. Now that they are ink, the underline carries it —
+   under the subject of the sentence only, which is short enough to take a
+   frank one. */
 .news-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in srgb, currentColor 26%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
   text-decoration-skip-ink: auto;
-  text-underline-offset: 0.3em;
+  text-underline-offset: 0.28em;
   transition: text-decoration-color 180ms ease;
 }
 
 .news-link:hover,
 .news-link:focus-visible {
-  text-decoration-color: color-mix(in srgb, currentColor 62%, transparent);
+  text-decoration-color: currentColor;
 }
 
 /* An entry title is a heading that happens to link: it carries no underline

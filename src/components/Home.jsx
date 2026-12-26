@@ -168,41 +168,49 @@ const news = [
   {
     date: 'Dec 24',
     text: 'POLYRHYTHM released — a timing-certified programmable I/O architecture, built for the Jane Street chip challenge.',
+    link: 'POLYRHYTHM',
     href: '/POLYRHYTHM-paper.pdf'
   },
   {
     date: 'Sep 29',
     text: 'MechRL accepted to the Interp4Discovery workshop at NeurIPS 2026.',
+    link: 'MechRL',
     href: 'https://arxiv.org/abs/2605.26343'
   },
   {
     date: 'Sep 28',
     text: 'CHIA-OpenROAD accepted to the A3 Workshop at MICRO (short paper).',
+    link: 'CHIA-OpenROAD',
     href: 'https://openreview.net/forum?id=iFzJJksIU2'
   },
   {
     date: 'Aug 2',
     text: 'Completed Machine Learning Foundations, Break Through Tech.',
+    link: 'Machine Learning Foundations',
     href: '/Barsat-Khadka-eCornell-ML-Foundations.pdf'
   },
   {
     date: 'Jun 30',
     text: 'Updated MechRL — full version now on arXiv.',
+    link: 'MechRL',
     href: 'https://arxiv.org/abs/2605.26343'
   },
   {
     date: 'Jun 23–26',
     text: 'SDSC CIML Summer Institute, UC San Diego.',
+    link: 'SDSC CIML Summer Institute',
     href: '/Barsat-Khadka-COA.pdf'
   },
   {
     date: 'May–Jul',
     text: 'Enrolled in the UR2PhD program (CRA).',
+    link: 'UR2PhD program',
     href: 'https://cra.org/ur2phd/'
   },
   {
     date: 'Apr',
     text: 'Joined Open Source Club, USM as Secretary.',
+    link: 'Open Source Club, USM',
     href: 'https://www.instagram.com/oscusm/'
   }
 ];
@@ -383,6 +391,34 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
         </figure>
       )}
     </li>
+  );
+}
+
+// A news item is a sentence, and the thing it is about is the link — so only
+// that phrase is underlined, not the whole three-line block. Underlining the
+// paragraph turned the column into a field of rules; underlining the subject
+// reads like a line of editorial copy and still says plainly where it goes.
+function NewsText({ item }) {
+  if (!item.href) return item.text;
+
+  const at = item.link ? item.text.indexOf(item.link) : -1;
+  if (at === -1) {
+    // No named subject (or it drifted out of the sentence): link the lot.
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-link" style={{ color: 'var(--accent)' }}>
+        {item.text}
+      </a>
+    );
+  }
+
+  return (
+    <>
+      {item.text.slice(0, at)}
+      <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-link" style={{ color: 'var(--accent)' }}>
+        {item.link}
+      </a>
+      {item.text.slice(at + item.link.length)}
+    </>
   );
 }
 
@@ -726,13 +762,7 @@ export default function Home() {
                     {item.date}
                   </span>
                   <span className="block text-[14.5px] leading-[1.62]" style={{ color: 'var(--text)', fontFamily: UI, fontVariantNumeric: 'lining-nums' }}>
-                    {item.href ? (
-                      <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-link" style={{ color: 'var(--accent)' }}>
-                        {item.text}
-                      </a>
-                    ) : (
-                      item.text
-                    )}
+                    <NewsText item={item} />
                   </span>
                 </li>
               ))}
