@@ -317,11 +317,11 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt }) {
         className="m-0"
         style={{ fontSize: 20, fontWeight: 500, letterSpacing: '-0.015em', lineHeight: 1.4, color: 'var(--accent)' }}
       >
-        <span className="link-slide">{title}</span>
+        <span className="entry-title">{title}</span>
       </h3>
       <span
-        className="nums hidden lg:block absolute -left-20 w-14 text-right text-[14px]"
-        style={{ top: 0, lineHeight: '28px', color: 'var(--text)' }}
+        className="nums hidden lg:block absolute -left-20 w-[68px] text-right text-[12.5px] whitespace-nowrap"
+        style={{ top: 0, lineHeight: '28px', letterSpacing: '0.01em', color: 'var(--text)' }}
       >
         {year}
       </span>
@@ -1113,7 +1113,7 @@ export default function Home() {
                 <li key={index} className="relative">
                   {/* Floating year marginalia */}
                   <span
-                    className="nums hidden lg:block absolute -left-20 w-14 top-[10px] text-right text-[12px]"
+                    className="nums hidden lg:block absolute -left-20 w-[68px] top-[9px] text-right text-[12.5px] whitespace-nowrap"
                     style={{ color: 'var(--muted)' }}
                   >
                     {project.year ? `${project.year}–` : project.status}
@@ -1122,7 +1122,7 @@ export default function Home() {
                   <div className="flex items-baseline gap-3 mb-4">
                     <h3 style={{ fontSize: 26, fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.3 }}>
                       {project.link ? (
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
+                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="entry-title" style={{ color: 'var(--text)' }}>
                           {project.title}
                         </a>
                       ) : (
@@ -1181,7 +1181,7 @@ export default function Home() {
               {activeProjectType === 'previous' && previousProjects.map((project, index) => (
                 <li key={index} className="relative">
                   <span
-                    className="nums hidden lg:block absolute -left-20 w-14 top-[10px] text-right text-[12px]"
+                    className="nums hidden lg:block absolute -left-20 w-[68px] top-[9px] text-right text-[12.5px] whitespace-nowrap"
                     style={{ color: 'var(--muted)' }}
                   >
                     {project.year || project.status}
@@ -1189,7 +1189,7 @@ export default function Home() {
 
                   <h3 className="mb-4" style={{ fontSize: 24, fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.3 }}>
                     {project.github ? (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="entry-title" style={{ color: 'var(--text)' }}>
                         {project.title}
                       </a>
                     ) : project.title}

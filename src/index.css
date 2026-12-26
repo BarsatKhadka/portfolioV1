@@ -633,3 +633,20 @@ button:focus-visible {
 .news-link:focus-visible {
   text-decoration-color: color-mix(in srgb, currentColor 48%, transparent);
 }
+
+/* An entry title is a heading that happens to link: it carries no underline
+   at rest, and answers the pointer like one. */
+.entry-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 180ms ease, color 180ms ease;
+}
+
+.entry-title:hover,
+.entry-title:focus-visible {
+  text-decoration-color: color-mix(in srgb, currentColor 34%, transparent);
+  color: var(--accent);
+}
