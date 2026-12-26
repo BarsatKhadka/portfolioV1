@@ -284,29 +284,9 @@
   margin: 0;
 }
 
-.news-entry::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--faint);
-}
-
-.news-entry:first-child::before {
-  background: var(--accent-2);
-}
-
 /* The news list is a bounded box — rules top and bottom so a half-shown
    entry at the edge reads as "there is more below", not as a cut-off page. */
-.news-list {
-  /* The list is bounded by a fade at its foot — a half-dissolved line says
-     "there is more" without drawing a box around it. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent 100%);
-}
+
 
 .hero-nav-link {
   border-bottom: 1px solid transparent;
@@ -439,8 +419,7 @@ button:focus-visible {
   .sidebar {
     position: relative;
     width: 100%;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+    border: none;
   }
 
   .main-content {
@@ -589,12 +568,6 @@ button:focus-visible {
   .hero {
     min-height: 0 !important;
     page-break-after: avoid;
-  }
-
-  /* The news list scrolls on screen; on paper it prints in full */
-  .news-list {
-    max-height: none !important;
-    overflow: visible !important;
   }
 
   main,

@@ -264,7 +264,7 @@ function ThemeToggle({ className = '' }) {
       type="button"
       onClick={flip}
       aria-pressed={dark}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-label={dark ? 'Dark theme. Switch to light.' : 'Light theme. Switch to dark.'}
       className={`inline-flex items-center gap-2 text-[12px] ${className}`}
       style={{ fontFamily: UI, color: 'var(--muted)' }}
     >
@@ -310,7 +310,7 @@ function Head({ children, kicker }) {
 
 // An index row: title, a line of detail, and the year hanging in the margin.
 // Writing and Technical Reports are the same object with different sources.
-function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }) {
+function IndexEntry({ to, href, title, year, children, image, imageAlt }) {
   const Inner = (
     <>
       <h3
@@ -348,14 +348,6 @@ function IndexEntry({ to, href, title, year, children, marker, image, imageAlt }
 
   return (
     <li className="relative">
-      {marker && (
-        <span
-          className="absolute -left-20 w-14 text-right hidden lg:block select-none"
-          style={{ top: 0, lineHeight: '28px', fontFamily: SERIF, fontSize: 14, color: 'var(--text)' }}
-        >
-          {marker}
-        </span>
-      )}
       {to ? (
         <Link to={to} className="group block">{Inner}</Link>
       ) : (
@@ -653,8 +645,8 @@ export default function Home() {
             </h1>
 
             <p
-              className="hero-fade mt-7 lg:mt-9 text-[17px] lg:text-[20px] leading-[1.6]"
-              style={{ animationDelay: '0.78s', fontFamily: SERIF, color: 'var(--text)', maxWidth: '46ch' }}
+              className="hero-fade mt-7 lg:mt-9 text-[20px] lg:text-[29px] leading-[1.38]"
+              style={{ animationDelay: '0.78s', fontFamily: SERIF, color: 'var(--text)', maxWidth: 448 }}
             >
               I like and enjoy research. I also love to read philosophy.
             </p>
@@ -693,15 +685,17 @@ export default function Home() {
             <ol
               aria-label="Latest news"
               tabIndex={0}
-              className="news-list list-none p-0 m-0 space-y-6 max-h-[300px] lg:max-h-[332px] overflow-y-auto py-5 pr-3 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--accent)]"
-              style={{ scrollbarWidth: 'thin', scrollbarColor: 'var(--faint) transparent' }}
+              className="news-list list-none p-0 m-0 space-y-6"
             >
-              {news.map((item, i) => (
-                <li key={i} className="news-entry relative flex flex-col pl-4">
-                  <span className="text-[11.5px] mb-1" style={{ color: 'var(--faint)', fontFamily: UI }}>
+              {news.slice(0, 4).map((item, i) => (
+                <li key={i} className="news-entry relative sm:flex sm:items-baseline sm:gap-5">
+                  <span
+                    className="nums block sm:w-[68px] sm:shrink-0 sm:text-right mb-1 sm:mb-0 text-[12px]"
+                    style={{ color: i === 0 ? VERMILLION : 'var(--faint)', fontFamily: UI }}
+                  >
                     {item.date}
                   </span>
-                  <span className="text-[15px] leading-[1.55]" style={{ color: 'var(--text)', fontFamily: UI }}>
+                  <span className="block text-[14.5px] leading-[1.62]" style={{ color: 'var(--text)', fontFamily: UI }}>
                     {item.href ? (
                       <a href={item.href} target="_blank" rel="noopener noreferrer" className="news-link" style={{ color: 'var(--accent)' }}>
                         {item.text}
@@ -805,7 +799,7 @@ export default function Home() {
                     <span className="block mt-1" style={{ color: 'var(--faint)' }}>
                       {contacts.map((c, i) => (
                         <React.Fragment key={c.label}>
-                          {i > 0 && <span className="mx-[5px] opacity-60">·</span>}
+                          {i > 0 && <span className="mx-[5px]" style={{ color: 'var(--faint)' }}>·</span>}
                           <a href={c.href} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--text)' }}>
                             {c.label}
                           </a>
@@ -878,7 +872,7 @@ export default function Home() {
             id="about"
             data-reveal
             ref={(el) => (sectionsRef.current.about = el)}
-            className="relative pt-14 lg:pt-20 mb-24 lg:mb-40"
+            className="relative pt-14 lg:pt-20 mb-[120px] lg:mb-40"
           >
             <Head>Currently</Head>
 
@@ -1225,10 +1219,10 @@ export default function Home() {
             </p>
 
             <ol className="list-none p-0 m-0 space-y-10">
-              {publications.map((pub, index) => (
-                <IndexEntry key={pub.slug} to={`/blogs/${pub.slug}`} title={pub.title} year={pub.year} marker={`§${index + 1}`}>
+              {publications.map((pub) => (
+                <IndexEntry key={pub.slug} to={`/blogs/${pub.slug}`} title={pub.title} year={pub.year}>
                   {pub.description}
-                  <span className="mx-1.5 opacity-50">·</span>
+                  <span className="mx-1.5" style={{ color: 'var(--faint)' }}>·</span>
                   <span>{pub.type}</span>
                 </IndexEntry>
               ))}
@@ -1283,7 +1277,7 @@ export default function Home() {
           {/* Footer */}
 
             {/* Away from the desk — closing the page, not hanging beside it */}
-            <div className="mb-24 pt-20">
+            <div className="mb-24 pt-10">
               <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
                 Away from the desk
               </p>
@@ -1321,7 +1315,7 @@ export default function Home() {
             </div>
 
           <footer data-reveal className="relative pb-24 lg:pb-32">
-            <div className="max-w-[560px] pt-20">
+            <div className="max-w-[560px] pt-14">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka
                 <span style={{ fontFamily: DEVANAGARI, color: VERMILLION, marginLeft: 10, fontSize: 19 }} lang="ne">बर्सत खड्का</span>
