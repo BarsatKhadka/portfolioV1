@@ -366,13 +366,18 @@ function IndexEntry({ to, href, title, year, children, image, imageAlt, drawn: D
             </a>
           )}
           {Drawn && <Drawn title={title} />}
-          {imageHref && (
-            <figcaption className="m-0 mt-6 text-[14px]" style={{ color: 'var(--faint)' }}>
-              <a href={imageHref} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
-                Figure from the report
-              </a>
-            </figcaption>
-          )}
+          <figcaption className="m-0 mt-6 text-[14px] leading-[1.7] max-w-[560px]" style={{ color: 'var(--text)' }}>
+            <span className="label" style={{ fontFamily: SERIF, fontSize: 13, color: 'var(--faint)', marginRight: 10 }}>Fig. 3</span>
+            Four hardware contexts share one issue stage and one time reference.
+            {imageHref && (
+              <>
+                {' '}
+                <a href={imageHref} target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                  Figure from the report
+                </a>
+              </>
+            )}
+          </figcaption>
         </figure>
       )}
     </li>
@@ -736,7 +741,7 @@ export default function Home() {
                 type="button"
                 onClick={() => setShowAllNews((v) => !v)}
                 aria-expanded={showAllNews}
-                className="link-slide mt-6 text-[13px]"
+                className="link-slide mt-6 text-[13px] sm:ml-[88px]"
                 style={{ fontFamily: UI, color: 'var(--muted)' }}
               >
                 {showAllNews ? 'Fewer' : `Earlier (${news.length - 4})`}
@@ -1349,12 +1354,10 @@ export default function Home() {
                       alt={plate.caption}
                       loading="lazy"
                       decoding="async"
-                      className="w-full block"
+                      className="figure-plate w-full block"
                       style={{
                         aspectRatio: '3 / 2',
                         objectFit: 'cover',
-                        filter: 'grayscale(0.1) saturate(0.92) contrast(1.01)',
-                        boxShadow: 'var(--plate-shadow-md)',
                       }}
                     />
                     <figcaption className="mt-4 text-[14px] leading-[1.7]" style={{ color: 'var(--muted)' }}>
@@ -1371,7 +1374,7 @@ export default function Home() {
 
       </div>
 
-      <footer data-reveal className="relative px-5 sm:px-8 lg:px-0 lg:ml-[496px] xl:ml-[528px] pb-24 lg:pb-32">
+      <footer data-reveal className="relative px-5 sm:px-8 lg:px-10 pb-24 lg:pb-32">
             <div className="max-w-[560px] pt-14">
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
                 Barsat Khadka

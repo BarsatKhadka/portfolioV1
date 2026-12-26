@@ -40,7 +40,7 @@ export default function SwiftCTSFigure({ title = 'The SwiftCTS pipeline' }) {
       width="100%"
       role="img"
       aria-label={title}
-      style={{ display: 'block', height: 'auto', overflow: 'visible' }}
+      style={{ height: 'auto', overflow: 'visible' }}
     >
       <g
         fill="var(--text)"

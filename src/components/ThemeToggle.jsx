@@ -1,5 +1,5 @@
 /* eslint-disable react/prop-types */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const UI = "'Archivo', ui-sans-serif, system-ui, sans-serif";
 
@@ -9,6 +9,17 @@ export default function ThemeToggle({ className = '' }) {
   const [dark, setDark] = useState(() =>
     typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark'
   );
+
+  // The theme can change from outside this component — another toggle on the
+  // page, or the snippet in index.html on a fresh load.
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setDark(root.getAttribute('data-theme') === 'dark');
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => observer.disconnect();
+  }, []);
 
   const flip = () => {
     const next = dark ? 'light' : 'dark';
