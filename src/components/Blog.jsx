@@ -621,7 +621,7 @@ matches chip solution: True`}
           </p>
 
 
-          {/* ── Conclusion ── */}
+          {/* ── Where this leaves you ── */}
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The uncomfortable conclusion</h2>
 
           <p>
@@ -660,14 +660,10 @@ matches chip solution: True`}
           </p>
 
           <p>
-            This post will guide you through the flow of simulating a gate-level netlist to generate a VCD file, and converting that VCD into the SAIF format required by power analysis tools.
+            This is the flow I use: simulate a gate-level netlist to get a VCD, then condense that VCD into the SAIF that power analysis actually wants.
           </p>
 
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The Acronyms: VCD vs. SAIF</h2>
-
-          <p>
-            Before diving into the tools, let’s clarify what we are generating.
-          </p>
 
           <ul className="list-disc pl-6 space-y-2">
             <li>
@@ -679,24 +675,24 @@ matches chip solution: True`}
           </ul>
 
           <p>
-            Our goal is to use simulation to get the detailed VCD, and then condense it into SAIF.
+            So: simulate to get the detailed VCD, then condense it to SAIF.
           </p>
 
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The Open Source Toolchain</h2>
 
           <p>
-            To achieve this flow, we need three main components:
+            Three pieces:
           </p>
 
           <ol className="list-decimal pl-6 space-y-2">
             <li>
-              <strong>The Simulator</strong>: Icarus Verilog (iverilog/vvp). The standard for open-source Verilog simulation.
+              <strong>Icarus Verilog</strong> (iverilog/vvp) does the simulation.
             </li>
             <li>
-              <strong>The Bridge</strong>: wave2saif. A crucial tool that parses VCD and calculates the SAIF probabilities.
+              <strong>wave2saif</strong> parses the VCD and computes the SAIF probabilities.
             </li>
             <li>
-              <strong>The Data</strong>: Your gate-level netlist (e.g., output from OpenROAD), standard cell Verilog models (e.g., SkyWater 130), and a testbench.
+              <strong>The design</strong>: a gate-level netlist (OpenROAD’s output, say), the standard cell Verilog models that go with it — SkyWater 130 here — and a testbench.
             </li>
           </ol>
 
@@ -922,10 +918,10 @@ print(f"SAIF file generated at: {SAIF_FILE}")
 # os.remove(VCD_FILE)`}
           </pre>
 
-          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Conclusion</h2>
+          <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>Where this leaves you</h2>
 
           <p>
-            Thanks to the maturation of open-source tools and utility players like wave2saif, gathering accurate power data for your ASIC designs is no longer blocked by expensive license fees. By combining Icarus Verilog for simulation and wave2saif for data condensation, you can generate the inputs necessary for advanced power analysis in OpenROAD.
+            Icarus Verilog and wave2saif between them produce everything OpenROAD needs for power analysis, which means the switching activity for a design can be gathered without a commercial simulator in the loop.
           </p>
         </div>
       )
