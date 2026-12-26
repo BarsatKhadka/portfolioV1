@@ -209,6 +209,13 @@ const education = {
   year: '2024 – Present · GPA 3.92'
 };
 
+const formerRoles = [
+  { role: 'AI/ML Fellow', org: 'Break Through Tech AI', detail: 'Summer 2026 · Machine Learning Foundations' },
+  { role: 'Software Engineering Intern', org: 'Sports Media (Dakdan Worldwide)' },
+  { role: 'Web / App Developer Intern', org: 'Crystal ERP' },
+  { role: 'Computer Hardware Intern', org: 'Namo Buddha Service Center' },
+];
+
 const honors = [
   { title: 'Honors Scholar' },
   { title: 'Academic Excellence Scholarship', detail: 'full tuition' },
@@ -233,7 +240,7 @@ const STATUS_META = {
 
 function Head({ children, kicker }) {
   return (
-    <div className="mb-1">
+    <div className="mb-3">
       {kicker && (
         <p className="relative mb-2.5 text-[11px] leading-5 tracking-[0.06em]" style={{ color: VERMILLION, fontFamily: SERIF }}>
           <span
@@ -722,7 +729,7 @@ export default function Home() {
               <img
                 src={myImage}
                 alt="Barsat Khadka"
-                loading="lazy"
+                fetchPriority="high"
                 decoding="async"
                 className="w-28 h-36 sm:w-32 sm:h-40 lg:w-36 lg:h-44 object-cover"
                 style={{
@@ -852,7 +859,7 @@ export default function Home() {
                         {h.title}
                         {h.detail && (
                           <span
-                            className="ml-1.5 text-[12.5px]"
+                            className="ml-1.5 text-[12.5px] whitespace-nowrap"
                             style={{ color: 'var(--faint)', fontFamily: SERIF, fontStyle: 'italic' }}
                           >
                             {h.detail}
@@ -912,6 +919,27 @@ export default function Home() {
               </ul>
             </nav>
 
+
+            {/* Formerly */}
+            <div className="mt-8 pt-7" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
+                Formerly
+              </p>
+              <ol className="list-none p-0 m-0 space-y-4">
+                {formerRoles.map((x) => (
+                  <li key={x.role}>
+                    <p className="m-0 font-medium tracking-tight leading-[1.3]" style={{ fontSize: 13.5, color: 'var(--text)' }}>
+                      {x.role}
+                    </p>
+                    <p className="m-0 mt-0.5 text-[12.5px] leading-[1.35]" style={{ color: 'var(--muted)' }}>{x.org}</p>
+                    {x.detail && (
+                      <p className="m-0 mt-0.5 text-[11px] leading-[1.4]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
             {/* Research interests */}
             <div className="pt-5" style={{ borderTop: '1px solid var(--hairline)' }}>
               <p className="text-[11px] tracking-[0.06em] mb-2" style={{ color: 'var(--muted)', fontFamily: SERIF }}>
@@ -926,7 +954,7 @@ export default function Home() {
         </aside>
 
         {/* Main Content */}
-        <main id="main-content" className="main-content flex-1 min-w-0 w-full lg:max-w-[860px] px-5 sm:px-8 lg:px-0 lg:ml-14 xl:ml-14 2xl:ml-16">
+        <main id="main-content" className="main-content flex-1 min-w-0 w-full lg:max-w-[820px] px-5 sm:px-8 lg:px-0 lg:ml-14 xl:ml-16">
 
           {/* About Section */}
           <section
@@ -1027,7 +1055,7 @@ export default function Home() {
                     <div className="max-w-[70ch]">
                       {/* title + status stamp */}
                       <div>
-                        <h3 className="paper-title leading-[1.28] max-w-[62ch]" style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.02em' }}>
+                        <h3 className="paper-title leading-[1.25] max-w-[62ch]" style={{ fontSize: 22, fontWeight: 600, letterSpacing: '-0.02em' }}>
                           {item.link ? (
                             <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)' }}>
                               {item.title}
@@ -1058,7 +1086,7 @@ export default function Home() {
                       {(item.venue || (item.links && item.links.length)) && (
                         <div className="nums max-w-[62ch] mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px]" style={{ color: 'var(--muted)' }}>
                           {item.venue && (
-                            <span className="tracking-tight" style={{ color: 'var(--muted)' }}>{item.venue}</span>
+                            <span style={{ color: 'var(--text)' }}>{item.venue}</span>
                           )}
                           {item.links && item.links.length > 0 && (
                             <>
@@ -1092,7 +1120,7 @@ export default function Home() {
                         <figure className="m-0 mt-5">
                           <img
                             src={item.figure}
-                            alt={`Figure 1 from ${item.title}`}
+                            alt={item.figureCaption ? `Figure ${index + 1}. ${item.figureCaption}` : `Figure ${index + 1} from ${item.title}`}
                             width="1600"
                             height="800"
                             loading="lazy"
@@ -1102,7 +1130,7 @@ export default function Home() {
                           />
                           <figcaption className="mt-2.5 text-[12.5px] leading-[1.6]" style={{ color: 'var(--muted)' }}>
                             <span style={{ fontFamily: SERIF, fontSize: 11.5, letterSpacing: '0.02em', color: VERMILLION, marginRight: 8 }}>
-                              Fig. 1
+                              {`Fig. ${index + 1}`}
                             </span>
                             {item.figureCaption}
                           </figcaption>
@@ -1319,6 +1347,39 @@ export default function Home() {
           </section>
 
           {/* Footer */}
+
+            {/* Away from the desk — closing the page, not hanging beside it */}
+            <div className="mb-16 lg:mb-20 pt-10" style={{ borderTop: '1px solid var(--hairline)' }}>
+              <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
+                Away from the desk
+              </p>
+              <p className="max-w-[62ch] text-[16px] leading-[1.75] mb-8" style={{ color: 'var(--text)' }}>
+                Music in the headphones, something on the stove, and long reads on the commute.
+                The rest of the day goes to sitting with the older questions.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[62ch]">
+                {[
+                  { src: plateImage, num: 'i', caption: '“do something”' },
+                  { src: plateImage2, num: 'ii', caption: 'nature, in a box of our own equations' },
+                ].map((plate) => (
+                  <figure key={plate.num} className="m-0">
+                    <img
+                      src={plate.src}
+                      alt={plate.caption}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto block"
+                      style={{ filter: 'grayscale(0.1) saturate(0.92) contrast(1.01)', boxShadow: 'var(--plate-shadow-md)' }}
+                    />
+                    <figcaption className="mt-2.5 text-[12.5px] leading-[1.4]" style={{ color: 'var(--muted)' }}>
+                      <span style={{ fontStyle: 'italic', color: VERMILLION, marginRight: 6 }}>{plate.num}</span>
+                      {plate.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+
           <footer data-reveal className="relative pb-20 lg:pb-28">
             <div className="max-w-[62ch] mx-auto pt-12 text-center" style={{ borderTop: '1px solid var(--hairline)' }}>
               <p style={{ fontFamily: NAME, fontSize: 20, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.2, color: 'var(--muted)' }}>
@@ -1341,72 +1402,6 @@ export default function Home() {
           </footer>
 
         </main>
-
-        {/* Right Sidebar — marginalia */}
-        <aside
-          aria-label="Notes in the margin"
-          className="hidden min-[1120px]:block w-[224px] xl:w-[264px] 2xl:w-[300px] flex-shrink-0 pl-8 pr-5 lg:pr-10 pt-8 lg:pt-14 text-sm"
-          style={{ borderLeft: '1px solid var(--hairline)' }}
-        >
-          <div className="mb-10">
-            <p className="text-[11px] tracking-[0.06em] mb-4" style={{ color: 'var(--muted)' }}>
-              Formerly
-            </p>
-            <ol className="list-none p-0 m-0 space-y-5">
-              {[
-                { role: 'AI/ML Fellow', org: 'Break Through Tech AI', detail: 'Summer 2026 · Machine Learning Foundations' },
-                { role: 'Software Engineering Intern', org: 'Sports Media (Dakdan Worldwide)' },
-                { role: 'Web / App Developer Intern', org: 'Crystal ERP' },
-                { role: 'Computer Hardware Intern', org: 'Namo Buddha Service Center' },
-              ].map((x, i) => (
-                <li key={i}>
-                  <p className="m-0 font-medium tracking-tight leading-[1.3]" style={{ fontSize: 13.5, color: 'var(--text)' }}>
-                    {x.role}
-                  </p>
-                  <p className="m-0 mt-0.5 text-[11.5px] leading-[1.35]" style={{ color: 'var(--muted)' }}>{x.org}</p>
-                  {x.detail && (
-                    <p className="m-0 mt-0.5 text-[11px] leading-[1.4]" style={{ color: 'var(--faint)' }}>{x.detail}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-9 pt-6" style={{ borderTop: '1px solid var(--hairline)' }}>
-              <p className="text-[11px] tracking-[0.06em] mb-3" style={{ color: 'var(--muted)' }}>
-                Away from the desk
-              </p>
-              <p className="text-[13px] leading-[1.75]" style={{ color: 'var(--text)' }}>
-                Music in the headphones, something on the stove, and long reads on the commute.
-                The rest of the day goes to sitting with the older questions.
-              </p>
-
-              <div className="mt-6 flex flex-col gap-5">
-                {[
-                  { src: plateImage, num: 'i', caption: '“do something”' },
-                  { src: plateImage2, num: 'ii', caption: 'nature, in a box of our own equations' },
-                ].map((plate) => (
-                  <figure key={plate.num} className="m-0">
-                    <img
-                      src={plate.src}
-                      alt={plate.caption}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto block"
-                      style={{
-                        filter: 'grayscale(0.1) saturate(0.92) contrast(1.01)',
-                        boxShadow: 'var(--plate-shadow-md)',
-                      }}
-                    />
-                    <figcaption className="mt-2 text-[11px] leading-[1.4]" style={{ color: 'var(--muted)', fontFamily: UI }}>
-                      <span style={{ fontFamily: SERIF, fontStyle: 'italic', color: VERMILLION, marginRight: 6 }}>{plate.num}</span>
-                      {plate.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </div>
-        </aside>
 
       </div>
     </div>
