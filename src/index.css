@@ -151,7 +151,7 @@
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
   --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
-  --plate-ground: #CFC9BE;
+  --plate-ground: #D4CCD8;
 
   background-image:
     radial-gradient(rgba(242, 237, 247, 0.035) 0.5px, transparent 0.5px);
@@ -219,9 +219,15 @@
 
 
 /* A diagram drawn in black ink keeps its own paper, but a full-white plate
-   glares on a dark page — dim it to the brightness of lit paper. */
+   glares on a dark page — dim it to the brightness of lit paper.
+   The sepia here was warm, left from the cream palette, and it was the last
+   surface still in the old family: a beige plate on an aubergine ground. The
+   cast is simply gone now. Swinging it round to the page's hue was the obvious
+   next move and the wrong one — hue-rotate turns the figure's own colours too,
+   so SwiftCTS's yellow bar came out magenta and MechRL's blue panel green. A
+   plate is paper; dim it neutrally and let it be paper. */
 :root[data-theme="dark"] .figure-plate {
-  filter: brightness(0.78) contrast(0.96) sepia(0.06) saturate(0.92);
+  filter: brightness(0.80) contrast(0.95) saturate(0.94);
 }
 
 /* Light-on-dark semibold blooms, which weakens the authorship signal */
@@ -368,9 +374,19 @@
   transition: border-color 180ms ease;
 }
 
+/* 'page' now that these are routes, not anchors; 'true' kept so the old
+   value still marks, rather than silently marking nothing. */
 .hero-nav-link:hover,
+.hero-nav-link[aria-current='page'],
 .hero-nav-link[aria-current='true'] {
   border-bottom-color: var(--accent-2);
+}
+
+/* The nav is a link, not a heading: it must not inherit the underline every
+   other anchor on the page carries. */
+.hero-nav-link,
+.hero-nav-link:hover {
+  text-decoration: none;
 }
 
 :where(input, textarea):focus-visible {
@@ -506,6 +522,20 @@ button:focus-visible {
 /* ── Sidebar ─────────────────────────────────────────────────────────────
    --sidebar-bg is an opaque twin of --panel over --bg, so the pinned masthead
    can cover the dossier passing behind it without hard-coding a colour. */
+/* On a page with no masthead the nav stands alone above the head, so it needs
+   the space the masthead used to give it on both sides. */
+.page-nav {
+  padding-top: 2.5rem;
+  padding-bottom: 2.75rem;
+}
+
+@media (min-width: 1024px) {
+  .page-nav {
+    padding-top: 3.5rem;
+    padding-bottom: 3rem;
+  }
+}
+
 /* The rail's ground is painted on the shell, not on the column. The column
    stops where the two-column row stops, so its background used to end in a
    hard edge partway down the last screen, with the footer below it on bare

@@ -62,7 +62,7 @@ function prerendered() {
       // drift from what is actually published.
       const ORIGIN = 'https://barsat.dev'
       const today = new Date().toISOString().slice(0, 10)
-      const essays = pages.filter((p) => p.path !== '/')
+      const essays = pages.filter((p) => p.path.startsWith('/blogs/'))
       const xml = (s) =>
         String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 

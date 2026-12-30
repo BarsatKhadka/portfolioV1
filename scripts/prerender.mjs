@@ -18,6 +18,10 @@ const PORT = 4399;
 
 const ROUTES = [
   { path: '/', name: 'home' },
+  { path: '/research', name: 'research' },
+  { path: '/projects', name: 'projects' },
+  { path: '/writing', name: 'writing' },
+  { path: '/philosophy', name: 'philosophy' },
   { path: '/blogs/reverse-engineering-an-asic-from-its-layout', name: 'blog-asic' },
   { path: '/blogs/why-traditional-rl-will-not-yield-agi', name: 'blog-rl' },
   { path: '/blogs/converting-netlist-to-vcd-and-vcd-to-saif', name: 'blog-vcd' },
@@ -106,7 +110,7 @@ for (const route of ROUTES) {
 
   const canonical = ORIGIN + (route.path === '/' ? '/' : route.path);
   const payload = { path: route.path, canonical, ...captured };
-  if (route.path === '/') delete payload.markdown;
+  if (!route.path.startsWith('/blogs/')) delete payload.markdown;
   else payload.markdown = `<!-- ${canonical} -->\n\n${captured.markdown}\n`;
 
   await writeFile(join(OUT, `${route.name}.json`), JSON.stringify(payload, null, 1));

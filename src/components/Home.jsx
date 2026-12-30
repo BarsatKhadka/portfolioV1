@@ -671,10 +671,46 @@ function CollaborateForm() {
   );
 }
 
-export default function Home() {
+// Each section is its own page now, not an anchor down one long scroll. The
+// nav navigates; a reader can link to the research and land on the research.
+// It is also four more documents a search or an answer engine can hold
+// separately, each with its own title, canonical and summary.
+export const PAGES = [
+  { id: 'about', path: '/', label: 'Currently', title: 'Barsat Khadka · बर्सत खड्का', description: 'Barsat Khadka — computer engineering researcher. Machine learning for chip design and EDA, computer architecture, world models, and mechanistic interpretability.' },
+  { id: 'research', path: '/research', label: 'Research', title: 'Research · Barsat Khadka', description: 'Papers and preprints on machine learning for clock tree synthesis, agentic RTL-to-GDS loops, and circuit discovery for mechanistic interpretability.' },
+  { id: 'projects', path: '/projects', label: 'Projects', title: 'Projects · Barsat Khadka', description: 'Things Barsat Khadka has built, including Vinaya Journal — an offline-first journaling app with a private local model.' },
+  { id: 'publications', path: '/writing', label: 'Writing', title: 'Writing · Barsat Khadka', description: 'Essays and technical notes on EDA, reverse-engineering silicon, gate-level power analysis, and the limits of reinforcement learning.' },
+  { id: 'philosophy', path: '/philosophy', label: 'Philosophy', title: 'Philosophy · Barsat Khadka', description: 'The other half of the day — early Buddhism, Stoicism, and keeping the oldest questions open.' },
+];
+
+// The same nav in both places: inside the masthead on the home page, and on
+// its own line above the content everywhere else.
+function SectionNav({ page }) {
+  return (
+    <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+      {PAGES.map((s) => {
+        const active = page === s.id;
+        return (
+          <Link
+            key={s.id}
+            to={s.path}
+            aria-current={active ? 'page' : undefined}
+            className="hero-nav-link group inline-flex items-baseline gap-2 py-2 text-[12.5px] sm:text-[13px] tracking-[0.04em]"
+            style={{ color: 'var(--muted)', fontFamily: UI }}
+          >
+            <span className="link-slide" style={{ color: 'var(--text)' }}>{s.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export default function Home({ page = 'about' }) {
+  const here = PAGES.find((x) => x.id === page) || PAGES[0];
+  const isHome = page === 'about';
   const [activeProjectType, setActiveProjectType] = useState('ongoing');
   const [repoStats, setRepoStats] = useState({ stars: 0, forks: 0 });
-  const [activeSection, setActiveSection] = useState('about');
   const [showCollab, setShowCollab] = useState(false);
   const [showAllNews, setShowAllNews] = useState(false);
   const sectionsRef = useRef({});
@@ -698,6 +734,33 @@ export default function Home() {
     };
     fetchRepoStats();
   }, []);
+
+  // Each page is its own document: its own tab, its own canonical, its own
+  // summary. The home page keeps what index.html declares.
+  useEffect(() => {
+    if (page === 'about') return undefined;
+    const prevTitle = document.title;
+    document.title = here.title;
+    const url = `https://barsat.dev${here.path}`;
+    const set = (sel, attr, value) => {
+      const el = document.head.querySelector(sel);
+      if (!el) return () => {};
+      const was = el.getAttribute(attr);
+      el.setAttribute(attr, value);
+      return () => el.setAttribute(attr, was);
+    };
+    const undo = [
+      set('link[rel="canonical"]', 'href', url),
+      set('meta[name="description"]', 'content', here.description),
+      set('meta[property="og:url"]', 'content', url),
+      set('meta[property="og:title"]', 'content', here.title),
+      set('meta[property="og:description"]', 'content', here.description),
+    ];
+    return () => {
+      document.title = prevTitle;
+      undo.forEach((f) => f());
+    };
+  }, [page, here]);
 
   // One linked entity graph, not a pile of loose records.
   //
@@ -836,23 +899,6 @@ export default function Home() {
     return () => node.remove();
   }, []);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const sectionId = entry.target.id;
-            if (sectionId) setActiveSection(sectionId);
-          }
-        });
-      },
-      { threshold: 0.3, rootMargin: '-100px 0px' }
-    );
-    Object.values(sectionsRef.current).forEach((section) => {
-      if (section) observer.observe(section);
-    });
-    return () => observer.disconnect();
-  }, []);
 
   // Splash art fades to nothing as you scroll past the hero — fixed in place,
   // opacity driven directly off scrollY so it never lags a frame behind.
@@ -906,10 +952,6 @@ export default function Home() {
     };
   }, []);
 
-  const scrollToSection = (sectionId) => {
-    const element = sectionsRef.current[sectionId];
-    if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
@@ -925,6 +967,7 @@ export default function Home() {
       <div className="page-shell">
 
       {/* ░░ Hero — a clean typographic masthead ░░ */}
+      {isHome && (
       <header className="hero relative w-full min-h-[78svh] flex flex-col justify-between gap-10 overflow-hidden px-5 sm:px-8 lg:px-10 pt-9 lg:pt-12 pb-7 lg:pb-9">
         <div aria-hidden="true" className="hero-aura" />
 
@@ -1068,31 +1111,10 @@ export default function Home() {
 
         {/* Bottom — contents index */}
         <div className="hero-fade relative z-10 flex flex-wrap items-end justify-between gap-y-4 gap-x-8 pt-2" style={{ animationDelay: '1s' }}>
-          <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {[
-              { id: 'about', label: 'Currently' },
-              { id: 'research', label: 'Research' },
-              { id: 'projects', label: 'Projects' },
-              { id: 'publications', label: 'Writing' },
-              { id: 'philosophy', label: 'Philosophy' },
-            ].map((s) => {
-              const active = activeSection === s.id;
-              return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => scrollToSection(s.id)}
-                aria-current={active ? 'true' : undefined}
-                className="hero-nav-link group inline-flex items-baseline gap-2 py-2 text-[12.5px] sm:text-[13px] tracking-[0.04em]"
-                style={{ color: 'var(--muted)', fontFamily: UI }}
-              >
-                <span className="link-slide" style={{ color: 'var(--text)' }}>{s.label}</span>
-              </button>
-              );
-            })}
-          </nav>
+          <SectionNav page={page} />
         </div>
       </header>
+      )}
 
       {/* The rail belongs to the body of the page, not to the masthead: the
           hero paints its own opaque ground, so a rail measured from the top of
@@ -1185,6 +1207,31 @@ export default function Home() {
             {/* ── Dossier ─────────────────────────────────────────────── */}
 
             <div className="mt-9">
+              <SideLabel>Research intern at</SideLabel>
+              <a
+                href="https://www.gatech.edu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-mark flex items-start gap-3.5 no-underline"
+                style={{ color: 'var(--text)' }}
+              >
+                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: 1 }}>
+                  <path d="M12 2.6 2.4 7.4v1.5h19.2V7.4L12 2.6Z" fill="currentColor" opacity="0.9" />
+                  <path d="M4.6 10.4v7.2M8.9 10.4v7.2M15.1 10.4v7.2M19.4 10.4v7.2" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M2.4 19.1h19.2v1.9H2.4z" fill="currentColor" opacity="0.9" />
+                </svg>
+                <span className="min-w-0">
+                  <span className="block" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em' }}>
+                    Georgia Institute of Technology
+                  </span>
+                  <span className="block mt-0.5" style={{ fontSize: 12.5, lineHeight: 1.45, color: 'var(--faint)' }}>
+                    gatech.edu
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div className="mt-9">
               <SideLabel>Studying at</SideLabel>
               <div className="flex items-start gap-3.5">
                 <img
@@ -1232,13 +1279,19 @@ export default function Home() {
 
         {/* Main Content */}
         <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24">
+          {!isHome && (
+            <div className="page-nav">
+              <SectionNav page={page} />
+            </div>
+          )}
 
           {/* About Section */}
+          {page === 'about' && (
           <section
             id="about"
             data-reveal
             ref={(el) => (sectionsRef.current.about = el)}
-            className="relative pt-14 lg:pt-20 mb-[120px] lg:mb-40"
+            className={`relative mb-[120px] lg:mb-40 ${isHome ? 'pt-14 lg:pt-20' : ''}`}
           >
             <Head kicker="Where I am">Currently</Head>
 
@@ -1334,8 +1387,10 @@ export default function Home() {
               </div>
             </div>
           </section>
+          )}
 
           {/* Research Section */}
+          {page === 'research' && (
           <section
             id="research"
             data-reveal
@@ -1464,8 +1519,10 @@ export default function Home() {
               })}
             </ol>
           </section>
+          )}
 
           {/* Projects Section */}
+          {page === 'projects' && (
           <section
             id="projects"
             data-reveal
@@ -1594,8 +1651,10 @@ export default function Home() {
               ))}
             </ol>
           </section>
+          )}
 
           {/* Writing / Blogs Section */}
+          {page === 'publications' && (
           <section
             id="publications"
             data-reveal
@@ -1643,8 +1702,10 @@ export default function Home() {
               ))}
             </ol>
           </section>
+          )}
 
           {/* Philosophy Section — kept brief and plain */}
+          {page === 'philosophy' && (
           <section
             id="philosophy"
             data-reveal
@@ -1675,6 +1736,7 @@ export default function Home() {
               ))}
             </ul>
           </section>
+          )}
 
           {/* Footer */}
 
@@ -1682,7 +1744,8 @@ export default function Home() {
                 13px label rather than a head, so it must not also carry the
                 160px of air the page gives a real section boundary, or the
                 spacing claims a rank the typography does not. */}
-            <div className="mb-24 -mt-16 lg:-mt-24 pt-10">
+            {isHome && (
+            <div className="mb-24 pt-10">
               <SideLabel>Away from the desk</SideLabel>
               <p className="max-w-[560px] text-[17px] lg:text-[18px] leading-[1.78] mb-10" style={{ color: 'var(--text)' }}>
                 Music in the headphones, something on the stove, and long reads on the commute.
@@ -1715,6 +1778,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
+            )}
 
         </main>
 

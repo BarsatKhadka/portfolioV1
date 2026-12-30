@@ -2,13 +2,19 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/((?!_next|assets|fonts|blogs).*)", "destination": "/" }
+    {
+      "source": "/((?!assets|fonts|blogs|research|projects|writing|philosophy|.*\\.).*)",
+      "destination": "/"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow, max-image-preview:large, max-snippet:-1"
+        }
       ]
     }
   ]
