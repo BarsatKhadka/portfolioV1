@@ -741,7 +741,7 @@ export default function Home({ page = 'about' }) {
     if (page === 'about') return undefined;
     const prevTitle = document.title;
     document.title = here.title;
-    const url = `https://barsat.dev${here.path}`;
+    const url = `https://www.barsat.dev${here.path}`;
     const set = (sel, attr, value) => {
       const el = document.head.querySelector(sel);
       if (!el) return () => {};
@@ -773,7 +773,7 @@ export default function Home({ page = 'about' }) {
   // arXiv, the universities' own domains. It is all generated from the arrays
   // the page renders, so it cannot drift from what a reader sees.
   useEffect(() => {
-    const SITE = 'https://barsat.dev';
+    const SITE = 'https://www.barsat.dev';
     const ME = `${SITE}/#person`;
     const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
     const iso = (y) => {
@@ -943,14 +943,25 @@ export default function Home({ page = 'about' }) {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      // threshold 0, not a fraction of the element: a section only has to
+      // enter the window at all. A fraction is a trap for a tall block — at
+      // 0.12 the Research section, 1667px of it, needed 218px of viewport
+      // before it would ever reveal, so a short window left it at opacity 0
+      // even on a direct load. The negative bottom margin still holds the
+      // reveal back until the section is properly in view.
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' }
     );
     targets.forEach((el) => observer.observe(el));
     return () => {
       observer.disconnect();
       root.classList.remove('reveal-ready');
     };
-  }, []);
+    // Keyed on `page`: react-router keeps this same Home instance mounted
+    // across the nav links, so with an empty dep list the observer would hold
+    // the previous page's (now detached) sections and never see the new ones.
+    // Each inner page is a single [data-reveal] section, so that left the
+    // whole page sitting at opacity 0 — a blank page until a reload.
+  }, [page]);
 
 
   return (

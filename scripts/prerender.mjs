@@ -13,7 +13,7 @@ import { extname, join } from 'node:path';
 
 const DIST = 'dist';
 const OUT = 'prerendered';
-const ORIGIN = 'https://barsat.dev';
+const ORIGIN = 'https://www.barsat.dev';
 const PORT = 4399;
 
 const ROUTES = [

@@ -53,9 +53,9 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://barsat.dev/sitemap.xml
+Sitemap: https://www.barsat.dev/sitemap.xml
 
 # Plain-text renderings, for anything that would rather not parse HTML:
-#   https://barsat.dev/llms.txt       — the site, summarised
-#   https://barsat.dev/llms-full.txt  — the site, in full
-#   https://barsat.dev/feed.xml       — the writing, as Atom
+#   https://www.barsat.dev/llms.txt       — the site, summarised
+#   https://www.barsat.dev/llms-full.txt  — the site, in full
+#   https://www.barsat.dev/feed.xml       — the writing, as Atom

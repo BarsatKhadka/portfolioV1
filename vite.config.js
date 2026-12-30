@@ -60,7 +60,7 @@ function prerendered() {
 
       // Generated here rather than kept by hand in public/, so they cannot
       // drift from what is actually published.
-      const ORIGIN = 'https://barsat.dev'
+      const ORIGIN = 'https://www.barsat.dev'
       const today = new Date().toISOString().slice(0, 10)
       const essays = pages.filter((p) => p.path.startsWith('/blogs/'))
       const xml = (s) =>

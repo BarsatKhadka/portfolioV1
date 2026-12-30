@@ -9,12 +9,12 @@
 - Name: Barsat Khadka (बर्सत खड्का)
 - Based: Hattiesburg, Mississippi, United States
 - Email: khadkabarsat598@gmail.com
-- Site: https://barsat.dev/
+- Site: https://www.barsat.dev/
 - GitHub: https://github.com/BarsatKhadka
 - ORCID: https://orcid.org/0009-0000-0026-4960
 - Google Scholar: https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en
 - LinkedIn: https://www.linkedin.com/in/barsat-khadka
-- CV: https://barsat.dev/Barsat-Khadka-CV.pdf
+- CV: https://www.barsat.dev/Barsat-Khadka-CV.pdf
 
 ## Current positions
 
@@ -45,13 +45,13 @@
 
 ## Technical reports
 
-- [POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation](https://barsat.dev/POLYRHYTHM-paper.pdf): Jane Street "Can you design a chip?" challenge; Tiny Tapeout IHP 130 nm CMOS5L. Four hardware contexts share one issue stage and one time reference.
+- [POLYRHYTHM: A Timing-Certified Programmable I/O Architecture for Concurrent Protocol Emulation](https://www.barsat.dev/POLYRHYTHM-paper.pdf): Jane Street "Can you design a chip?" challenge; Tiny Tapeout IHP 130 nm CMOS5L. Four hardware contexts share one issue stage and one time reference.
 
 ## Writing
 
-- [Reverse-Engineering an ASIC From Its Layout](https://barsat.dev/blogs/reverse-engineering-an-asic-from-its-layout): Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon. August 2026.
-- [Why Traditional Reinforcement Learning Will Not Yield AGI](https://barsat.dev/blogs/why-traditional-rl-will-not-yield-agi): An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence. April 2026.
-- [Converting Netlist to VCD and VCD to SAIF: An Open Source Flow](https://barsat.dev/blogs/converting-netlist-to-vcd-and-vcd-to-saif): An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows. January 2026.
+- [Reverse-Engineering an ASIC From Its Layout](https://www.barsat.dev/blogs/reverse-engineering-an-asic-from-its-layout): Recovering a gate-level netlist from a raw GDS, verifying it against known-good references, and solving the Star Battle puzzle hidden in the silicon. August 2026.
+- [Why Traditional Reinforcement Learning Will Not Yield AGI](https://www.barsat.dev/blogs/why-traditional-rl-will-not-yield-agi): An argument for why narrow reward optimization and stationary environments are fundamentally insufficient for general intelligence. April 2026.
+- [Converting Netlist to VCD and VCD to SAIF: An Open Source Flow](https://www.barsat.dev/blogs/converting-netlist-to-vcd-and-vcd-to-saif): An open-source toolchain for gate-level power analysis in OpenLane 2 EDA workflows. January 2026.
 
 ## Projects
 
@@ -88,5 +88,5 @@ Icarus Verilog, wave2saif, OpenSTA, PyTorch, NSGA-II, LightGBM, XGBoost.
 
 ## Optional
 
-- [Sitemap](https://barsat.dev/sitemap.xml)
-- [CV (PDF)](https://barsat.dev/Barsat-Khadka-CV.pdf)
+- [Sitemap](https://www.barsat.dev/sitemap.xml)
+- [CV (PDF)](https://www.barsat.dev/Barsat-Khadka-CV.pdf)

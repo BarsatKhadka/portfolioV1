@@ -973,7 +973,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
     // Always the canonical host, never window.location.origin: these strings
     // are baked into the built file by the prerender, and a localhost URL in a
     // canonical or an @id is worse than none at all.
-    const origin = 'https://barsat.dev';
+    const origin = 'https://www.barsat.dev';
     const url = `${origin}/blogs/${slug}`;
     const title = `${currentBlog.title} · Barsat Khadka`;
 

@@ -5,7 +5,7 @@ import { writeFile } from 'fs/promises';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(root, 'src', 'assets', 'gallery');
-const UA = 'BarsatPortfolio/1.0 (https://barsat.dev; khadkabarsat598@gmail.com)';
+const UA = 'BarsatPortfolio/1.0 (https://www.barsat.dev; khadkabarsat598@gmail.com)';
 
 // key -> Commons search query. Famous pre-1900 works (or NASA) → public domain.
 const wants = [
