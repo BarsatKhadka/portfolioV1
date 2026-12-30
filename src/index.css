@@ -361,6 +361,52 @@
     radial-gradient(42% 42% at 8% 96%, color-mix(in srgb, var(--gilt) 5%, transparent), transparent 72%);
 }
 
+/* ── The identity band ───────────────────────────────────────────────────
+   Name and lede on the left, portrait and the ways to reach him on the right.
+   The grid fills the shell's own gutters, so the portrait's right edge lands
+   on the vertical the theme toggle already sets in the bar above. Below 1120
+   it is one column with the portrait leading — the order a phone wants. */
+.hero-id {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "portrait" "main" "links";
+  row-gap: 32px;
+  align-items: start;
+}
+
+.hero-id-portrait { grid-area: portrait; }
+.hero-id-main { grid-area: main; }
+.hero-id-links { grid-area: links; }
+
+@media (min-width: 1120px) {
+  .hero-id {
+    /* 320 is not a styling choice: the callout stack is drawn on a 320-unit
+       coordinate system at width:100%, so a narrower column scales its 11px
+       labels down with it. */
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-areas: "main portrait" "main links";
+    grid-template-rows: auto 1fr;
+    column-gap: 72px;
+    row-gap: 24px;
+  }
+}
+
+/* No border — a rule here would be the grey hairline this page does not use.
+   The shadow is mixed from the ink, so it carries the hue and inverts with
+   the paper like every other plate. */
+.hero-portrait {
+  width: 132px;
+  height: 176px;
+  object-fit: cover;
+  object-position: center top;
+  filter: grayscale(0.15) contrast(1.02);
+  box-shadow: var(--plate-shadow-md);
+}
+
+@media (min-width: 1120px) {
+  .hero-portrait { width: 220px; height: 293px; }
+}
+
 .hero-name {
   margin: 0;
 }
@@ -617,7 +663,13 @@ button:focus-visible {
     position: sticky;
     top: 0;
     max-height: 100svh;
-    overflow: hidden;
+    /* `hidden` cut the last rows off on any window shorter than the column —
+       a 1280x720 laptop lost the distinctions entirely, with nothing to say
+       so. `auto` shows a thin bar only in that case, and never otherwise. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text) 24%, transparent) transparent;
   }
 }
 
@@ -765,7 +817,9 @@ button:focus-visible {
     display: none !important;
   }
 
-  .sidebar {
+  /* The identity card leads a printed inner page; the home page's record
+     does not — the masthead already carries the identity. */
+  .sidebar:not(.sidebar--record) {
     order: -1 !important;
   }
 

@@ -249,6 +249,15 @@ const formerRoles = [
   { role: 'Computer Hardware Intern', org: 'Namo Buddha Service Center' },
 ];
 
+// The posts, as data — the rail renders them on the home page, where the
+// masthead has already said who and where.
+const currentRoles = [
+  { title: 'Research Intern', org: 'Georgia Institute of Technology' },
+  { title: 'Research Software Engineer', org: 'Institute of Advanced Analytics & Security' },
+  { title: 'Research Assistant', org: 'Cyber Innovations Lab' },
+  { title: 'Secretary', org: 'Open Source Club, USM' },
+];
+
 const contacts = [
   { label: 'GitHub', href: 'https://github.com/BarsatKhadka' },
   { label: 'Scholar', href: 'https://scholar.google.com/citations?user=S0sDm5IAAAAJ&hl=en' },
@@ -308,6 +317,61 @@ const CONTACT_MARKS = {
     </>
   ),
 };
+
+// The two institutions, as marks that link. They appear in the hero on the
+// home page and in the rail on the inner pages, so they live here once.
+function InstitutionGT() {
+  return (
+    <a
+      href="https://www.gatech.edu/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="contact-mark flex items-start gap-3.5 no-underline"
+      style={{ color: 'var(--text)' }}
+    >
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: 1 }}>
+        <path d="M12 2.6 2.4 7.4v1.5h19.2V7.4L12 2.6Z" fill="currentColor" opacity="0.9" />
+        <path d="M4.6 10.4v7.2M8.9 10.4v7.2M15.1 10.4v7.2M19.4 10.4v7.2" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M2.4 19.1h19.2v1.9H2.4z" fill="currentColor" opacity="0.9" />
+      </svg>
+      <span className="min-w-0">
+        <span className="block" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em' }}>
+          Georgia Institute of Technology
+        </span>
+        <span className="block mt-0.5" style={{ fontSize: 12.5, lineHeight: 1.45, color: 'var(--faint)' }}>
+          gatech.edu
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function InstitutionUSM() {
+  return (
+    <div className="flex items-start gap-3.5">
+      <img
+        src={canvasImage}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="usm-seal shrink-0 object-contain"
+        style={{ width: 26, height: 26, marginTop: 1, opacity: 0.85 }}
+      />
+      <div className="min-w-0">
+        <p className="m-0" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em', color: 'var(--text)' }}>
+          {education.school}
+        </p>
+        <p className="m-0 mt-[3px] text-[12.5px] leading-[1.4]" style={{ color: 'var(--muted)' }}>
+          {education.degree}
+        </p>
+        <p className="nums m-0 mt-[2px] text-[12.5px] leading-[1.4]" style={{ color: 'var(--faint)' }}>
+          {education.year}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 // The four places to find him, drawn as a callout stack: a leader runs down
 // from each mark, turns left, and ends at its name. One coordinate system for
@@ -1027,16 +1091,28 @@ export default function Home({ page = 'about' }) {
           />
         </div>
 
-        {/* Top line */}
-        <div className="hero-fade relative z-10 flex items-center" style={{ animationDelay: '0.15s' }}>
-          <span className="text-[12.5px]" lang="ne" style={{ color: 'var(--muted)', fontFamily: DEVANAGARI }}>
-            बर्सत खड्का
-          </span>
-        </div>
+        {/* ░░ Identity band ░░
+            Name and lede on the left, portrait and the ways to reach him on
+            the right. A reader who gives this thirty seconds leaves knowing
+            the field, both institutions and the actual work — without
+            scrolling, at 1440, at 1024 and on a phone. The lede used to open
+            the Currently section a thousand pixels down, which is a thousand
+            pixels after the question a visitor arrived with. */}
+        <div className="hero-id relative z-10">
 
-        {/* Middle — name + intro on the left, plates in the center, news on the right */}
-        <div className="relative z-10 flex flex-col min-[1120px]:flex-row min-[1120px]:items-start min-[1120px]:justify-between gap-10">
-          <div className="min-w-0 lg:flex-1">
+          <div className="hero-id-portrait hero-fade" style={{ animationDelay: '0.34s' }}>
+            <img
+              src={portrait}
+              alt="Barsat Khadka"
+              width="360"
+              height="480"
+              {...{ fetchpriority: 'high' }}
+              decoding="async"
+              className="hero-portrait block"
+            />
+          </div>
+
+          <div className="hero-id-main min-w-0">
             <h1
               className="hero-name"
               style={{
@@ -1044,21 +1120,69 @@ export default function Home({ page = 'about' }) {
                 lineHeight: 0.94,
                 letterSpacing: '-0.03em',
                 fontWeight: 600,
-                fontSize: 'clamp(54px, 8.2vw, 124px)',
+                fontSize: 'clamp(54px, 7.2vw, 104px)',
+                maxWidth: 620,
               }}
             >
-              <span className="hero-line"><span className="hero-line-inner" style={{ animationDelay: '0.25s' }}>Barsat </span></span>
-              <span className="hero-line"><span className="hero-line-inner" style={{ fontWeight: 400, color: 'var(--muted)' }}>Khadka</span></span>
+              <span className="hero-line"><span className="hero-line-inner" style={{ animationDelay: '0.18s' }}>Barsat </span></span>
+              <span className="hero-line">
+                <span className="hero-line-inner" style={{ animationDelay: '0.26s', fontWeight: 400, color: 'var(--muted)' }}>
+                  Khadka
+                  {/* Inline, trailing the name — bound to it, not floating
+                      above the masthead on a line of its own. It has to sit
+                      inside hero-line-inner or the clip animation cuts it. */}
+                  <span
+                    lang="ne"
+                    style={{
+                      fontFamily: DEVANAGARI,
+                      fontSize: '0.30em',
+                      fontWeight: 400,
+                      color: 'var(--faint)',
+                      letterSpacing: 0,
+                      marginLeft: '0.34em',
+                      verticalAlign: '0.08em',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    बर्सत खड्का
+                  </span>
+                </span>
+              </span>
             </h1>
 
             <p
-              className="hero-fade mt-7 lg:mt-9 text-[20px] lg:text-[29px] leading-[1.38]"
-              style={{ animationDelay: '0.78s', fontFamily: SERIF, color: 'var(--text)', maxWidth: 448 }}
+              className="hero-fade mt-7 lg:mt-8 text-[20px] lg:text-[26px] leading-[1.38]"
+              style={{ animationDelay: '0.42s', fontFamily: SERIF, color: 'var(--text)', maxWidth: 520 }}
             >
               I like and enjoy research. I also love to read philosophy.
             </p>
 
-            <div className="hero-fade mt-4" style={{ animationDelay: '0.82s' }}>
+            <div
+              className="hero-fade mt-8 text-[17px] lg:text-[19px] leading-[1.72]"
+              style={{ animationDelay: '0.52s', color: 'var(--text)', maxWidth: 560 }}
+            >
+              <p className="m-0">
+                I am an undergraduate in computer engineering at{' '}
+                <a href="https://www.usm.edu/" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                  the University of Southern Mississippi
+                </a>{' '}
+                and a research intern at{' '}
+                <a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                  Georgia Tech
+                </a>
+                .
+              </p>
+              <p className="m-0 mt-5">
+                Most of my work is machine learning for chip design — surrogate
+                models that predict what a clock tree will cost in power,
+                wirelength and skew before it is ever routed, so a designer can
+                choose between flows in minutes instead of hours. Lately I have
+                also been recovering the circuits a language model actually uses
+                to do a thing.
+              </p>
+            </div>
+
+            <div className="hero-fade mt-7" style={{ animationDelay: '0.62s' }}>
               <button
                 type="button"
                 onClick={() => setShowCollab((v) => !v)}
@@ -1079,50 +1203,20 @@ export default function Home({ page = 'about' }) {
             </div>
           </div>
 
-          {/* News */}
-          <aside
-            aria-label="News"
-            className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 pt-7 min-[1120px]:pt-1"
-            style={{ animationDelay: '0.9s' }}
-          >
-            <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
-              <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
-              News
-            </p>
-            {/* No tabIndex: the list scrolls with the page, so a tab stop here
-                is one that does nothing, and it lands wearing the browser's
-                default ring instead of the page's. */}
-            <ol
-              aria-label="Latest news"
-              className="news-list list-none p-0 m-0 space-y-6"
-            >
-              {(showAllNews ? news : news.slice(0, 4)).map((item, i) => (
-                <li key={i} className="news-entry relative sm:flex sm:items-baseline sm:gap-5">
-                  <span
-                    className="nums block sm:w-[68px] sm:shrink-0 sm:text-right mb-1 sm:mb-0 text-[12px]"
-                    style={{ color: i === 0 ? 'var(--gilt)' : 'var(--faint)', fontFamily: UI }}
-                  >
-                    {item.date}
-                  </span>
-                  <span className="block text-[14.5px] leading-[1.62]" style={{ color: 'var(--text)', fontFamily: UI, fontVariantNumeric: 'lining-nums' }}>
-                    <NewsText item={item} />
-                  </span>
-                </li>
-              ))}
-            </ol>
+          <div className="hero-id-links" style={{ color: 'var(--text)' }}>
+            <div className="hero-fade" style={{ animationDelay: '0.70s' }}>
+              <ContactCallouts items={contacts} />
+            </div>
+            <div className="hero-fade mt-9" style={{ animationDelay: '0.76s' }}>
+              <SideLabel>Research intern at</SideLabel>
+              <InstitutionGT />
+            </div>
+            <div className="hero-fade mt-7" style={{ animationDelay: '0.80s' }}>
+              <SideLabel>Studying at</SideLabel>
+              <InstitutionUSM />
+            </div>
+          </div>
 
-            {news.length > 4 && (
-              <button
-                type="button"
-                onClick={() => setShowAllNews((v) => !v)}
-                aria-expanded={showAllNews}
-                className="link-slide mt-6 text-[13px] sm:ml-[88px]"
-                style={{ fontFamily: UI, color: 'var(--muted)' }}
-              >
-                {showAllNews ? 'Fewer' : `Earlier (${news.length - 4})`}
-              </button>
-            )}
-          </aside>
         </div>
 
 
@@ -1140,134 +1234,113 @@ export default function Home({ page = 'about' }) {
         <aside className="sidebar order-2 lg:order-none w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0">
           <div className="sidebar-inner px-5 sm:px-8 lg:px-10 pt-10 lg:pt-14 pb-12">
 
-            {/* Masthead band — the portrait and the identity as two boxes of one height.
-                It pins; the dossier below it scrolls away with the page. */}
-            <div className="pb-2">
-              <div className="flex items-start gap-5">
-                <img
-                  src={portrait}
-                  alt="Barsat Khadka"
-                  width="120"
-                  height="160"
-                  {...{ fetchpriority: 'high' }}
-                  decoding="async"
-                  className="shrink-0 object-cover"
-                  style={{
-                    width: 120,
-                    height: 160,
-                    objectPosition: 'center top',
-                    filter: 'grayscale(0.15) contrast(1.02)',
-                    boxShadow: 'var(--plate-shadow)',
-                  }}
-                />
-
-                {/* -5px lifts the cap of the B flush with the top edge of the photo */}
-                <div className="min-w-0 flex flex-col" style={{ minHeight: 160, marginTop: -5 }}>
-                  <p
-                    className="m-0"
-                    style={{ fontFamily: NAME, fontSize: 22, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--text)' }}
-                  >
-                    Barsat Khadka
-                  </p>
-                  <p
-                    className="m-0 mt-[3px]"
-                    lang="ne"
-                    style={{ fontFamily: DEVANAGARI, fontSize: 14, lineHeight: 1.5, color: MARK }}
-                  >
-                    बर्सत खड्का
-                  </p>
-
-                  <p className="m-0 mt-3 flex items-start gap-2.5" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
-                    <svg
-                      aria-hidden="true"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      style={{ flexShrink: 0, marginTop: '-0.05em', color: 'var(--text)' }}
+            {/* On the home page the masthead already carries the identity and
+                both institutions, so the rail holds the record instead: the
+                posts, the degree, the distinctions. Repeating the portrait and
+                the name under a masthead that just said them is the kind of
+                duplication the reference does not have. */}
+            {isHome ? (
+              <div>
+                <SideLabel>Positions</SideLabel>
+                <ul className="list-none p-0 m-0 space-y-3.5">
+                  {currentRoles.map((r) => (
+                    <li key={r.title} className="text-[13.5px] leading-[1.45]">
+                      <span style={{ color: 'var(--text)', fontWeight: 500 }}>{r.title}</span>
+                      <span className="block" style={{ color: 'var(--faint)' }}>{r.org}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <>
+              {/* Masthead band — the portrait and the identity as two boxes of one height.
+                  It pins; the dossier below it scrolls away with the page. */}
+              <div className="pb-2">
+                <div className="flex items-start gap-5">
+                  <img
+                    src={portrait}
+                    alt="Barsat Khadka"
+                    width="120"
+                    height="160"
+                    {...{ fetchpriority: 'high' }}
+                    decoding="async"
+                    className="shrink-0 object-cover"
+                    style={{
+                      width: 120,
+                      height: 160,
+                      objectPosition: 'center top',
+                      filter: 'grayscale(0.15) contrast(1.02)',
+                      boxShadow: 'var(--plate-shadow)',
+                    }}
+                  />
+  
+                  {/* -5px lifts the cap of the B flush with the top edge of the photo */}
+                  <div className="min-w-0 flex flex-col" style={{ minHeight: 160, marginTop: -5 }}>
+                    <p
+                      className="m-0"
+                      style={{ fontFamily: NAME, fontSize: 22, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--text)' }}
                     >
-                      <path d="M12 1.6c-3.9 0-7 3.1-7 7 0 5.1 6.3 13.1 6.6 13.4a.5.5 0 0 0 .8 0c.3-.3 6.6-8.3 6.6-13.4 0-3.9-3.1-7-7-7Zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />
-                    </svg>
-                    <span>
-                      Hattiesburg, Mississippi
-                      <br />
-                      United States
-                    </span>
-                  </p>
-
-                  {/* mt-auto drops the last baseline onto the photo's bottom edge */}
-                  <address className="not-italic m-0 mt-auto pt-3" style={{ fontFamily: UI, fontSize: 12, lineHeight: 1.6 }}>
-                    <a
-                      href="mailto:khadkabarsat598@gmail.com"
-                      className="link-slide block"
-                      style={{ color: 'var(--accent)', overflowWrap: 'anywhere' }}
+                      Barsat Khadka
+                    </p>
+                    <p
+                      className="m-0 mt-[3px]"
+                      lang="ne"
+                      style={{ fontFamily: DEVANAGARI, fontSize: 14, lineHeight: 1.5, color: MARK }}
                     >
-                      khadkabarsat598@gmail.com
-                    </a>
-
-                  </address>
+                      बर्सत खड्का
+                    </p>
+  
+                    <p className="m-0 mt-3 flex items-start gap-2.5" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
+                      <svg
+                        aria-hidden="true"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        style={{ flexShrink: 0, marginTop: '-0.05em', color: 'var(--text)' }}
+                      >
+                        <path d="M12 1.6c-3.9 0-7 3.1-7 7 0 5.1 6.3 13.1 6.6 13.4a.5.5 0 0 0 .8 0c.3-.3 6.6-8.3 6.6-13.4 0-3.9-3.1-7-7-7Zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />
+                      </svg>
+                      <span>
+                        Hattiesburg, Mississippi
+                        <br />
+                        United States
+                      </span>
+                    </p>
+  
+                    {/* mt-auto drops the last baseline onto the photo's bottom edge */}
+                    <address className="not-italic m-0 mt-auto pt-3" style={{ fontFamily: UI, fontSize: 12, lineHeight: 1.6 }}>
+                      <a
+                        href="mailto:khadkabarsat598@gmail.com"
+                        className="link-slide block"
+                        style={{ color: 'var(--accent)', overflowWrap: 'anywhere' }}
+                      >
+                        khadkabarsat598@gmail.com
+                      </a>
+  
+                    </address>
+                  </div>
                 </div>
+  
+                {/* Full card width, so the leaders have room to run back under
+                    the portrait to their names. */}
+                <div style={{ color: 'var(--text)' }}>
+                  <ContactCallouts items={contacts} />
+                </div>
+  
               </div>
-
-              {/* Full card width, so the leaders have room to run back under
-                  the portrait to their names. */}
-              <div style={{ color: 'var(--text)' }}>
-                <ContactCallouts items={contacts} />
+  
+              <div className="mt-9">
+                <SideLabel>Research intern at</SideLabel>
+                <InstitutionGT />
               </div>
+              </>
+            )}
 
-            </div>
-
-            {/* ── Dossier ─────────────────────────────────────────────── */}
-
-            <div className="mt-9">
-              <SideLabel>Research intern at</SideLabel>
-              <a
-                href="https://www.gatech.edu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-mark flex items-start gap-3.5 no-underline"
-                style={{ color: 'var(--text)' }}
-              >
-                <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: 1 }}>
-                  <path d="M12 2.6 2.4 7.4v1.5h19.2V7.4L12 2.6Z" fill="currentColor" opacity="0.9" />
-                  <path d="M4.6 10.4v7.2M8.9 10.4v7.2M15.1 10.4v7.2M19.4 10.4v7.2" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M2.4 19.1h19.2v1.9H2.4z" fill="currentColor" opacity="0.9" />
-                </svg>
-                <span className="min-w-0">
-                  <span className="block" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em' }}>
-                    Georgia Institute of Technology
-                  </span>
-                  <span className="block mt-0.5" style={{ fontSize: 12.5, lineHeight: 1.45, color: 'var(--faint)' }}>
-                    gatech.edu
-                  </span>
-                </span>
-              </a>
-            </div>
 
             <div className="mt-9">
               <SideLabel>Studying at</SideLabel>
-              <div className="flex items-start gap-3.5">
-                <img
-                  src={canvasImage}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="usm-seal shrink-0 object-contain"
-                  style={{ width: 26, height: 26, marginTop: 1, opacity: 0.85 }}
-                />
-                <div className="min-w-0">
-                  <p className="m-0" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em', color: 'var(--text)' }}>
-                    {education.school}
-                  </p>
-                  <p className="m-0 mt-[3px] text-[12.5px] leading-[1.4]" style={{ color: 'var(--muted)' }}>
-                    {education.degree}
-                  </p>
-                  <p className="nums m-0 mt-[2px] text-[12.5px] leading-[1.4]" style={{ color: 'var(--faint)' }}>
-                    {education.year}
-                  </p>
-                </div>
-              </div>
+              <InstitutionUSM />
 
               {/* Same record, set flush under the school — no second rule */}
               <div className="mt-4 pl-10">
@@ -1295,6 +1368,54 @@ export default function Home({ page = 'about' }) {
 
 
           {/* About Section */}
+          {page === 'about' && (
+          <section
+            id="news"
+            data-reveal
+            ref={(el) => (sectionsRef.current.news = el)}
+            className="relative mb-24 lg:mb-28 pt-14 lg:pt-20"
+          >
+            <Head kicker="Lately">News</Head>
+      <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
+        <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
+        News
+      </p>
+      {/* No tabIndex: the list scrolls with the page, so a tab stop here
+          is one that does nothing, and it lands wearing the browser's
+          default ring instead of the page's. */}
+      <ol
+        aria-label="Latest news"
+        className="news-list list-none p-0 m-0 space-y-6"
+      >
+        {(showAllNews ? news : news.slice(0, 4)).map((item, i) => (
+          <li key={i} className="news-entry relative sm:flex sm:items-baseline sm:gap-5">
+            <span
+              className="nums block sm:w-[68px] sm:shrink-0 sm:text-right mb-1 sm:mb-0 text-[12px]"
+              style={{ color: i === 0 ? 'var(--gilt)' : 'var(--faint)', fontFamily: UI }}
+            >
+              {item.date}
+            </span>
+            <span className="block text-[14.5px] leading-[1.62]" style={{ color: 'var(--text)', fontFamily: UI, fontVariantNumeric: 'lining-nums' }}>
+              <NewsText item={item} />
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      {news.length > 4 && (
+        <button
+          type="button"
+          onClick={() => setShowAllNews((v) => !v)}
+          aria-expanded={showAllNews}
+          className="link-slide mt-6 text-[13px] sm:ml-[88px]"
+          style={{ fontFamily: UI, color: 'var(--muted)' }}
+        >
+          {showAllNews ? 'Fewer' : `Earlier (${news.length - 4})`}
+        </button>
+      )}
+          </section>
+          )}
+
           {page === 'about' && (
           <section
             id="about"
