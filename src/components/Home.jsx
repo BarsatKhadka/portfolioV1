@@ -749,7 +749,7 @@ export const PAGES = [
 
 // The same nav in both places: inside the masthead on the home page, and on
 // its own line above the content everywhere else.
-function SectionNav({ page }) {
+export function SectionNav({ page }) {
   return (
     <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
       {PAGES.map((s) => {

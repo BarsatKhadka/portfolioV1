@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
+import { SectionNav } from './Home';
 
 export default function Blog() {
   const { slug } = useParams();
@@ -1111,17 +1112,24 @@ print(f"SAIF file generated at: {SAIF_FILE}")
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)', color: 'var(--text)' }}>
       <a href="#essay" className="skip-link">Skip to content</a>
-      <main className="mx-auto px-5 sm:px-8 py-16 lg:py-24" style={{ maxWidth: 624 }}>
-        <div className="mb-12 flex items-baseline justify-between gap-6">
+      {/* The same bar the rest of the site carries. An essay used to be the
+          one place with no way on anywhere — a reader who finished it could
+          go back, and nowhere else. */}
+      <div className="top-bar flex items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+        <SectionNav page="publications" />
+        <ThemeToggle className="shrink-0" />
+      </div>
+
+      <main className="mx-auto px-5 sm:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24" style={{ maxWidth: 624 }}>
+        <div className="mb-11">
           <Link
-            to="/"
+            to="/writing"
             className="link-slide inline-flex items-center gap-2 text-[14px]"
             style={{ color: 'var(--muted)' }}
           >
             <span aria-hidden="true">←</span>
-            <span>Barsat Khadka</span>
+            <span>Writing</span>
           </Link>
-          <ThemeToggle />
         </div>
 
         <article id="essay">
