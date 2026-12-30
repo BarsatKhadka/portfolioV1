@@ -155,56 +155,57 @@ const philosophyNotes = [
   },
 ];
 
-// Hero news — newest first.
+// News — newest first. Dated by month and year, not day and month: a bare
+// "Dec 24" is unambiguous for about a week, and these outlive that.
 const news = [
   {
     date: 'Now',
     text: 'Currently working on a world model for chip design.'
   },
   {
-    date: 'Dec 24',
+    date: 'Dec 2026',
     text: 'POLYRHYTHM released: a timing-certified programmable I/O architecture, built for the Jane Street chip challenge.',
     link: 'POLYRHYTHM',
     href: '/POLYRHYTHM-paper.pdf'
   },
   {
-    date: 'Sep 29',
+    date: 'Sep 2026',
     text: 'MechRL accepted to the Interp4Discovery workshop at NeurIPS 2026.',
     link: 'MechRL',
     href: 'https://arxiv.org/abs/2605.26343'
   },
   {
-    date: 'Sep 28',
+    date: 'Sep 2026',
     text: 'CHIA-OpenROAD accepted to the A3 Workshop at MICRO (short paper).',
     link: 'CHIA-OpenROAD',
     href: 'https://openreview.net/forum?id=iFzJJksIU2'
   },
   {
-    date: 'Aug 2',
+    date: 'Aug 2026',
     text: 'Completed Machine Learning Foundations, Break Through Tech.',
     link: 'Machine Learning Foundations',
     href: '/Barsat-Khadka-eCornell-ML-Foundations.pdf'
   },
   {
-    date: 'Jun 30',
+    date: 'Jun 2026',
     text: 'Updated MechRL — full version now on arXiv.',
     link: 'MechRL',
     href: 'https://arxiv.org/abs/2605.26343'
   },
   {
-    date: 'Jun 23–26',
+    date: 'Jun 2026',
     text: 'SDSC CIML Summer Institute, UC San Diego.',
     link: 'SDSC CIML Summer Institute',
     href: '/Barsat-Khadka-COA.pdf'
   },
   {
-    date: 'May–Jul',
+    date: 'May 2026',
     text: 'Enrolled in the UR2PhD program (CRA).',
     link: 'UR2PhD program',
     href: 'https://cra.org/ur2phd/'
   },
   {
-    date: 'Apr',
+    date: 'Apr 2026',
     text: 'Joined Open Source Club, USM as Secretary.',
     link: 'Open Source Club, USM',
     href: 'https://www.instagram.com/oscusm/'

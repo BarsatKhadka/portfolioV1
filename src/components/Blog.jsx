@@ -508,11 +508,11 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>1. The reward specification problem</h3>
 
           <p>
-            Every RL system needs someone to define what “good” looks like as a scalar number. This sounds trivial. It is not. Charles Goodhart’s observation was about monetary policy — a statistical regularity breaks down once you start steering by it — and Marilyn Strathern later gave it the form everyone quotes: <em>when a measure becomes a target, it ceases to be a good measure.</em>
+            Every RL system needs someone to define what “good” looks like as a scalar number. This sounds trivial. It is not. Charles Goodhart’s observation (1975) was about monetary policy — a statistical regularity breaks down once you start steering by it — and Marilyn Strathern later gave it the form everyone quotes: <em>when a measure becomes a target, it ceases to be a good measure.</em>
           </p>
 
           <p>
-            RL systems find this with ruthless efficiency. The classic examples are not subtle: an evolved creature rewarded for locomotion that grows tall and falls over, because falling covers ground; an agent rewarded for game score that farms a respawning bonus forever. OpenAI’s boat-racing agent, trained to maximize score, learned to spin in circles collecting pickups rather than finishing the race. None of these was cheating — each was doing exactly what it was told. The reward was wrong.
+            RL systems find this with ruthless efficiency. The classic examples are not subtle: an evolved creature rewarded for locomotion that grows tall and falls over, because falling covers ground; an agent rewarded for game score that farms a respawning bonus forever. OpenAI’s boat-racing agent (Clark and Amodei, 2016), trained to maximize score, learned to spin in circles collecting pickups rather than finishing the race. None of these was cheating — each was doing exactly what it was told. The reward was wrong.
           </p>
 
           <p>
@@ -522,7 +522,7 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>2. Sample inefficiency</h3>
 
           <p>
-            AlphaGo’s policy network was bootstrapped on some 30 million board positions drawn from human games, and AlphaGo Zero played millions of games against itself over three days on a bank of TPUs before it played at that level. A child can learn the rules of Go in an afternoon and be playing reasonably within a few days, on a brain that runs on roughly twenty watts.
+            AlphaGo’s policy network was bootstrapped on some 30 million board positions drawn from human games (Silver et al., 2016), and AlphaGo Zero played millions of games against itself over three days on a bank of TPUs before it played at that level (Silver et al., 2017). A child can learn the rules of Go in an afternoon and be playing reasonably within a few days, on a brain that runs on roughly twenty watts.
           </p>
 
           <p>
@@ -536,7 +536,7 @@ matches chip solution: True`}
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>3. Brittle generalization</h3>
 
           <p>
-            Train an RL agent to walk on flat terrain, then change the friction or move the goal, and a policy that was not trained to expect the change often falls apart. This is the problem domain randomization and sim-to-real transfer exist to attack, and the fact that an entire subfield exists to attack it is the point: robustness here is something you have to engineer in, not something the objective gives you.
+            Train an RL agent to walk on flat terrain, then change the friction or move the goal, and a policy that was not trained to expect the change often falls apart. This is the problem domain randomization and sim-to-real transfer exist to attack (Tobin et al., 2017), and the fact that an entire subfield exists to attack it is the point: robustness here is something you have to engineer in, not something the objective gives you.
           </p>
 
           <p>
@@ -558,13 +558,13 @@ matches chip solution: True`}
           </p>
 
           <p>
-            Tree search of the AlphaZero kind needs a simulator of the environment, which board games hand you for free and the world does not. MuZero is the obvious answer to that and a real advance: it learns a model good enough to plan against, without being given the rules. But what it learns is a model of value, policy and reward — the quantities search consumes — not of the mechanism underneath, which is exactly the level the counterfactual question lives at.
+            Tree search of the AlphaZero kind needs a simulator of the environment, which board games hand you for free and the world does not. MuZero (Schrittwieser et al., 2020) is the obvious answer to that and a real advance: it learns a model good enough to plan against, without being given the rules. But what it learns is a model of value, policy and reward — the quantities search consumes — not of the mechanism underneath, which is exactly the level the counterfactual question lives at.
           </p>
 
           <h3 className="text-[20px] lg:text-[22px] leading-[1.3] mt-10 mb-4" style={{ fontWeight: 600, letterSpacing: '-0.012em' }}>5. The transfer problem</h3>
 
           <p>
-            The honest version of this is narrower than the slogan. AlphaZero plays Go, chess and shogi from one algorithm — but it trains a separate network per game, from scratch, against a given simulator. That is generality of <em>method</em>, not transfer of knowledge: nothing the Go network learned makes the chess network cheaper. And outside games it is harder still — a system that learns to manipulate blocks does not thereby fold laundry. Each new task starts over, with its own samples and its own reward function.
+            The honest version of this is narrower than the slogan. AlphaZero (Silver et al., 2018) plays Go, chess and shogi from one algorithm — but it trains a separate network per game, from scratch, against a given simulator. That is generality of <em>method</em>, not transfer of knowledge: nothing the Go network learned makes the chess network cheaper. And outside games it is harder still — a system that learns to manipulate blocks does not thereby fold laundry. Each new task starts over, with its own samples and its own reward function.
           </p>
 
           <p>
@@ -616,15 +616,15 @@ matches chip solution: True`}
           </p>
 
           <p>
-            <strong>Large language models as a substrate.</strong> LLMs encode a vast amount of world knowledge, causal structure, and compositional reasoning in a form that transfers astonishingly well across domains. They are not RL systems. They are compression engines for human thought. The interesting question is whether RL can be used <em>on top of</em> this substrate (as in RLHF) rather than as a foundation — and whether that hybrid can generalize in ways neither component could alone.
+            <strong>Large language models as a substrate.</strong> LLMs encode a vast amount of world knowledge, causal structure, and compositional reasoning in a form that transfers astonishingly well across domains. They are not RL systems. They are compression engines for human thought. The interesting question is whether RL can be used <em>on top of</em> this substrate (as in RLHF — Ouyang et al., 2022) rather than as a foundation — and whether that hybrid can generalize in ways neither component could alone.
           </p>
 
           <p>
-            <strong>Causal RL and world models.</strong> Work on model-based RL, particularly systems like Dreamer, and on causal representation learning, points toward agents that build structured internal models rather than memorizing stimulus-response mappings. This is a much harder optimization target, but it may be the right one.
+            <strong>Causal RL and world models.</strong> Work on model-based RL, particularly systems like Dreamer (Hafner et al., 2020), and on causal representation learning, points toward agents that build structured internal models rather than memorizing stimulus-response mappings. This is a much harder optimization target, but it may be the right one.
           </p>
 
           <p>
-            <strong>Meta-learning.</strong> Learning to learn — rather than learning a fixed policy — is a structural shift that directly targets the sample efficiency and transfer problems. Systems like MAML frame the goal as finding parameter initializations that can adapt rapidly to new tasks from a small number of examples. This is closer in spirit to how biological learning seems to work.
+            <strong>Meta-learning.</strong> Learning to learn — rather than learning a fixed policy — is a structural shift that directly targets the sample efficiency and transfer problems. MAML (Finn et al., 2017) frames the goal as finding parameter initializations that can adapt rapidly to new tasks from a small number of examples. This is closer in spirit to how biological learning seems to work.
           </p>
 
 
@@ -651,7 +651,7 @@ matches chip solution: True`}
           <h2 className="text-[26px] lg:text-[30px] leading-[1.2] mt-16 mb-5" style={{ fontWeight: 600, letterSpacing: '-0.018em' }}>The work this argues with</h2>
 
           <p>
-            Everything above is an argument about other people’s results, so here is what it is arguing with. The disagreement is with the framing, not the science — each of these is worth reading on its own terms.
+            Everything above is an argument about other people’s results, so here is what it is arguing with — and each claim above names its source where it is made, rather than leaving the two to be matched up afterwards. The disagreement is with the framing, not the science; each of these is worth reading on its own terms.
           </p>
 
           {/* A bibliography, so it sets like one: hanging indent, no markers. */}
@@ -661,6 +661,9 @@ matches chip solution: True`}
             <li>Silver et al., “Mastering the game of Go with deep neural networks and tree search,” <em>Nature</em>, 2016, and “Mastering the game of Go without human knowledge,” <em>Nature</em>, 2017 — the two training regimes I describe above.</li>
             <li>Clark and Amodei, “Faulty reward functions in the wild,” OpenAI, 2016 — the boat that spins in circles.</li>
             <li>Amodei et al., “Concrete problems in AI safety,” 2016 — reward hacking stated as a research agenda rather than an anecdote.</li>
+            <li>Silver et al., “Mastering chess and shogi by self-play,” 2018 — one algorithm, three games, a new network for each.</li>
+            <li>Tobin et al., “Domain randomization for transferring deep neural networks from simulation to the real world,” 2017.</li>
+            <li>Schrittwieser et al., “Mastering Atari, Go, chess and shogi by planning with a learned model,” <em>Nature</em>, 2020 — MuZero.</li>
             <li>Pearl and Mackenzie, <em>The Book of Why</em> — the three-level hierarchy I lean on in §4.</li>
             <li>Hafner et al., “Dream to control: learning behaviors by latent imagination,” 2020 — the world-model line I think is the promising one.</li>
             <li>Finn et al., “Model-agnostic meta-learning for fast adaptation of deep networks,” 2017.</li>
