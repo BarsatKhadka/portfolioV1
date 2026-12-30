@@ -660,9 +660,27 @@ button:focus-visible {
 /* The page's field. Everything — masthead, both columns, footer — sits inside
    it, so the slack above 1440px goes to both margins instead of piling up on
    the right. Below 1440 nothing changes. */
+/* The page always closes on the colophon. A short page — Philosophy is one
+   screen of prose — used to end its content partway down and then trail into
+   flat ground before the plate ever arrived. The shell is a column now, the
+   body grows into whatever is left, and the deep plate sits on the bottom
+   edge, so every page ends deliberately rather than running out. */
 .page-shell {
   max-width: 1440px;
   margin-inline: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.page-body > .flex {
+  flex: 1 0 auto;
 }
 
 .hero-splash {

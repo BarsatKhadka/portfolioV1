@@ -1295,6 +1295,26 @@ export default function Home({ page = 'about' }) {
           >
             <Head kicker="Where I am">Currently</Head>
 
+            {/* The sentence the page was missing. A list of roles says where
+                somebody sits; it never says what they do. A reader who gives
+                this page thirty seconds should leave knowing the field, the
+                institutions and the actual problem — which is also the shape
+                of text a question gets answered from. */}
+            <p className="mb-11 max-w-[560px] text-[18px] lg:text-[19px] leading-[1.72]" style={{ color: 'var(--text)' }}>
+              I am an undergraduate in computer engineering at{' '}
+              <a href="https://www.usm.edu/" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                the University of Southern Mississippi
+              </a>{' '}
+              and a research intern at{' '}
+              <a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
+                Georgia Tech
+              </a>
+              . Most of my work is machine learning for chip design — learning to
+              predict what a clock tree will cost in power, wirelength and skew
+              before it is ever built — and, lately, recovering the circuits a
+              language model actually uses to do a thing.
+            </p>
+
             {/* Roles */}
             <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px]">
               <li className="leading-[1.65]">
