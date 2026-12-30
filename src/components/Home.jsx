@@ -442,7 +442,8 @@ function ExternalMark() {
   );
 }
 
-// The sidebar's kicker — the same small serif label the page uses elsewhere
+// A small-caps serif label — the page's tier-4 mark, used for the kickers
+// in the masthead's right column and above the blocks in the main one.
 function SideLabel({ children, tone = 'var(--accent)' }) {
   return (
     <p className="label m-0 mb-4 text-[13px] leading-4" style={{ color: tone, fontFamily: SERIF }}>

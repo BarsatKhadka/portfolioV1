@@ -70,7 +70,7 @@
     /* Imperial aubergine. Royal in the literal sense, and rare enough on a
        technical page that it reads as a choice rather than a default — which
        the indigo and the claret before it did not. It carries the section
-       kickers, the sidebar labels, the figure numbers, the news marks and the
+       kickers, the small-caps labels, the figure numbers, the news marks and
        nav's active rule; body prose and paper titles stay ink, so the reading
        column stays quiet. The ground and the rail carry the same hue at a
        fraction of the saturation, so the colour runs from the paper up. */
@@ -208,15 +208,10 @@
   -webkit-mask-image: radial-gradient(ellipse 33% 38% at 33% 55%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 34%, rgba(0,0,0,0.66) 56%, rgba(0,0,0,0.34) 72%, rgba(0,0,0,0.12) 86%, transparent 100%) !important;
 }
 
-:root[data-theme="dark"] .sidebar {
-  --sidebar-bg: color-mix(in srgb, #F0EADE 3.5%, var(--bg));
-}
-
 /* The USM dome is black line art on transparency; flip it for night paper */
 :root[data-theme="dark"] .usm-seal {
   filter: invert(1) brightness(1.05);
 }
-
 
 /* A diagram drawn in black ink keeps its own paper, but a full-white plate
    glares on a dark page — dim it to the brightness of lit paper.
@@ -239,7 +234,6 @@
 :root[data-theme="dark"] .paper:hover::before {
   background-color: color-mix(in srgb, var(--accent) 7%, transparent);
 }
-
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
@@ -341,7 +335,6 @@
 
 }
 
-
 .hero {
   background-color: var(--bg);
   background-image: radial-gradient(rgba(33, 22, 48, 0.030) 0.5px, transparent 0.5px);
@@ -407,13 +400,8 @@
   .hero-portrait { width: 168px; height: 224px; }
 }
 
-.hero-name {
-  margin: 0;
-}
-
 /* The news list is a bounded box — rules top and bottom so a half-shown
    entry at the edge reads as "there is more below", not as a cut-off page. */
-
 
 .hero-nav-link {
   border-bottom: 1px solid transparent;
@@ -445,32 +433,12 @@
   background: color-mix(in srgb, var(--text) 14%, transparent);
 }
 
-/* The name breaks line by line, each line rising out of its own clipped band */
-.hero-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-}
-
-.hero-line-inner {
-  display: block;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .hero-line-inner {
-    transform: translateY(112%);
-    animation: heroLineUp 1s cubic-bezier(0.16, 0.84, 0.28, 1) both;
-  }
 
   .hero-fade {
     opacity: 0;
     animation: heroFadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-}
-
-@keyframes heroLineUp {
-  from { transform: translateY(112%); }
-  to { transform: translateY(0); }
 }
 
 @keyframes heroFadeUp {
@@ -553,11 +521,6 @@ button:focus-visible {
 
 /* Mobile responsive */
 @media (max-width: 1023px) {
-  .sidebar {
-    position: relative;
-    width: 100%;
-    border: none;
-  }
 
   .main-content {
     width: 100%;
@@ -565,9 +528,6 @@ button:focus-visible {
   }
 }
 
-/* ── Sidebar ─────────────────────────────────────────────────────────────
-   --sidebar-bg is an opaque twin of --panel over --bg, so the pinned masthead
-   can cover the dossier passing behind it without hard-coding a colour. */
 /* The top bar. It rides above everything, carries no ground of its own, and
    sits on the page's paper — the rule under it is the only thing marking it,
    and it fades at both ends so the bar has no box around it. */
@@ -597,15 +557,6 @@ button:focus-visible {
 @media (min-width: 1024px) {
   .top-bar { padding-top: 1.4rem; padding-bottom: 1.1rem; }
   .top-bar::after { left: 2.5rem; right: 2.5rem; }
-}
-
-/* The rail's ground is painted on the shell, not on the column. The column
-   stops where the two-column row stops, so its background used to end in a
-   hard edge partway down the last screen, with the footer below it on bare
-   paper — the rail appeared to vanish. As a gradient on the shell it runs the
-   whole document, behind the footer too. */
-.sidebar {
-  border-color: var(--border) !important;
 }
 
 .page-shell {
@@ -663,21 +614,6 @@ button:focus-visible {
 
 /* The column holds still while the page moves under it. It is sized to fit a
    screen, so nothing is trapped in an inner scroller. */
-@media (min-width: 1024px) {
-  .sidebar-inner {
-    position: sticky;
-    top: 0;
-    max-height: 100svh;
-    /* `hidden` cut the last rows off on any window shorter than the column —
-       a 1280x720 laptop lost the distinctions entirely, with nothing to say
-       so. `auto` shows a thin bar only in that case, and never otherwise. */
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--text) 24%, transparent) transparent;
-  }
-}
-
 /* ── Papers ──────────────────────────────────────────────────────────────
    A paper is the unit of a research page, so the whole row answers to the
    pointer: the title underlines on hover, and the row itself lifts a shade
@@ -725,7 +661,6 @@ button:focus-visible {
 .paper-title a:hover {
   color: var(--accent) !important;
 }
-
 
 /* ── Splash art ──────────────────────────────────────────────────────────
    Pinned to the viewport and dissolved by scroll (opacity is driven in JS so
@@ -820,22 +755,6 @@ button:focus-visible {
   .hero-nav-link,
   header nav {
     display: none !important;
-  }
-
-  /* The identity card leads a printed inner page; the home page's record
-     does not — the masthead already carries the identity. */
-  .sidebar:not(.sidebar--record) {
-    order: -1 !important;
-  }
-
-  .sidebar,
-  .sidebar-pin {
-    background: none !important;
-    border: 0 !important;
-    position: static !important;
-    height: auto !important;
-    overflow: visible !important;
-    width: 100% !important;
   }
 
   /* The wrapper paints the ground as an inline style, which beats a stylesheet */
@@ -975,19 +894,6 @@ button:focus-visible {
 /* An inline chip should not push the punctuation that follows it away */
 .code-inline {
   margin: 0 -0.08em;
-}
-
-/* The contact marks under the portrait: ink at rest, accent and a small lift
-   under the pointer, so they answer like the rest of the page's links. */
-.contact-mark {
-  display: inline-flex;
-  transition: color 180ms ease, transform 180ms ease;
-}
-
-.contact-mark:hover,
-.contact-mark:focus-visible {
-  color: var(--accent);
-  transform: translateY(-2px);
 }
 
 /* A callout answers as one object: the leader, the name and the mark all take
