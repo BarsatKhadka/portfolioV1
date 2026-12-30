@@ -318,34 +318,7 @@ const CONTACT_MARKS = {
   ),
 };
 
-// The two institutions, as marks that link. They appear in the hero on the
-// home page and in the rail on the inner pages, so they live here once.
-function InstitutionGT() {
-  return (
-    <a
-      href="https://www.gatech.edu/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="contact-mark flex items-start gap-3.5 no-underline"
-      style={{ color: 'var(--text)' }}
-    >
-      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, marginTop: 1 }}>
-        <path d="M12 2.6 2.4 7.4v1.5h19.2V7.4L12 2.6Z" fill="currentColor" opacity="0.9" />
-        <path d="M4.6 10.4v7.2M8.9 10.4v7.2M15.1 10.4v7.2M19.4 10.4v7.2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M2.4 19.1h19.2v1.9H2.4z" fill="currentColor" opacity="0.9" />
-      </svg>
-      <span className="min-w-0">
-        <span className="block" style={{ fontSize: 14, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.01em' }}>
-          Georgia Institute of Technology
-        </span>
-        <span className="block mt-0.5" style={{ fontSize: 12.5, lineHeight: 1.45, color: 'var(--faint)' }}>
-          gatech.edu
-        </span>
-      </span>
-    </a>
-  );
-}
-
+// The school, as a mark that links.
 function InstitutionUSM() {
   return (
     <div className="flex items-start gap-3.5">
@@ -1184,11 +1157,11 @@ export default function Home({ page = 'about' }) {
             <div className="hero-fade" style={{ animationDelay: '0.70s' }}>
               <ContactCallouts items={contacts} />
             </div>
+            {/* Only the school here. "Research intern at Georgia Tech" is the
+                first line of the posts on the left — printing it again as a
+                mark on the right is the same fact twice in one screen. The
+                degree is the thing the posts do not carry. */}
             <div className="hero-fade mt-9" style={{ animationDelay: '0.76s' }}>
-              <SideLabel>Research intern at</SideLabel>
-              <InstitutionGT />
-            </div>
-            <div className="hero-fade mt-7" style={{ animationDelay: '0.80s' }}>
               <SideLabel>Studying at</SideLabel>
               <InstitutionUSM />
             </div>
@@ -1323,53 +1296,9 @@ export default function Home({ page = 'about' }) {
               language model actually uses to do a thing.
             </p>
 
-            {/* Roles */}
-            <ul className="list-none p-0 m-0 mb-12 space-y-4 text-[17px]">
-              <li className="leading-[1.65]">
-                Research Intern at{' '}
-                <a
-                  href="https://www.gatech.edu/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-slide"
-                >
-                  Georgia Institute of Technology
-                </a>
-              </li>
-              <li className="leading-[1.65]">
-                Research Software Engineer at{' '}
-                <a
-                  href="https://www.usm.edu/advanced-analytics-security/index.php"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-slide"
-                >
-                  Institute of Advanced Analytics &amp; Security
-                </a>
-              </li>
-              <li className="leading-[1.65]">
-                Research Assistant,{' '}
-                <a
-                  href="https://cil.usm.edu/people"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-slide"
-                >
-                  Cyber Innovations Lab
-                </a>
-              </li>
-              <li className="leading-[1.65]">
-                Secretary,{' '}
-                <a
-                  href="https://www.instagram.com/oscusm/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-slide"
-                >
-                  Open Source Club, USM
-                </a>
-              </li>
-            </ul>
+            {/* The posts are in the masthead now. They were here as well, so
+                the page listed the same four twice — the duplication this
+                restructure existed to remove. */}
 
 
             {/* Opener */}
