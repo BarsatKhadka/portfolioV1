@@ -137,6 +137,8 @@ function bake(html, page) {
 
   const metas = [
     ['name', 'description', page.description],
+    ['property', 'og:image', page.ogImage],
+    ['name', 'twitter:image', page.ogImage],
     ['property', 'og:title', page.ogTitle],
     ['property', 'og:description', page.ogDescription],
     ['property', 'og:type', page.ogType],

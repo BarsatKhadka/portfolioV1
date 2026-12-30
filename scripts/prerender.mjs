@@ -113,6 +113,36 @@ for (const route of ROUTES) {
   if (!route.path.startsWith('/blogs/')) delete payload.markdown;
   else payload.markdown = `<!-- ${canonical} -->\n\n${captured.markdown}\n`;
 
+
+  // A share card per route, set in the page's own type on the page's own
+  // ground. One static og.jpg meant all eight pages previewed identically in
+  // a chat or a timeline — the preview said nothing about which page it was.
+  const ogTitle = captured.title.replace(/ · Barsat Khadka$/, '');
+  const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  await card.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' });
+  await card.evaluate(({ title, sub }) => {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.body.innerHTML = `
+      <div style="position:fixed;inset:0;background:var(--bg);padding:84px 96px;
+                  display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box">
+        <div style="font:500 13px/1 'Archivo',sans-serif;letter-spacing:.14em;
+                    text-transform:uppercase;color:var(--accent)">barsat.dev</div>
+        <div>
+          <div style="font:600 ${title.length > 46 ? 58 : 72}px/1.08 'Source Serif 4',serif;
+                      letter-spacing:-.025em;color:var(--text);max-width:960px">${title}</div>
+          <div style="margin-top:28px;font:400 24px/1.4 'Source Serif 4',serif;color:var(--faint)">${sub}</div>
+        </div>
+        <div style="font:600 22px/1 'Source Serif 4',serif;color:var(--text)">
+          Barsat Khadka <span style="font-family:'Noto Serif Devanagari',serif;font-weight:400;
+          font-size:15px;color:var(--gilt);margin-left:10px">बर्सत खड्का</span></div>
+      </div>`;
+  }, { title: ogTitle, sub: clamp(captured.description || '', 116) });
+  await card.waitForTimeout(500);
+  await mkdir('public/og', { recursive: true });
+  await card.screenshot({ path: `public/og/${route.name}.jpg`, type: 'jpeg', quality: 88 });
+  await card.close();
+  payload.ogImage = `${ORIGIN}/og/${route.name}.jpg`;
+
   await writeFile(join(OUT, `${route.name}.json`), JSON.stringify(payload, null, 1));
 
   const chars = captured.root.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
@@ -122,3 +152,11 @@ for (const route of ROUTES) {
 await browser.close();
 server.close();
 console.log(`\n  wrote ${ROUTES.length} pages to ${OUT}/ — commit it; the deploy build reads it without a browser.`);
+
+// Cut on a word, not mid-syllable: a share card that ends "circuit discovery
+// for" reads as broken rather than abbreviated.
+function clamp(text, max) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '') + '…';
+}
