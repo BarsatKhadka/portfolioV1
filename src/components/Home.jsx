@@ -1025,7 +1025,7 @@ export default function Home({ page = 'about' }) {
 
       {/* ░░ Hero — a clean typographic masthead ░░ */}
       {isHome && (
-      <header className="hero relative w-full min-h-[78svh] flex flex-col justify-between gap-10 overflow-hidden px-5 sm:px-8 lg:px-10 pt-9 lg:pt-12 pb-7 lg:pb-9">
+      <header className="hero relative w-full overflow-hidden px-5 sm:px-8 lg:px-10 pt-7 lg:pt-9 pb-3 lg:pb-4">
         <div aria-hidden="true" className="hero-aura" />
 
         {/* Splash art — pinned to the viewport, dissolves into the paper as you scroll past.
@@ -1104,14 +1104,6 @@ export default function Home({ page = 'about' }) {
           </div>
 
           <div className="hero-id-main min-w-0">
-            {/* The tagline is the heading now — the h1 the page needs for
-                structure, and the sentence he chose to lead with. */}
-            <h1
-              className="hero-fade m-0 text-[26px] lg:text-[34px] leading-[1.3]"
-              style={{ animationDelay: '0.28s', fontFamily: SERIF, fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--text)', maxWidth: 560 }}
-            >
-              I like and enjoy research. I also love to read philosophy.
-            </h1>
 
 
             {/* The posts, where the long paragraph was. A list of where
@@ -1152,16 +1144,29 @@ export default function Home({ page = 'about' }) {
                 </div>
               )}
             </div>
+
+            {/* The tagline is the heading now — the h1 the page needs for
+                structure, and the sentence he chose to lead with. */}
+            <h1
+              className="hero-fade mt-10 text-[26px] lg:text-[34px] leading-[1.3]"
+              style={{ animationDelay: '0.66s', fontFamily: SERIF, fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--text)', maxWidth: 560 }}
+            >
+              I like and enjoy research. I also love to read philosophy.
+            </h1>
           </div>
 
           <div className="hero-id-links" style={{ color: 'var(--text)' }}>
             <div className="hero-fade" style={{ animationDelay: '0.70s' }}>
               <ContactCallouts items={contacts} />
             </div>
-            {/* No institutions here. "Research intern at Georgia Tech" is the
-                first line of the posts on the left, and the degree is in the
-                record below — printing either again as a mark on the right is
-                the same fact twice in one screen. */}
+            {/* The degree sits here, under the ways to reach him. Georgia
+                Tech is not repeated: it is the first line of the posts on the
+                left, and printing it again as a mark would be the same fact
+                twice in one screen. */}
+            <div className="hero-fade mt-9" style={{ animationDelay: '0.76s' }}>
+              <SideLabel>Studying at</SideLabel>
+              <InstitutionUSM />
+            </div>
           </div>
 
         </div>
@@ -1174,45 +1179,12 @@ export default function Home({ page = 'about' }) {
           hero paints its own opaque ground, so a rail measured from the top of
           the shell was invisible behind it and then appeared all at once at
           the hero's bottom edge, as a hard horizontal line. */}
-      <div className={`page-body${isHome ? '' : ' page-body--bare'}`}>
+      <div className="page-body page-body--bare">
       <div className="flex flex-col lg:flex-row">
 
-        {/* The rail is the home page's record and nothing else. The inner
-            pages carry none: the masthead above them already says whose site
-            this is, and a column repeating the same identity beside every
-            page was furniture rather than information. The posts moved up
-            into the masthead, so the record is the degree and the honours. */}
-        {isHome && (
-        <aside className="sidebar sidebar--record order-2 lg:order-none w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0">
-          <div className="sidebar-inner px-5 sm:px-8 lg:px-10 pt-10 lg:pt-14 pb-12">
-            <div className="mt-9">
-              <SideLabel>Studying at</SideLabel>
-              <InstitutionUSM />
-
-              {/* Same record, set flush under the school — no second rule */}
-              <div className="mt-4 pl-10">
-                <SideLabel>Distinctions</SideLabel>
-                <ul className="list-none p-0 m-0 space-y-1.5">
-                  {honors.map((h) => (
-                    <li key={h.title} className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text)' }}>
-                      {h.title}
-                      {h.detail && (
-                        <span className="ml-1.5 whitespace-nowrap" style={{ color: 'var(--faint)', fontFamily: SERIF, fontStyle: 'italic' }}>
-                          {h.detail}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </aside>
-        )}
 
         {/* Main Content */}
-        <main id="main-content" className={`main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 ${isHome ? 'lg:max-w-[720px] lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24' : 'lg:max-w-[720px] lg:pl-[120px] lg:pr-10'}`}>
+        <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 lg:max-w-[720px] lg:pl-[120px] lg:pr-10">
 
 
           {/* About Section */}
@@ -1221,7 +1193,7 @@ export default function Home({ page = 'about' }) {
             id="news"
             data-reveal
             ref={(el) => (sectionsRef.current.news = el)}
-            className="relative mb-24 lg:mb-28 pt-14 lg:pt-20"
+            className="relative mb-24 lg:mb-28 pt-5 lg:pt-6"
           >
             <Head kicker="Lately">News</Head>
       <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
@@ -1309,6 +1281,17 @@ export default function Home({ page = 'about' }) {
             </div>
 
             <div className="mt-16">
+              <div className="mb-12">
+                <SideLabel>Distinctions</SideLabel>
+                <ul className="list-none p-0 m-0 space-y-1.5">
+                  {honors.map((h) => (
+                    <li key={h.title} className="text-[14.5px] leading-[1.5]" style={{ color: 'var(--text)' }}>
+                      {h.title}
+                      {h.detail && <span className="italic" style={{ color: 'var(--faint)' }}> {h.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div>
                 <SideLabel>Formerly</SideLabel>
                 <ol className="list-none p-0 m-0 space-y-4">
