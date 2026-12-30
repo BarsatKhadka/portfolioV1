@@ -724,7 +724,7 @@ export const PAGES = [
 // its own line above the content everywhere else.
 export function SectionNav({ page }) {
   return (
-    <nav aria-label="Sections" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <nav aria-label="Sections" className="section-nav flex items-center gap-x-5">
       {PAGES.map((s) => {
         const active = page === s.id;
         return (
@@ -1017,7 +1017,7 @@ export default function Home({ page = 'about' }) {
       {/* One nav, at the top, on every page — not repeated at the foot of the
           masthead on one page and above the head on the others. The theme
           sits at its right, where a reader looks for it. */}
-      <div className="top-bar flex items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+      <div className="top-bar flex items-start justify-between gap-5 px-5 sm:px-8 lg:px-10">
         <SectionNav page={page} />
         <ThemeToggle className="shrink-0" />
       </div>

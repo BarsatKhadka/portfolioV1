@@ -1115,7 +1115,7 @@ print(f"SAIF file generated at: {SAIF_FILE}")
       {/* The same bar the rest of the site carries. An essay used to be the
           one place with no way on anywhere — a reader who finished it could
           go back, and nowhere else. */}
-      <div className="top-bar flex items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+      <div className="top-bar flex items-start justify-between gap-5 px-5 sm:px-8 lg:px-10">
         <SectionNav page="publications" />
         <ThemeToggle className="shrink-0" />
       </div>

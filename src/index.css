@@ -1047,3 +1047,24 @@ button:focus-visible {
     --colophon-faint: #333333 !important;
   }
 }
+
+/* One row, always. Five sections and a theme toggle wrapped to three rows on a
+   phone — 195px of furniture before a word of the page, with the toggle
+   stranded between row two and row three and the active underline nowhere
+   near the item it marked. It scrolls sideways instead, which is what a
+   narrow screen wants from a row of sections. */
+.section-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.section-nav::-webkit-scrollbar { display: none; }
+.section-nav > * { flex: 0 0 auto; }
+
+@media (min-width: 680px) {
+  .section-nav { flex-wrap: wrap; overflow-x: visible; }
+}
