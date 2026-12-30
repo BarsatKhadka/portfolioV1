@@ -1211,7 +1211,7 @@ export default function Home({ page = 'about' }) {
         )}
 
         {/* Main Content */}
-        <main id="main-content" className={`main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 ${isHome ? 'lg:max-w-[720px] lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24' : 'lg:max-w-[760px] lg:px-10 lg:mx-auto'}`}>
+        <main id="main-content" className={`main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 ${isHome ? 'lg:max-w-[720px] lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24' : 'lg:max-w-[720px] lg:pl-[120px] lg:pr-10'}`}>
 
 
           {/* About Section */}
