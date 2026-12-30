@@ -966,6 +966,14 @@ export default function Home({ page = 'about' }) {
           as one document. */}
       <div className="page-shell">
 
+      {/* One nav, at the top, on every page — not repeated at the foot of the
+          masthead on one page and above the head on the others. The theme
+          sits at its right, where a reader looks for it. */}
+      <div className="top-bar flex items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
+        <SectionNav page={page} />
+        <ThemeToggle className="shrink-0" />
+      </div>
+
       {/* ░░ Hero — a clean typographic masthead ░░ */}
       {isHome && (
       <header className="hero relative w-full min-h-[78svh] flex flex-col justify-between gap-10 overflow-hidden px-5 sm:px-8 lg:px-10 pt-9 lg:pt-12 pb-7 lg:pb-9">
@@ -1066,9 +1074,6 @@ export default function Home({ page = 'about' }) {
             className="hero-fade w-full min-w-0 min-[1120px]:w-[380px] xl:w-[440px] min-[1120px]:flex-shrink-0 pt-7 min-[1120px]:pt-1"
             style={{ animationDelay: '0.9s' }}
           >
-            <div className="mb-7">
-              <ThemeToggle />
-            </div>
             <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
               <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
               News
@@ -1109,10 +1114,7 @@ export default function Home({ page = 'about' }) {
           </aside>
         </div>
 
-        {/* Bottom — contents index */}
-        <div className="hero-fade relative z-10 flex flex-wrap items-end justify-between gap-y-4 gap-x-8 pt-2" style={{ animationDelay: '1s' }}>
-          <SectionNav page={page} />
-        </div>
+
       </header>
       )}
 
@@ -1279,11 +1281,7 @@ export default function Home({ page = 'about' }) {
 
         {/* Main Content */}
         <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24">
-          {!isHome && (
-            <div className="page-nav">
-              <SectionNav page={page} />
-            </div>
-          )}
+
 
           {/* About Section */}
           {page === 'about' && (
@@ -1291,7 +1289,7 @@ export default function Home({ page = 'about' }) {
             id="about"
             data-reveal
             ref={(el) => (sectionsRef.current.about = el)}
-            className={`relative mb-[120px] lg:mb-40 ${isHome ? 'pt-14 lg:pt-20' : ''}`}
+            className={`relative mb-[120px] lg:mb-40 ${isHome ? 'pt-14 lg:pt-20' : 'pt-10 lg:pt-16'}`}
           >
             <Head kicker="Where I am">Currently</Head>
 
