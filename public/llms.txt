@@ -41,7 +41,7 @@
 - [MechRL: Reinforcement Learning Agents Perform Circuit Discovery for Mechanistic Interpretability](https://arxiv.org/abs/2605.26343): Accepted, Interp4Discovery Workshop @ NeurIPS 2026. Barsat Khadka. One pruning policy removes edges from a GPT-2 computation graph under a faithfulness reward, recovering a circuit for twelve behaviours and transferring to held-out ones.
 - [SwiftCTS: Fast Cross-Design Prediction and Pareto Optimization of Clock Tree Metrics via Few-Shot Calibration](https://arxiv.org/abs/2606.11348): Preprint, under review at ICCAD 2026. Barsat Khadka, Kawsher Roxy, Md Rubel Ahmed. Placement features feed a lightweight surrogate that predicts CTS metrics; K-shot calibration transfers it to a new design, and NSGA-II returns the Pareto front.
 - [Filter then Verify: Multiphase Social Engineering Attack Detection using GNN and BERT](https://arxiv.org/abs/2605.17201): Preprint, under submission to Springer. Barsat Khadka, Prasant Koirala, Kshitiz Neupane, Nick Rahimi.
-- [CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator](https://openreview.net/forum?id=iFzJJksIU2): Accepted short paper, A3 Workshop at MICRO 2026.
+- [CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator](https://openreview.net/forum?id=iFzJJksIU2): Accepted short paper, A3 Workshop @ MICRO 2026.
 
 ## Technical reports
 

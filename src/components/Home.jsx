@@ -92,6 +92,17 @@ const research = [
     ]
   },
   {
+    // No author line: the paper is real and accepted, but OpenReview puts the
+    // record behind a bot check and both of its APIs return nothing for this
+    // id, so the co-authors are not retrievable. An entry with no byline
+    // states less than it knows; an invented byline would state more.
+    title: 'CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator',
+    venue: 'A3 Workshop @ MICRO 2026 (short paper)',
+    status: 'accepted',
+    link: 'https://openreview.net/forum?id=iFzJJksIU2',
+    links: [{ label: 'OpenReview', href: 'https://openreview.net/forum?id=iFzJJksIU2' }],
+  },
+  {
     title: 'Filter then Verify: Multiphase Social Engineering Attack Detection using GNN and BERT',
     authors: 'Barsat Khadka, Prasant Koirala, Kshitiz Neupane, Nick Rahimi',
     venue: 'Under submission to Springer',
@@ -139,12 +150,6 @@ const technicalReports = [
     figureCaption: 'Four hardware contexts share one issue stage and one time reference.',
     imageHref: '/polyrhythm_architecture.webp'
   },
-  {
-    title: 'CHIA-OpenROAD: An Agentic RTL-to-GDS Loop with a Replaceable Surrogate Evaluator',
-    href: 'https://openreview.net/forum?id=iFzJJksIU2',
-    venue: 'In proceedings of A3 Workshop at MICRO (short paper)',
-    year: 'Sep 2026'
-  }
 ];
 
 // A few notes I keep — kept short on purpose.
@@ -873,7 +878,7 @@ export default function Home({ page = 'about' }) {
         '@id': item.link,
         headline: item.title,
         name: item.title,
-        author: authorNodes(item.authors),
+        ...(item.authors ? { author: authorNodes(item.authors) } : {}),
         url: item.link,
         ...(item.figureCaption ? { abstract: item.figureCaption } : {}),
         about: researchTerms,
