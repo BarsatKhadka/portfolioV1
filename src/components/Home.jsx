@@ -211,12 +211,30 @@ const news = [
   }
 ];
 
+// A term on its own says what field you are in; a term with a line under it
+// says what you actually do in it. The second is what a reader skims for and
+// what a retriever can quote — each of these is drawn from a paper below.
 const researchInterests = [
-  'Machine Learning for Chip Design / Electronic Design Automation (EDA)',
-  'Computer Architecture and Memory Systems',
-  'World Models',
-  'Mechanistic Interpretability'
+  {
+    term: 'Machine learning for chip design',
+    detail: 'Surrogate models that predict power, wirelength and skew from placement, so a clock tree can be tuned before it is routed.',
+  },
+  {
+    term: 'Computer architecture',
+    detail: 'Programmable I/O and timing — four hardware contexts sharing one issue stage and one time reference.',
+  },
+  {
+    term: 'World models',
+    detail: 'Models that learn a design flow well enough to plan against, rather than memorising one path through it.',
+  },
+  {
+    term: 'Mechanistic interpretability',
+    detail: 'Recovering the circuit a network actually uses for a behaviour, by pruning its computation graph under a faithfulness reward.',
+  },
 ];
+
+// The bare terms, for the places that want a list of strings.
+const researchTerms = researchInterests.map((r) => r.term);
 
 const education = {
   school: 'The University of Southern Mississippi',
@@ -723,7 +741,7 @@ export default function Home() {
       },
       homeLocation: { '@type': 'Place', name: 'Hattiesburg, Mississippi, United States' },
       worksFor: GT,
-      knowsAbout: researchInterests.concat([
+      knowsAbout: researchTerms.concat([
         'Clock tree synthesis',
         'Graph neural networks for EDA',
         'OpenROAD',
@@ -757,7 +775,7 @@ export default function Home() {
         author: authorNodes(item.authors),
         url: item.link,
         ...(item.figureCaption ? { abstract: item.figureCaption } : {}),
-        about: researchInterests,
+        about: researchTerms,
         ...(accepted
           ? { isPartOf: { '@type': 'PublicationEvent', name: item.venue } }
           : { creativeWorkStatus: 'Preprint, under review' }),
@@ -786,7 +804,7 @@ export default function Home() {
       url: `${SITE}/blogs/${pub.slug}`,
       ...(iso(pub.year) ? { datePublished: iso(pub.year) } : {}),
       inLanguage: 'en',
-      keywords: researchInterests.join(', '),
+      keywords: researchTerms.join(', '),
       isPartOf: { '@id': `${SITE}/#website` },
     }));
 
@@ -1303,9 +1321,14 @@ export default function Home() {
               </div>
               <div>
                 <SideLabel>Research interests</SideLabel>
-                <ul className="list-none p-0 m-0 space-y-2">
+                <ul className="list-none p-0 m-0 space-y-4">
                   {researchInterests.map((r) => (
-                    <li key={r} className="text-[14.5px] leading-[1.45]" style={{ color: 'var(--text)' }}>{r}</li>
+                    <li key={r.term} className="text-[14.5px] leading-[1.45]">
+                      <span style={{ color: 'var(--text)', fontWeight: 600 }}>{r.term}</span>
+                      <span className="block mt-0.5 text-[13.5px] leading-[1.55]" style={{ color: 'var(--faint)' }}>
+                        {r.detail}
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </div>

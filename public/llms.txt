@@ -30,10 +30,10 @@
 
 ## Research interests
 
-- Machine learning for chip design / electronic design automation (EDA)
-- Computer architecture and memory systems
-- World models
-- Mechanistic interpretability
+- **Machine learning for chip design.** Surrogate models that predict power, wirelength and skew from placement, so a clock tree can be tuned before it is routed.
+- **Computer architecture.** Programmable I/O and timing — four hardware contexts sharing one issue stage and one time reference.
+- **World models.** Models that learn a design flow well enough to plan against, rather than memorising one path through it.
+- **Mechanistic interpretability.** Recovering the circuit a network actually uses for a behaviour, by pruning its computation graph under a faithfulness reward.
 
 ## Papers
 
