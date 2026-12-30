@@ -252,10 +252,10 @@ const formerRoles = [
 // The posts, as data — the rail renders them on the home page, where the
 // masthead has already said who and where.
 const currentRoles = [
-  { title: 'Research Intern', org: 'Georgia Institute of Technology' },
-  { title: 'Research Software Engineer', org: 'Institute of Advanced Analytics & Security' },
-  { title: 'Research Assistant', org: 'Cyber Innovations Lab' },
-  { title: 'Secretary', org: 'Open Source Club, USM' },
+  { title: 'Research Intern', org: 'Georgia Institute of Technology', href: 'https://www.gatech.edu/' },
+  { title: 'Research Software Engineer', org: 'Institute of Advanced Analytics & Security', href: 'https://www.usm.edu/advanced-analytics-security/' },
+  { title: 'Research Assistant', org: 'Cyber Innovations Lab', href: 'https://cil.usm.edu/people' },
+  { title: 'Secretary', org: 'Open Source Club, USM', href: 'https://www.instagram.com/oscusm/' },
 ];
 
 const contacts = [
@@ -1110,83 +1110,54 @@ export default function Home({ page = 'about' }) {
               decoding="async"
               className="hero-portrait block"
             />
+            {/* The name sits under the portrait rather than running as a
+                104px masthead, which is what frees the left column for the
+                posts. It is still the first thing the eye lands on in this
+                column, and the Devanagari still carries the gold. */}
+            <p
+              className="m-0 mt-5"
+              style={{ fontFamily: NAME, fontSize: 30, fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.1, color: 'var(--text)' }}
+            >
+              Barsat Khadka
+            </p>
+            <p
+              className="m-0 mt-1"
+              lang="ne"
+              style={{ fontFamily: DEVANAGARI, fontSize: 15, fontWeight: 400, lineHeight: 1.5, color: 'var(--gilt)' }}
+            >
+              बर्सत खड्का
+            </p>
           </div>
 
           <div className="hero-id-main min-w-0">
+            {/* The tagline is the heading now — the h1 the page needs for
+                structure, and the sentence he chose to lead with. */}
             <h1
-              className="hero-name"
-              style={{
-                fontFamily: NAME,
-                lineHeight: 0.94,
-                letterSpacing: '-0.03em',
-                fontWeight: 600,
-                fontSize: 'clamp(54px, 7.2vw, 104px)',
-                maxWidth: 620,
-              }}
-            >
-              <span className="hero-line"><span className="hero-line-inner" style={{ animationDelay: '0.18s' }}>Barsat </span></span>
-              <span className="hero-line">
-                <span className="hero-line-inner" style={{ animationDelay: '0.26s', fontWeight: 400, color: 'var(--muted)' }}>
-                  Khadka
-                  {/* Inline, trailing the name — bound to it, not floating
-                      above the masthead on a line of its own. It has to sit
-                      inside hero-line-inner or the clip animation cuts it. */}
-                  <span
-                    lang="ne"
-                    style={{
-                      fontFamily: DEVANAGARI,
-                      fontSize: '0.30em',
-                      fontWeight: 400,
-                      /* The one metallic note, in the first screen. News went
-                         down to the main column in the restructure and took
-                         the gilt with it, which left the masthead purple with
-                         no gold — half of the pairing. It belongs on the name:
-                         the page now opens and closes on the same gold mark,
-                         and it is still the only gilt thing here. */
-                      color: 'var(--gilt)',
-                      letterSpacing: 0,
-                      marginLeft: '0.34em',
-                      verticalAlign: '0.08em',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    बर्सत खड्का
-                  </span>
-                </span>
-              </span>
-            </h1>
-
-            <p
-              className="hero-fade mt-7 lg:mt-8 text-[20px] lg:text-[26px] leading-[1.38]"
-              style={{ animationDelay: '0.42s', fontFamily: SERIF, color: 'var(--text)', maxWidth: 520 }}
+              className="hero-fade m-0 text-[26px] lg:text-[34px] leading-[1.3]"
+              style={{ animationDelay: '0.28s', fontFamily: SERIF, fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--text)', maxWidth: 560 }}
             >
               I like and enjoy research. I also love to read philosophy.
-            </p>
+            </h1>
 
-            <div
-              className="hero-fade mt-8 text-[17px] lg:text-[19px] leading-[1.72]"
-              style={{ animationDelay: '0.52s', color: 'var(--text)', maxWidth: 560 }}
-            >
-              <p className="m-0">
-                I am an undergraduate in computer engineering at{' '}
-                <a href="https://www.usm.edu/" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
-                  the University of Southern Mississippi
-                </a>{' '}
-                and a research intern at{' '}
-                <a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer" className="link-slide" style={{ color: 'var(--accent)' }}>
-                  Georgia Tech
-                </a>
-                .
-              </p>
-              <p className="m-0 mt-5">
-                Most of my work is machine learning for chip design — surrogate
-                models that predict what a clock tree will cost in power,
-                wirelength and skew before it is ever routed, so a designer can
-                choose between flows in minutes instead of hours. Lately I have
-                also been recovering the circuits a language model actually uses
-                to do a thing.
-              </p>
-            </div>
+
+            {/* The posts, where the long paragraph was. A list of where
+                somebody actually is answers the question faster than a
+                paragraph about it, and it is what a reader came for. */}
+            <ul className="hero-fade list-none p-0 m-0 mt-9 space-y-4" style={{ animationDelay: '0.46s', maxWidth: 560 }}>
+              {currentRoles.map((r) => (
+                <li key={r.title} className="text-[17px] lg:text-[18px] leading-[1.5]">
+                  <span style={{ color: 'var(--text)' }}>{r.title}</span>
+                  {r.href ? (
+                    <a href={r.href} target="_blank" rel="noopener noreferrer" className="link-slide block mt-0.5 text-[15px]" style={{ color: 'var(--accent)' }}>
+                      {r.org}
+                    </a>
+                  ) : (
+                    <span className="block mt-0.5 text-[15px]" style={{ color: 'var(--faint)' }}>{r.org}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+
 
             <div className="hero-fade mt-7" style={{ animationDelay: '0.62s' }}>
               <button
@@ -1233,117 +1204,17 @@ export default function Home({ page = 'about' }) {
           hero paints its own opaque ground, so a rail measured from the top of
           the shell was invisible behind it and then appeared all at once at
           the hero's bottom edge, as a hard horizontal line. */}
-      <div className="page-body">
+      <div className={`page-body${isHome ? '' : ' page-body--bare'}`}>
       <div className="flex flex-col lg:flex-row">
 
-        {/* Left Sidebar */}
-        <aside className="sidebar order-2 lg:order-none w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0">
+        {/* The rail is the home page's record and nothing else. The inner
+            pages carry none: the masthead above them already says whose site
+            this is, and a column repeating the same identity beside every
+            page was furniture rather than information. The posts moved up
+            into the masthead, so the record is the degree and the honours. */}
+        {isHome && (
+        <aside className="sidebar sidebar--record order-2 lg:order-none w-full lg:w-[400px] xl:w-[432px] 2xl:w-[464px] flex-shrink-0">
           <div className="sidebar-inner px-5 sm:px-8 lg:px-10 pt-10 lg:pt-14 pb-12">
-
-            {/* On the home page the masthead already carries the identity and
-                both institutions, so the rail holds the record instead: the
-                posts, the degree, the distinctions. Repeating the portrait and
-                the name under a masthead that just said them is the kind of
-                duplication the reference does not have. */}
-            {isHome ? (
-              <div>
-                <SideLabel>Positions</SideLabel>
-                <ul className="list-none p-0 m-0 space-y-3.5">
-                  {currentRoles.map((r) => (
-                    <li key={r.title} className="text-[13.5px] leading-[1.45]">
-                      <span style={{ color: 'var(--text)', fontWeight: 500 }}>{r.title}</span>
-                      <span className="block" style={{ color: 'var(--faint)' }}>{r.org}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <>
-              {/* Masthead band — the portrait and the identity as two boxes of one height.
-                  It pins; the dossier below it scrolls away with the page. */}
-              <div className="pb-2">
-                <div className="flex items-start gap-5">
-                  <img
-                    src={portrait}
-                    alt="Barsat Khadka"
-                    width="120"
-                    height="160"
-                    {...{ fetchpriority: 'high' }}
-                    decoding="async"
-                    className="shrink-0 object-cover"
-                    style={{
-                      width: 120,
-                      height: 160,
-                      objectPosition: 'center top',
-                      filter: 'grayscale(0.15) contrast(1.02)',
-                      boxShadow: 'var(--plate-shadow)',
-                    }}
-                  />
-  
-                  {/* -5px lifts the cap of the B flush with the top edge of the photo */}
-                  <div className="min-w-0 flex flex-col" style={{ minHeight: 160, marginTop: -5 }}>
-                    <p
-                      className="m-0"
-                      style={{ fontFamily: NAME, fontSize: 22, fontWeight: 600, lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--text)' }}
-                    >
-                      Barsat Khadka
-                    </p>
-                    <p
-                      className="m-0 mt-[3px]"
-                      lang="ne"
-                      style={{ fontFamily: DEVANAGARI, fontSize: 14, lineHeight: 1.5, color: MARK }}
-                    >
-                      बर्सत खड्का
-                    </p>
-  
-                    <p className="m-0 mt-3 flex items-start gap-2.5" style={{ fontFamily: SERIF, fontSize: 12.5, lineHeight: 1.5, color: 'var(--muted)' }}>
-                      <svg
-                        aria-hidden="true"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        style={{ flexShrink: 0, marginTop: '-0.05em', color: 'var(--text)' }}
-                      >
-                        <path d="M12 1.6c-3.9 0-7 3.1-7 7 0 5.1 6.3 13.1 6.6 13.4a.5.5 0 0 0 .8 0c.3-.3 6.6-8.3 6.6-13.4 0-3.9-3.1-7-7-7Zm0 9.8a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />
-                      </svg>
-                      <span>
-                        Hattiesburg, Mississippi
-                        <br />
-                        United States
-                      </span>
-                    </p>
-  
-                    {/* mt-auto drops the last baseline onto the photo's bottom edge */}
-                    <address className="not-italic m-0 mt-auto pt-3" style={{ fontFamily: UI, fontSize: 12, lineHeight: 1.6 }}>
-                      <a
-                        href="mailto:khadkabarsat598@gmail.com"
-                        className="link-slide block"
-                        style={{ color: 'var(--accent)', overflowWrap: 'anywhere' }}
-                      >
-                        khadkabarsat598@gmail.com
-                      </a>
-  
-                    </address>
-                  </div>
-                </div>
-  
-                {/* Full card width, so the leaders have room to run back under
-                    the portrait to their names. */}
-                <div style={{ color: 'var(--text)' }}>
-                  <ContactCallouts items={contacts} />
-                </div>
-  
-              </div>
-  
-              <div className="mt-9">
-                <SideLabel>Research intern at</SideLabel>
-                <InstitutionGT />
-              </div>
-              </>
-            )}
-
-
             <div className="mt-9">
               <SideLabel>Studying at</SideLabel>
               <InstitutionUSM />
@@ -1368,9 +1239,10 @@ export default function Home({ page = 'about' }) {
 
           </div>
         </aside>
+        )}
 
         {/* Main Content */}
-        <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full lg:max-w-[720px] px-5 sm:px-8 lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24">
+        <main id="main-content" className={`main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 ${isHome ? 'lg:max-w-[720px] lg:pl-0 lg:pr-10 xl:pr-16 lg:ml-20 xl:ml-24' : 'lg:max-w-[760px] lg:px-10 lg:mx-auto'}`}>
 
 
           {/* About Section */}

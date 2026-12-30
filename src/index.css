@@ -395,8 +395,8 @@
    The shadow is mixed from the ink, so it carries the hue and inverts with
    the paper like every other plate. */
 .hero-portrait {
-  width: 132px;
-  height: 176px;
+  width: 116px;
+  height: 155px;
   object-fit: cover;
   object-position: center top;
   filter: grayscale(0.15) contrast(1.02);
@@ -404,7 +404,7 @@
 }
 
 @media (min-width: 1120px) {
-  .hero-portrait { width: 220px; height: 293px; }
+  .hero-portrait { width: 168px; height: 224px; }
 }
 
 .hero-name {
@@ -655,6 +655,11 @@ button:focus-visible {
 .page-footer {
   margin-left: var(--rail-w);
 }
+
+/* The inner pages have no rail, so there is no margin for the rule to mark
+   and no column for the colophon to clear. */
+.page-body--bare::before { content: none; }
+.page-body--bare .page-footer { margin-left: 0; }
 
 /* The column holds still while the page moves under it. It is sized to fit a
    screen, so nothing is trapped in an inner scroller. */
