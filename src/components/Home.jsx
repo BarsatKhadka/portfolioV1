@@ -1137,7 +1137,13 @@ export default function Home({ page = 'about' }) {
                       fontFamily: DEVANAGARI,
                       fontSize: '0.30em',
                       fontWeight: 400,
-                      color: 'var(--faint)',
+                      /* The one metallic note, in the first screen. News went
+                         down to the main column in the restructure and took
+                         the gilt with it, which left the masthead purple with
+                         no gold — half of the pairing. It belongs on the name:
+                         the page now opens and closes on the same gold mark,
+                         and it is still the only gilt thing here. */
+                      color: 'var(--gilt)',
                       letterSpacing: 0,
                       marginLeft: '0.34em',
                       verticalAlign: '0.08em',
