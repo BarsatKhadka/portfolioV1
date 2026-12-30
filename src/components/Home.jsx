@@ -1157,14 +1157,10 @@ export default function Home({ page = 'about' }) {
             <div className="hero-fade" style={{ animationDelay: '0.70s' }}>
               <ContactCallouts items={contacts} />
             </div>
-            {/* Only the school here. "Research intern at Georgia Tech" is the
-                first line of the posts on the left — printing it again as a
-                mark on the right is the same fact twice in one screen. The
-                degree is the thing the posts do not carry. */}
-            <div className="hero-fade mt-9" style={{ animationDelay: '0.76s' }}>
-              <SideLabel>Studying at</SideLabel>
-              <InstitutionUSM />
-            </div>
+            {/* No institutions here. "Research intern at Georgia Tech" is the
+                first line of the posts on the left, and the degree is in the
+                record below — printing either again as a mark on the right is
+                the same fact twice in one screen. */}
           </div>
 
         </div>
@@ -1274,7 +1270,10 @@ export default function Home({ page = 'about' }) {
             ref={(el) => (sectionsRef.current.about = el)}
             className={`relative mb-[120px] lg:mb-40 ${isHome ? 'pt-14 lg:pt-20' : 'pt-10 lg:pt-16'}`}
           >
-            <Head kicker="Where I am">Currently</Head>
+            {/* The posts moved up to the masthead, so "Currently / Where I
+                am" was a heading standing over its own leftovers. What is
+                actually here is the work itself. */}
+            <Head kicker="What I work on">Research interests</Head>
 
 
             {/* The posts are in the masthead now. They were here as well, so
@@ -1293,7 +1292,22 @@ export default function Home({ page = 'about' }) {
             </div>
 
             {/* The record that used to sit in the margin */}
-            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 max-w-[672px]">
+            <div className="mt-12 max-w-[600px]">
+              <div>
+                <ul className="list-none p-0 m-0 space-y-7">
+                  {researchInterests.map((r) => (
+                    <li key={r.term} className="text-[18px] leading-[1.5]">
+                      <span style={{ color: 'var(--text)', fontWeight: 600 }}>{r.term}</span>
+                      <span className="block mt-1.5 text-[16px] leading-[1.68]" style={{ color: 'var(--faint)' }}>
+                        {r.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-16">
               <div>
                 <SideLabel>Formerly</SideLabel>
                 <ol className="list-none p-0 m-0 space-y-4">
@@ -1310,20 +1324,8 @@ export default function Home({ page = 'about' }) {
                   ))}
                 </ol>
               </div>
-              <div>
-                <SideLabel>Research interests</SideLabel>
-                <ul className="list-none p-0 m-0 space-y-4">
-                  {researchInterests.map((r) => (
-                    <li key={r.term} className="text-[14.5px] leading-[1.45]">
-                      <span style={{ color: 'var(--text)', fontWeight: 600 }}>{r.term}</span>
-                      <span className="block mt-0.5 text-[13.5px] leading-[1.55]" style={{ color: 'var(--faint)' }}>
-                        {r.detail}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
+
           </section>
           )}
 
