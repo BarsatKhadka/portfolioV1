@@ -39,7 +39,7 @@
 
 @layer base {
   html {
-    background-color: #FAF8F3;
+    background-color: #E9E5DE;
     scroll-behavior: smooth;
   }
 
@@ -50,43 +50,41 @@
 
   body {
     /* Sumi ink on washi paper */
-    /* Coloured stock, not tinted white. #F0EBE3 was still a warm neutral: the
-       hue lived in the ink and the accent and the paper stayed out of it, so
-       the page read as uncoloured however deep the type got. This is the
-       aubergine family at paper weight — a real step down in value from white,
-       which is what keeps it from being the pale wash that reads cheap. */
-    --bg: #E2D9E1;
+    /* Coloured stock, not tinted white — and now not coloured either. Black
+       and white only holds as royal if the white is a real sheet: a warm
+       alabaster a full step down in value from #FFF, so the black has
+       somewhere to land. A pure white ground would make the same ink read as
+       a screenshot. */
+    --bg: #E9E5DE;
     /* A tonal step, not a tinted box. The editorial convention for an aside
        is 2–4% off the reading surface with no border; past that the panel adds
        visual weight without adding structural information, which is what made
        it read as a slab stuck to the page. It takes its hue from the ink, so
        it cannot drift from the paper. */
     --rail: color-mix(in srgb, var(--text) 5%, var(--bg));
-    --panel: rgba(33, 22, 48, 0.026);
-    --text: #211630;
-    --muted: rgba(33, 22, 48, 0.92);
-    --faint: rgba(33, 22, 48, 0.76);
-    --border: rgba(33, 22, 48, 0.10);
-    /* Imperial aubergine. Royal in the literal sense, and rare enough on a
-       technical page that it reads as a choice rather than a default — which
-       the indigo and the claret before it did not. It carries the section
-       kickers, the small-caps labels, the figure numbers, the news marks and
-       nav's active rule; body prose and paper titles stay ink, so the reading
-       column stays quiet. The ground and the rail carry the same hue at a
-       fraction of the saturation, so the colour runs from the paper up. */
-    --accent: #4B2260;
-    --accent-2: #4B2260;
-    /* The second half of the pairing. Purple and gold is the royal one, and it
-       only stays royal if the gold is rationed — it marks what is live and
-       nothing else, so it reads as a seal rather than decoration. */
+    --panel: rgba(22, 19, 15, 0.026);
+    --text: #16130F;
+    --muted: rgba(22, 19, 15, 0.92);
+    --faint: rgba(22, 19, 15, 0.76);
+    --border: rgba(22, 19, 15, 0.10);
+    /* With the hue gone, hierarchy is carried by value alone. The accent is
+       a warm graphite — plainly lighter than the ink, still 7:1 on the paper —
+       and it marks the section kickers, the small-caps labels, the figure
+       numbers and nav's active rule. Links keep their underline, so nothing
+       here depends on a reader telling two colours apart. */
+    --accent: #4A443C;
+    --accent-2: #4A443C;
+    /* The only colour left on the page, and the reason the black and the white
+       read as royal rather than as a wireframe. Rationed to three marks — the
+       Devanagari name, the live row, the star count — so it stays a seal. */
     --gilt: #74591F;
-    --hairline: rgba(33, 22, 48, 0.08);
+    --hairline: rgba(22, 19, 15, 0.08);
     --measure-prose: 560px;
     --measure-entry: 480px;
     --col-figure: 672px;
-    --plate-shadow: 0 1px 0 rgba(33, 22, 48, 0.10);
-    --plate-shadow-md: 0 14px 30px -16px rgba(33, 22, 48, 0.42), 1px 1px 0 rgba(33, 22, 48, 0.08);
-    --plate-shadow-lg: 0 26px 52px -30px rgba(33, 22, 48, 0.42);
+    --plate-shadow: 0 1px 0 rgba(22, 19, 15, 0.10);
+    --plate-shadow-md: 0 14px 30px -16px rgba(22, 19, 15, 0.42), 1px 1px 0 rgba(22, 19, 15, 0.08);
+    --plate-shadow-lg: 0 26px 52px -30px rgba(22, 19, 15, 0.42);
     /* Diagrams are drawn in black ink on white; the ground is a token so an
        undecoded plate never flashes as a slab of pure white at night. */
     --plate-ground: #FFFFFF;
@@ -120,7 +118,7 @@
 
     /* Quieter paper grain — barely there */
     background-image:
-      radial-gradient(rgba(33, 22, 48, 0.030) 0.5px, transparent 0.5px);
+      radial-gradient(rgba(22, 19, 15, 0.030) 0.5px, transparent 0.5px);
     background-size: 24px 24px;
     background-position: 0 0;
   }
@@ -131,35 +129,35 @@
    root, which index.html resolves before first paint from the reader's
    stored choice or the system preference. */
 :root[data-theme="dark"] {
-  background-color: #121110;
+  background-color: #0F0E0C;
 }
 
 :root[data-theme="dark"] body {
-  --bg: #16121C;
+  --bg: #0F0E0C;
   --rail: color-mix(in srgb, var(--text) 4.5%, var(--bg));
-  --panel: rgba(242, 237, 247, 0.035);
-  --text: #F2EDF7;
-  --muted: rgba(242, 237, 247, 0.94);
-  --faint: rgba(242, 237, 247, 0.80);
-  --border: rgba(242, 237, 247, 0.15);
-  /* On night paper the aubergine has to come up to stay legible, so it lifts
-     to a pale wisteria at the same hue. */
-  --accent: #C6A6D6;
-  --accent-2: #C6A6D6;
+  --panel: rgba(243, 240, 234, 0.035);
+  --text: #F3F0EA;
+  --muted: rgba(243, 240, 234, 0.94);
+  --faint: rgba(243, 240, 234, 0.80);
+  --border: rgba(243, 240, 234, 0.15);
+  /* The same graphite read from the other side: a warm silver, light enough
+     to clear 9:1 on the black without competing with the type it labels. */
+  --accent: #BDB7AC;
+  --accent-2: #BDB7AC;
   --gilt: #CBA85F;
-  --hairline: rgba(242, 237, 247, 0.11);
+  --hairline: rgba(243, 240, 234, 0.11);
   --plate-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
   --plate-shadow-md: 0 14px 30px -16px rgba(0, 0, 0, 0.6), 1px 1px 0 rgba(0, 0, 0, 0.4);
   --plate-shadow-lg: 0 26px 52px -30px rgba(0, 0, 0, 0.7);
-  --plate-ground: #D4CCD8;
+  --plate-ground: #D8D4CC;
 
   background-image:
-    radial-gradient(rgba(242, 237, 247, 0.035) 0.5px, transparent 0.5px);
+    radial-gradient(rgba(243, 240, 234, 0.035) 0.5px, transparent 0.5px);
 }
 
 /* .hero paints an opaque ground over the body, so it carries its own grain */
 :root[data-theme="dark"] .hero {
-  background-image: radial-gradient(rgba(242, 237, 247, 0.035) 0.5px, transparent 0.5px) !important;
+  background-image: radial-gradient(rgba(243, 240, 234, 0.035) 0.5px, transparent 0.5px) !important;
 }
 
 :root[data-theme="dark"] .hero-aura {
@@ -337,7 +335,7 @@
 
 .hero {
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(33, 22, 48, 0.030) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(22, 19, 15, 0.030) 0.5px, transparent 0.5px);
   background-size: 24px 24px;
 }
 

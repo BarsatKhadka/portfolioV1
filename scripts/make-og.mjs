@@ -5,7 +5,7 @@ import { dirname, join } from 'path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'public', 'og.jpg');
 
-const PAPER = '#FAF8F3';
+const PAPER = '#E9E5DE';
 const INK = '#1A1A1A';
 const MUTED = '#6E6A63';
 const VERMILLION = '#B5341F';

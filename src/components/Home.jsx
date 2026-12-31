@@ -993,7 +993,11 @@ export default function Home({ page = 'about' }) {
       // before it would ever reveal, so a short window left it at opacity 0
       // even on a direct load. The negative bottom margin still holds the
       // reveal back until the section is properly in view.
-      { threshold: 0, rootMargin: '0px 0px -12% 0px' }
+      // -12% held a section blank while it was already on screen: with the
+      // research interests in the hero, the top of the news lands inside the
+      // last tenth of the first screen, and the reader saw an empty band
+      // where the peek should be. -5% still waits for a real entrance.
+      { threshold: 0, rootMargin: '0px 0px -5% 0px' }
     );
     targets.forEach((el) => observer.observe(el));
     return () => {
@@ -1115,7 +1119,7 @@ export default function Home({ page = 'about' }) {
             {/* The posts, where the long paragraph was. A list of where
                 somebody actually is answers the question faster than a
                 paragraph about it, and it is what a reader came for. */}
-            <ul className="hero-fade list-none p-0 m-0 mt-9 space-y-4" style={{ animationDelay: '0.46s', maxWidth: 560 }}>
+            <ul className="hero-fade list-none p-0 m-0 mt-7 space-y-3" style={{ animationDelay: '0.46s', maxWidth: 560 }}>
               {currentRoles.map((r) => (
                 <li key={r.title} className="text-[17px] lg:text-[18px] leading-[1.5]">
                   <span style={{ color: 'var(--text)' }}>{r.title}</span>
@@ -1131,7 +1135,7 @@ export default function Home({ page = 'about' }) {
             </ul>
 
 
-            <div className="hero-fade mt-7" style={{ animationDelay: '0.62s' }}>
+            <div className="hero-fade mt-6" style={{ animationDelay: '0.62s' }}>
               <button
                 type="button"
                 onClick={() => setShowCollab((v) => !v)}
@@ -1154,11 +1158,23 @@ export default function Home({ page = 'about' }) {
             {/* The tagline is the heading now — the h1 the page needs for
                 structure, and the sentence he chose to lead with. */}
             <h1
-              className="hero-fade mt-10 text-[26px] lg:text-[34px] leading-[1.3]"
+              className="hero-fade mt-8 text-[26px] lg:text-[32px] leading-[1.25]"
               style={{ animationDelay: '0.66s', fontFamily: SERIF, fontWeight: 500, letterSpacing: '-0.015em', color: 'var(--text)', maxWidth: 560 }}
             >
               I like and enjoy research. I also love to read philosophy.
             </h1>
+
+            {/* The fields named, and nothing more: the sentence above already
+                says what he thinks of them, and a paragraph each turned the
+                hero into a page of its own. */}
+            <p className="hero-fade m-0 mt-7 text-[15.5px] leading-[1.6]" style={{ animationDelay: '0.72s', maxWidth: 620, color: 'var(--faint)' }}>
+              <span style={{ color: 'var(--accent)', fontFamily: UI, fontSize: 11.5, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                Research interests
+              </span>
+              <span className="block mt-1.5" style={{ color: 'var(--text)' }}>
+                {researchTerms.join(' · ')}
+              </span>
+            </p>
           </div>
 
           <div className="hero-id-links" style={{ color: 'var(--text)' }}>
@@ -1190,7 +1206,9 @@ export default function Home({ page = 'about' }) {
 
 
         {/* Main Content */}
-        <main id="main-content" className="main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 lg:max-w-[720px] lg:pl-[120px] lg:pr-10">
+        <main id="main-content" className={`main-content order-1 lg:order-none flex-1 min-w-0 w-full px-5 sm:px-8 lg:pl-[120px] lg:pr-10 ${
+              page === 'about' ? 'lg:max-w-[1060px]' : 'lg:max-w-[720px]'
+            }`}>
 
 
           {/* About Section */}
@@ -1199,13 +1217,15 @@ export default function Home({ page = 'about' }) {
             id="news"
             data-reveal
             ref={(el) => (sectionsRef.current.news = el)}
-            className="relative mb-24 lg:mb-28 pt-5 lg:pt-6"
+            /* Less bottom margin than the other sections: the right-hand
+               column outruns the news by a good 200px, and that overhang is
+               already the break before what follows. */
+            className="relative mb-12 lg:mb-14"
           >
             <Head kicker="Lately">News</Head>
-      <p className="mb-6 flex items-center gap-3 text-[12.5px] tracking-[0.06em]" style={{ color: MARK, fontFamily: SERIF }}>
-        <span aria-hidden="true" style={{ width: 28, height: 1, background: MARK, display: 'inline-block' }} />
-        News
-      </p>
+
+            <div className="grid grid-cols-1 min-[1180px]:grid-cols-[minmax(0,1fr)_240px] gap-x-16 gap-y-14 items-start">
+              <div className="min-w-0">
       {/* No tabIndex: the list scrolls with the page, so a tab stop here
           is one that does nothing, and it lands wearing the browser's
           default ring instead of the page's. */}
@@ -1239,65 +1259,11 @@ export default function Home({ page = 'about' }) {
           {showAllNews ? 'Fewer' : `Earlier (${news.length - 4})`}
         </button>
       )}
-          </section>
-          )}
-
-          {page === 'about' && (
-          <section
-            id="about"
-            data-reveal
-            ref={(el) => (sectionsRef.current.about = el)}
-            className={`relative mb-[120px] lg:mb-40 ${isHome ? 'pt-14 lg:pt-20' : 'pt-10 lg:pt-16'}`}
-          >
-            {/* The posts moved up to the masthead, so "Currently / Where I
-                am" was a heading standing over its own leftovers. What is
-                actually here is the work itself. */}
-            <Head kicker="What I work on">Research interests</Head>
-
-
-            {/* The posts are in the masthead now. They were here as well, so
-                the page listed the same four twice — the duplication this
-                restructure existed to remove. */}
-
-
-            {/* Opener */}
-            <div className="text-[17px] lg:text-[18px] leading-[1.78] max-w-[560px]">
-              <p className="m-0">
-                I split my time between computer-science research and philosophy. The research
-                is mostly machine learning for chip design and interpretability; the reading is
-                mostly early Buddhism and Stoicism (I love Marcus Aurelius). I like
-                those who live by their philosophy.
-              </p>
-            </div>
-
-            {/* The record that used to sit in the margin */}
-            <div className="mt-12 max-w-[600px]">
-              <div>
-                <ul className="list-none p-0 m-0 space-y-7">
-                  {researchInterests.map((r) => (
-                    <li key={r.term} className="text-[18px] leading-[1.5]">
-                      <span style={{ color: 'var(--text)', fontWeight: 600 }}>{r.term}</span>
-                      <span className="block mt-1.5 text-[16px] leading-[1.68]" style={{ color: 'var(--faint)' }}>
-                        {r.detail}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-            </div>
 
-            <div className="mt-16">
-              <div className="mb-12">
-                <SideLabel>Distinctions</SideLabel>
-                <ul className="list-none p-0 m-0 space-y-1.5">
-                  {honors.map((h) => (
-                    <li key={h.title} className="text-[14.5px] leading-[1.5]" style={{ color: 'var(--text)' }}>
-                      {h.title}
-                      {h.detail && <span className="italic" style={{ color: 'var(--faint)' }}> {h.detail}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {/* Beside the news, not under it: what came before, in the
+                  margin voice — small type, dates, read at a glance. */}
+              <div className="min-w-0 space-y-12">
               <div>
                 <SideLabel>Formerly</SideLabel>
                 <ol className="list-none p-0 m-0 space-y-4">
@@ -1314,10 +1280,22 @@ export default function Home({ page = 'about' }) {
                   ))}
                 </ol>
               </div>
+              <div>
+                <SideLabel>Distinctions</SideLabel>
+                <ul className="list-none p-0 m-0 space-y-1.5">
+                  {honors.map((h) => (
+                    <li key={h.title} className="text-[14.5px] leading-[1.5]" style={{ color: 'var(--text)' }}>
+                      {h.title}
+                      {h.detail && <span className="italic" style={{ color: 'var(--faint)' }}> {h.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              </div>
             </div>
-
           </section>
           )}
+
 
           {/* Research Section */}
           {page === 'research' && (
